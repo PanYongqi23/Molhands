@@ -29,7 +29,7 @@ Last updated: 2026-11-25
 
 ## Validation status
 
-- `25 passed` in the local Windows environment.
+- `28 passed` in the local Windows environment.
 - CHANCE profile reports ready with MOLCANO `1.0.1.dev1+gfb606b549`.
 - CHANCE uses the existing local CReM v0 database
   `chembl33_sa25_f5.db` (13.5 GB uncompressed).
@@ -49,6 +49,9 @@ Last updated: 2026-11-25
 - MCP exposes 20 `molhands_*` tools and returns structured health output through
   both an in-process check and a real stdio client round trip.
 - MCP domain errors preserve their error type and actionable message for Agents.
+- A paired real-agent pilot measured 60% semantic success for free-form SMILES,
+  60% after generic structural checks, and 100% with MolHands construction
+  across 10 paired evaluations per arm.
 - The companion Skill passes the `skill-creator` validator.
 
 ## Current limitations

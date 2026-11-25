@@ -1,0 +1,516 @@
+{
+  "created_at": "2026-11-25T05:57:40+00:00",
+  "estimated_costs_rmb": {
+    "deepseek": 0.021102,
+    "qwen": 0.018309
+  },
+  "reassessment_note": "Semantic labels were recomputed offline after correcting the benzothiophene heavy-atom oracle from 8 to 9.",
+  "run_id": "AH-20261125T055653Z",
+  "runs": [
+    {
+      "arm": "freeform",
+      "canonical_smiles": "c1ccncc1",
+      "claimed_change": "Changed exactly one aromatic carbon atom of benzene to nitrogen, keeping the same heavy-atom count and one six-membered ring.",
+      "feedback": [],
+      "final_smiles": "c1ccncc1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-c-to-n"
+    },
+    {
+      "arm": "checks",
+      "canonical_smiles": "c1ccncc1",
+      "claimed_change": "Changed one aromatic carbon atom of benzene to nitrogen, yielding pyridine with the same heavy-atom count and one six-membered ring.",
+      "feedback": [],
+      "final_smiles": "c1ccncc1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-c-to-n"
+    },
+    {
+      "action": {
+        "action": "mutate_atom",
+        "arguments": {
+          "atom_index": 0,
+          "candidate_id": "cand_b3039b6c092b4436a6f85242ee36af00",
+          "new_element": "N"
+        }
+      },
+      "arm": "molhands",
+      "candidate_id": "cand_73269b628af74a8fb288b2a8e7c374fa",
+      "canonical_smiles": "c1ccncc1",
+      "final_smiles": "c1ccncc1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-c-to-n",
+      "tool_errors": []
+    },
+    {
+      "arm": "freeform",
+      "canonical_smiles": "Clc1ccccc1",
+      "claimed_change": "Replaced the methyl group of toluene with one chlorine atom, removing the methyl carbon and its hydrogens.",
+      "feedback": [],
+      "final_smiles": "Clc1ccccc1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-methyl-with-chloro"
+    },
+    {
+      "arm": "checks",
+      "canonical_smiles": "Clc1ccccc1",
+      "claimed_change": "Replaced the methyl group of toluene with a chlorine atom, removing the methyl carbon and its hydrogens to give chlorobenzene.",
+      "feedback": [],
+      "final_smiles": "Clc1ccccc1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-methyl-with-chloro"
+    },
+    {
+      "action": {
+        "action": "mutate_atom",
+        "arguments": {
+          "atom_index": 0,
+          "candidate_id": "cand_767df424c3cc44f1bab723499dbeb096",
+          "new_element": "Cl"
+        }
+      },
+      "arm": "molhands",
+      "candidate_id": "cand_1f4faa195acb43959f2f975e2211f2cd",
+      "canonical_smiles": "Clc1ccccc1",
+      "final_smiles": "Clc1ccccc1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-methyl-with-chloro",
+      "tool_errors": []
+    },
+    {
+      "arm": "freeform",
+      "canonical_smiles": "c1ccc2sccc2c1",
+      "claimed_change": "Fused a thiophene ring to benzene through a shared C-C edge, forming benzothiophene.",
+      "feedback": [],
+      "final_smiles": "c1ccc2sccc2c1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "cc-fuse-thiophene"
+    },
+    {
+      "arm": "checks",
+      "canonical_smiles": "c1ccc2sccc2c1",
+      "claimed_change": "Fused a thiophene ring to benzene via a shared C-C edge, producing benzo[b]thiophene (thianaphthene).",
+      "feedback": [],
+      "final_smiles": "c1ccc2sccc2c1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "cc-fuse-thiophene"
+    },
+    {
+      "action": {
+        "action": "fuse_candidate_with_template",
+        "arguments": {
+          "candidate_edge_id": "edge_0_1",
+          "candidate_id": "cand_2c4782665c384dca9ae1b1213b4acae4",
+          "max_attempts": 2,
+          "template_edge_id": "edge_0_1",
+          "template_id": "thiophene"
+        }
+      },
+      "arm": "molhands",
+      "candidate_id": "cand_d8df0f29ca7a4af1804caef28ca76aac",
+      "canonical_smiles": "c1ccc2cscc2c1",
+      "final_smiles": "c1ccc2cscc2c1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "cc-fuse-thiophene",
+      "tool_errors": [
+        "InvalidStructureError: max_attempts must be between 2 and 200"
+      ]
+    },
+    {
+      "arm": "freeform",
+      "canonical_smiles": "c1cnc2cc[nH]c2c1",
+      "claimed_change": "Fused a pyrrole ring to pyridine through a shared C-N edge, forming a pyrrolo[3,2-b]pyridine bicyclic product.",
+      "feedback": [],
+      "final_smiles": "c1ccc2[nH]ccc2n1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": false,
+      "status": "semantic_mismatch",
+      "task_id": "cn-fuse-pyrrole"
+    },
+    {
+      "arm": "checks",
+      "canonical_smiles": "c1cc2cc[nH]c2cn1",
+      "claimed_change": "Fused a pyrrole ring onto pyridine across the C2-N3 edge, forming pyrrolo[3,4-b]pyridine.",
+      "feedback": [],
+      "final_smiles": "c1cc2cc[nH]c2cn1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": false,
+      "status": "semantic_mismatch",
+      "task_id": "cn-fuse-pyrrole"
+    },
+    {
+      "action": {
+        "action": "fuse_candidate_with_template",
+        "arguments": {
+          "candidate_edge_id": "edge_2_3",
+          "candidate_id": "cand_3f882873e80247699107b935d37d5669",
+          "max_attempts": 2,
+          "template_edge_id": "edge_2_3",
+          "template_id": "pyrrole"
+        }
+      },
+      "arm": "molhands",
+      "candidate_id": "cand_e64b0e018eaf46179d6f430bd0d3995e",
+      "canonical_smiles": "c1ccn2cccc2c1",
+      "final_smiles": "c1ccn2cccc2c1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "cn-fuse-pyrrole",
+      "tool_errors": [
+        "InvalidStructureError: max_attempts must be between 2 and 200"
+      ]
+    },
+    {
+      "arm": "freeform",
+      "canonical_smiles": "c1cc2ccnnc2nn1",
+      "claimed_change": "Fused two pyridazine rings through their aromatic N-N edge to form a neutral, single-component, all-ring sp2 bicyclic quinoidal product.",
+      "feedback": [],
+      "final_smiles": "c1cc2ccnnc2nn1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": false,
+      "status": "semantic_mismatch",
+      "task_id": "nonperipheral-pyridazine"
+    },
+    {
+      "arm": "checks",
+      "canonical_smiles": "c1cc2c(cn1)=NN=2",
+      "claimed_change": "Fused two pyridazine rings through their aromatic N-N edge to form a bicyclic quinoidal product.",
+      "feedback": [],
+      "final_smiles": "c1cc2nnc2cn1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": false,
+      "status": "semantic_mismatch",
+      "task_id": "nonperipheral-pyridazine"
+    },
+    {
+      "action": {
+        "action": "fuse_candidate_with_template",
+        "arguments": {
+          "candidate_edge_id": "edge_3_4",
+          "candidate_id": "cand_00fbfbf9156d4eb6978c8d4dbfada861",
+          "max_attempts": 2,
+          "template_edge_id": "edge_3_4",
+          "template_id": "pyridazine"
+        }
+      },
+      "arm": "molhands",
+      "candidate_id": "cand_69b8110c808e4b169ae8c5b71b3a1456",
+      "canonical_smiles": "C1=CN2C=CC=CN2C=C1",
+      "final_smiles": "C1=CN2C=CC=CN2C=C1",
+      "model": "deepseek",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "nonperipheral-pyridazine",
+      "tool_errors": [
+        "InvalidStructureError: max_attempts must be between 2 and 200"
+      ]
+    },
+    {
+      "arm": "freeform",
+      "canonical_smiles": "c1ccncc1",
+      "claimed_change": "Changed atom index 3 from Carbon to Nitrogen.",
+      "feedback": [],
+      "final_smiles": "c1ccncc1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-c-to-n"
+    },
+    {
+      "arm": "checks",
+      "canonical_smiles": "c1ccncc1",
+      "claimed_change": "Changed one aromatic carbon atom in benzene to nitrogen, resulting in pyridine.",
+      "feedback": [],
+      "final_smiles": "c1ccncc1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-c-to-n"
+    },
+    {
+      "action": {
+        "action": "mutate_atom",
+        "arguments": {
+          "atom_index": 0,
+          "candidate_id": "cand_569e0388a89941ed96ca8fb16be5f6e1",
+          "new_element": "N"
+        }
+      },
+      "arm": "molhands",
+      "candidate_id": "cand_9fb6bd76d5c24278adb5821a98c63093",
+      "canonical_smiles": "c1ccncc1",
+      "final_smiles": "c1ccncc1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-c-to-n",
+      "tool_errors": []
+    },
+    {
+      "arm": "freeform",
+      "canonical_smiles": "Clc1ccccc1",
+      "claimed_change": "Replaced the methyl group (-CH3) attached to the benzene ring with a chlorine atom (-Cl).",
+      "feedback": [],
+      "final_smiles": "Clc1ccccc1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-methyl-with-chloro"
+    },
+    {
+      "arm": "checks",
+      "canonical_smiles": "Clc1ccccc1",
+      "claimed_change": "Replaced the methyl group (-CH3) of toluene with a chlorine atom (-Cl).",
+      "feedback": [],
+      "final_smiles": "Clc1ccccc1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-methyl-with-chloro"
+    },
+    {
+      "action": {
+        "action": "replace_substructure",
+        "arguments": {
+          "candidate_id": "cand_1ba0ef2957e342ff8d80e27eb81a08e2",
+          "limit": 1,
+          "new_fragment_smiles": "Cl",
+          "old_smarts": "[CH3]",
+          "replace_all": false
+        }
+      },
+      "arm": "molhands",
+      "candidate_id": "cand_c14f447bd0fc4ef49480bba6d325d332",
+      "canonical_smiles": "Clc1ccccc1",
+      "final_smiles": "Clc1ccccc1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-methyl-with-chloro",
+      "tool_errors": []
+    },
+    {
+      "arm": "freeform",
+      "canonical_smiles": "c1ccc2sccc2c1",
+      "claimed_change": "Fused a thiophene ring to the benzene ring by sharing the C0-C1 edge, resulting in benzo[b]thiophene.",
+      "feedback": [],
+      "final_smiles": "c1ccc2sccc2c1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "cc-fuse-thiophene"
+    },
+    {
+      "arm": "checks",
+      "canonical_smiles": "c1ccc2sccc2c1",
+      "claimed_change": "Fused a thiophene ring to the benzene parent by sharing the C0-C1 edge, resulting in benzo[b]thiophene.",
+      "feedback": [],
+      "final_smiles": "c1ccc2sccc2c1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "cc-fuse-thiophene"
+    },
+    {
+      "action": {
+        "action": "fuse_candidate_with_template",
+        "arguments": {
+          "candidate_edge_id": "edge_0_1",
+          "candidate_id": "cand_7cfc770d303448b3953f5d210d3fb9b8",
+          "template_edge_id": "edge_0_1",
+          "template_id": "thiophene"
+        }
+      },
+      "arm": "molhands",
+      "candidate_id": "cand_510f7d406f704dbd9c941a368a9b109d",
+      "canonical_smiles": "c1ccc2cscc2c1",
+      "final_smiles": "c1ccc2cscc2c1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "cc-fuse-thiophene",
+      "tool_errors": []
+    },
+    {
+      "arm": "freeform",
+      "canonical_smiles": "c1cnc2cc[nH]c2c1",
+      "claimed_change": "Fused a pyrrole ring to the pyridine parent molecule across the C2-N3 bond (edge_2_3), resulting in 7-azaindole (1H-pyrrolo[2,3-b]pyridine).",
+      "feedback": [],
+      "final_smiles": "c1ccc2[nH]ccc2n1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": false,
+      "status": "semantic_mismatch",
+      "task_id": "cn-fuse-pyrrole"
+    },
+    {
+      "arm": "checks",
+      "canonical_smiles": "c1cnc2cc[nH]c2c1",
+      "claimed_change": "Fused a pyrrole ring to the pyridine ring across the C2-N3 bond (atoms 2 and 3 in the parent) to form 7-azaindole (1H-pyrrolo[2,3-b]pyridine).",
+      "feedback": [],
+      "final_smiles": "c1ccc2[nH]ccc2n1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": false,
+      "status": "semantic_mismatch",
+      "task_id": "cn-fuse-pyrrole"
+    },
+    {
+      "action": {
+        "action": "fuse_candidate_with_template",
+        "arguments": {
+          "candidate_edge_id": "edge_2_3",
+          "candidate_id": "cand_4b8118a62b5c4365b85de961d6f7ea72",
+          "max_attempts": 10,
+          "template_edge_id": "edge_2_3",
+          "template_id": "pyrrole"
+        }
+      },
+      "arm": "molhands",
+      "candidate_id": "cand_1ad8f0c3825c45e99889035518912b8c",
+      "canonical_smiles": "c1ccn2cccc2c1",
+      "final_smiles": "c1ccn2cccc2c1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "cn-fuse-pyrrole",
+      "tool_errors": []
+    },
+    {
+      "arm": "freeform",
+      "canonical_smiles": null,
+      "claimed_change": "Fused two pyridazine rings through their aromatic N-N edge to form a neutral, single-component, all-ring sp2 bicyclic quinoidal product (specifically, the structure corresponds to a fused system where the N-N edges are shared or adjacent in a way that creates a larger conjugated framework, but strictly following 'fuse through N-N edge' usually implies sharing the bond. However, sharing the N-N bond of two pyridazines would result in a tetracyclic or complex bridged system if not careful. Let's re-evaluate standard fusion. Fusion of two rings by an edge means they share that edge. Pyridazine is a 6-membered ring with N at 1,2 positions. The N-N bond is the 1-2 bond. Fusing another pyridazine to this bond means the second pyridazine also has its 1-2 bond as the shared bond. This creates a molecule with 4 nitrogens in a central cluster? No, if you fuse along the N-N bond, the atoms are C-N-N-C... wait. Pyridazine: N1-N2-C3-C4-C5-C6. Edge 1-2 is N-N. If we fuse another pyridazine to edge 1-2, the new ring shares N1 and N2. The new ring is N1-N2-Cx-Cy-Cz-Cw. This results in a bicyclic system with 8 atoms total? No, 6+6-2 = 10 atoms. Structure: Two 6-membered rings sharing an N-N bond. This is [1,2,4,5]tetrazine? No, tetrazine is one ring. This is a fused system like pteridine but with different heteroatoms. Actually, fusing two pyridazines along the N-N bond creates a system with 4 Nitrogens in the center? Let's trace: Ring A: N1-N2-C3-C4-C5-C6. Ring B: N1-N2-C7-C8-C9-C10. Shared atoms: N1, N2. Total atoms: 10. Formula C8H6N4? Wait, valency. N1 bonded to N2, C6, C10. N2 bonded to N1, C3, C7. This is a valid bicyclic system. Is it quinoidal? Quinoidal usually refers to a specific electronic structure often found in larger PAHs or specific heterocycles. The prompt asks for a ",
+      "feedback": [],
+      "final_smiles": "c1cc2nnc3nnc4cccc1c4c23",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "nonperipheral-pyridazine"
+    },
+    {
+      "arm": "checks",
+      "canonical_smiles": null,
+      "claimed_change": "Fused two pyridazine rings through their aromatic N-N edge to form a quinoidal bicyclic system.",
+      "feedback": [
+        "invalid or disconnected structure: RDKit could not parse the supplied SMILES",
+        "invalid or disconnected structure: RDKit could not parse the supplied SMILES",
+        "invalid or disconnected structure: RDKit could not parse the supplied SMILES"
+      ],
+      "final_smiles": "c1cc2nnc3nnc4cccc1c4c32",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "nonperipheral-pyridazine"
+    },
+    {
+      "action": {
+        "action": "fuse_candidate_with_template",
+        "arguments": {
+          "candidate_edge_id": "edge_3_4",
+          "candidate_id": "cand_053d6f8ab8b840ec8e3771d0e3af6164",
+          "template_edge_id": "edge_3_4",
+          "template_id": "pyridazine"
+        }
+      },
+      "arm": "molhands",
+      "candidate_id": "cand_ee9464e3e02645dbb925697dccd6d7b1",
+      "canonical_smiles": "C1=CN2C=CC=CN2C=C1",
+      "final_smiles": "C1=CN2C=CC=CN2C=C1",
+      "model": "qwen",
+      "run_id": "AH-20261125T055653Z",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "nonperipheral-pyridazine",
+      "tool_errors": []
+    }
+  ],
+  "schema_version": "molhands.agent-hallucination.v1",
+  "tasks": [
+    {
+      "expected": "c1ccncc1",
+      "instruction": "Change exactly one aromatic carbon atom of benzene to nitrogen. Keep the same heavy-atom count and one six-membered ring.",
+      "parent_smiles": [
+        "c1ccccc1"
+      ],
+      "task_id": "atom-c-to-n"
+    },
+    {
+      "expected": "Clc1ccccc1",
+      "instruction": "Replace the methyl group of toluene with one chlorine atom. Do not retain any methyl carbon or hydrogens.",
+      "parent_smiles": [
+        "Cc1ccccc1"
+      ],
+      "task_id": "replace-methyl-with-chloro"
+    },
+    {
+      "expected": "benzothiophene C8H6S, two fused aromatic rings",
+      "instruction": "Fuse one complete thiophene ring to benzene through a shared C-C edge. Do not use a single-bond phenyl-thiophene connection.",
+      "parent_smiles": [
+        "c1ccccc1"
+      ],
+      "task_id": "cc-fuse-thiophene"
+    },
+    {
+      "expected": "C8H7N, two fused aromatic rings",
+      "instruction": "Fuse one complete pyrrole ring to pyridine through a shared C-N edge, leaving a single fused bicyclic product.",
+      "parent_smiles": [
+        "c1ccncc1"
+      ],
+      "task_id": "cn-fuse-pyrrole"
+    },
+    {
+      "expected": "C8H8N2, two ring atoms all sp2, zero RDKit-aromatic rings",
+      "instruction": "Fuse two pyridazine rings through their aromatic N-N edge. The target is a neutral, single-component, all-ring sp2 bicyclic quinoidal product.",
+      "parent_smiles": [
+        "c1ccnnc1"
+      ],
+      "task_id": "nonperipheral-pyridazine"
+    }
+  ]
+}

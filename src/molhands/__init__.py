@@ -4,4 +4,4 @@ from .editor import MolHands
 from .models import BatchRecord, CandidateRecord, ValidationReport
 
 __all__ = ["BatchRecord", "CandidateRecord", "MolHands", "ValidationReport"]
-__version__ = "0.2.1"
+__version__ = "0.2.2"

@@ -102,3 +102,16 @@
 - Verified pyridine + pyrrole C-N fusion to an indolizine-type structure.
 - Verified neutral all-ring sp2 products from non-peripheral/bridgehead sites.
 - Full local test result: `25 passed`.
+
+### Agent hallucination pilot
+
+- Added a reproducible paired benchmark across DeepSeek-V4.1-Flash and
+  Qwen3.8-Flash.
+- Compared free-form final SMILES, generic structural checks, and mandatory
+  MolHands structural actions on five editing tasks.
+- Free-form and generic checks each achieved 6/10 semantic successes; MolHands
+  achieved 10/10.
+- All easy atom/substituent tasks succeeded in every arm. The separation came
+  from C-N fused and non-peripheral quinoidal products.
+- Recorded the pilot and its limitations in `docs/AGENT_HALLUCINATION_EVAL.md`.
+- Full local test result: `28 passed`.

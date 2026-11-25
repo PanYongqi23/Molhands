@@ -167,10 +167,11 @@ server from the example above.
 - [Development progress](docs/PROGRESS.md)
 - [Development log](docs/DEVELOPMENT_LOG.md)
 - [Third-party components](docs/THIRD_PARTY.md)
+- [Agent hallucination pilot](docs/AGENT_HALLUCINATION_EVAL.md)
 
 ## Status
 
-Version 0.2.1 adds the generic template library, edge-aware fused-core
+Version 0.2.2 adds the generic template library, edge-aware fused-core
 construction, bounded combinatorial search, dataset installation, and workspace
 data configuration. RDKit operations, CReM-backed
 fragment operations, MOLCANO-backed fused-ring assembly, candidate provenance,
@@ -182,6 +183,6 @@ MOLCANO's deterministic converter and fusion path does not require model
 weights. The optional checkpoint would add a learned proposal prior, not a
 replacement for MolHands validation.
 
-The current suite has 25 passing tests. It includes a genuine MOLCANO ring
+The current suite has 28 passing tests. It includes a genuine MOLCANO ring
 assembly from three fragments, MCP tool discovery and invocation, CReM fragment
 mutation, candidate lineage, and cross-batch duplicate rejection.

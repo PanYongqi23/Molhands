@@ -48,7 +48,7 @@ $env:MOLHANDS_PROFILE = "chance"
 Expected current test result:
 
 ```text
-25 passed
+28 passed
 ```
 
 `pip check` will report conflicts for MOLCANO's full training stack. This is
