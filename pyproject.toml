@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "molhands"
+version = "0.1.0"
+description = "Reliable molecular structure operations for AI agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+  { name = "MolHands contributors" },
+]
+keywords = ["agents", "chemistry", "mcp", "molecule", "rdkit", "molcano"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+  "crem>=0.3.2,<0.4",
+  "pydantic>=2.10,<3",
+  "rdkit>=2025.3.5,<2026",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.3,<3"]
+dev = [
+  "mcp>=2.3,<3",
+  "pytest>=8.4,<10",
+  "ruff>=0.12,<1",
+]
+
+[project.scripts]
+molhands = "molhands.cli:main"
+molhands-mcp = "molhands.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["molhands*"]
+
+[tool.setuptools.package-data]
+molhands = ["data/*.smi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

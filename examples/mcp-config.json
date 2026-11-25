@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "molhands": {
+      "command": "C:\\path\\to\\molhands\\.venv\\Scripts\\molhands-mcp.exe",
+      "args": [],
+      "env": {
+        "MOLHANDS_PROFILE": "chance",
+        "MOLHANDS_STATE_DIR": "C:\\path\\to\\molhands\\.molhands"
+      }
+    }
+  }
+}

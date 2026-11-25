@@ -1,0 +1,18 @@
+# Third-party components
+
+MolHands does not relicense third-party software.
+
+| Component | Use | License / distribution |
+| --- | --- | --- |
+| RDKit | graph chemistry and validation | BSD-3-Clause |
+| CReM | fragment mutation/growth/linking/ring closure | BSD-3-Clause |
+| MOLCANO | fused-fragment notation and assembly | installed separately from upstream |
+| chemicalgof | MOLCANO converter dependency | MIT |
+| t-SMILES | MOLCANO converter dependency | MIT |
+| MCP Python SDK | Agent protocol | MIT |
+
+MOLCANO upstream currently contains inconsistent license metadata:
+`pyproject.toml` says Apache-2.0, while `LICENSE.md` states CC BY-NC-SA 4.0 for
+original repository code unless otherwise noted. The CHANCE profile is a
+research deployment. Before redistributing a bundled MOLCANO package or using it
+in a commercial product, resolve that upstream ambiguity with the authors.

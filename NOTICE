@@ -1,0 +1,13 @@
+MolHands core code is licensed under the MIT License.
+
+MolHands integrates with third-party software that retains its own license:
+
+- RDKit: BSD-3-Clause
+- CReM: BSD-3-Clause
+- MOLCANO: see its upstream LICENSE.md and pyproject.toml; install separately
+- chemicalgof: MIT
+- t-SMILES: MIT
+- MCP Python SDK: MIT
+
+MOLCANO is not vendored into this repository. The installation script clones
+the upstream project into the git-ignored `.deps/` directory.

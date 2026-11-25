@@ -1,0 +1,14 @@
+interface:
+  display_name: "MolHands"
+  short_description: "Verified molecular structure operations for agents"
+  default_prompt: "Use $molhands to propose and validate a new molecular structure."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "molhands"
+      description: "MolHands molecular structure operation server"
+      transport: "stdio"
+
+policy:
+  allow_implicit_invocation: true
