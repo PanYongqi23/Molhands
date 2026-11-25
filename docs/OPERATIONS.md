@@ -45,22 +45,31 @@ connected MOLCANO fragment, contain positive atom-map junction tags, and connect
 transitively to every other fragment through shared tags. An unchanged assembly
 that reproduces a known structure is discarded as a duplicate.
 
+The junction atoms on both sides must have matching element types. The assembled
+output must also contain the complete fragment-union atom count; this prevents
+MOLCANO from silently treating a partial merge as success.
+
 ## Template-guided fused rings
 
 `list_fragment_templates` returns each template's canonical SMILES, ring count,
 heavy-atom count, tags, and fusion edges. Edge IDs are derived from the canonical
-molecular graph. Some heterocycles expose no fusion edge and can only be used as
-seeds or references.
+molecular graph. Aromatic C-C, C-N, and N-N bonds are exposed, including
+bridgehead and non-peripheral edges. Each edge records `bond_ring_membership` and
+`anchor_hydrogens`; chemistry validation decides whether a selected pairing is
+realizable.
 
 `fuse_candidate_with_template` performs one explicit edge-level fusion. The
-backend translates both selected edges into MOLCANO notation, assembles the
-structure, removes junction tags, sanitizes it, and records both edge IDs.
+backend translates both selected sites into MOLCANO notation, tries both
+orientations for asymmetric C-N/N-C sites, assembles the structure, removes
+junction tags, sanitizes it, and records both site IDs. Ring atoms must remain
+sp2, but they do not all need to pass RDKit's aromaticity model.
 
 `search_fused_cores` expands a bounded frontier. It accepts a template or
 candidate seed, an extension-template subset, ring bounds, a beam width, a
-heavy-atom limit, and a result limit. Symmetry-equivalent edges are collapsed,
-canonical duplicates are discarded, and every retained structure must contain
-only aromatic rings.
+heavy-atom limit, a result limit, and an optional `aromatic_only` switch.
+Symmetry-equivalent edges are collapsed and canonical duplicates are discarded.
+By default results may be quinoidal/non-aromatic but must remain all-ring and
+sp2; `aromatic_only=true` applies the stricter all-aromatic filter.
 
 ## Reading the evidence
 

@@ -88,3 +88,17 @@
 - Added MCP error translation so expected domain failures remain actionable
   instead of becoming generic server crashes.
 - Full local test result: `24 passed`.
+
+### C-N, bridgehead, and non-peripheral fusion correction
+
+- Replaced the outer C-C/H-only fusion-site filter with graph-derived aromatic
+  C-C, C-N, and N-N sites.
+- Added bond-ring membership and anchor-hydrogen metadata to every fusion site.
+- Added both orientations for asymmetric C-N junction maps.
+- Detected MOLCANO's silent partial-merge failure by checking that output atom
+  count equals the full fragment-union atom count.
+- Added rejection of radicals and enabled neutral sp2/quinoidal fused products.
+- Added an optional strict `aromatic_only` search switch.
+- Verified pyridine + pyrrole C-N fusion to an indolizine-type structure.
+- Verified neutral all-ring sp2 products from non-peripheral/bridgehead sites.
+- Full local test result: `25 passed`.

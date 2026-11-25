@@ -34,12 +34,13 @@ research targets.
 
 ## Constraints
 
-- All rings in a search result are aromatic.
+- Results may be aromatic or neutral quinoidal sp2 ring systems.
+- Set `aromatic_only=true` to restrict results to RDKit-aromatic rings.
 - Symmetry-equivalent edges are collapsed and canonical duplicates are removed.
 - The search is bounded by ring count, heavy-atom count, beam width, expansion
   count, and result count.
-- Templates with an empty `fusion_edges` list cannot be used as an extension in
-  fused-core search.
+- Aromatic C-C, C-N, and N-N bonds are valid fusion sites. Check each site's
+  atom types, ring membership, and hydrogen counts.
 - Structural validity is not synthesis feasibility or a target-property score.
 
 ## CReM database modes

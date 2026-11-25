@@ -98,6 +98,8 @@ def validate_smiles(smiles: str) -> ValidationReport:
         messages.append(f"structure contains {fragment_count} disconnected components")
     if any(atom.GetSymbol() not in _ALLOWED_ELEMENTS for atom in molecule.GetAtoms()):
         messages.append("structure contains an unsupported element")
+    if any(atom.GetNumRadicalElectrons() > 0 for atom in molecule.GetAtoms()):
+        messages.append("structure contains an unpaired electron")
     return ValidationReport(
         valid=not messages,
         canonical_smiles=canonical,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib
+from collections import Counter
 from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 
@@ -85,6 +86,8 @@ class MolcanoBackend:
         if len(fragments) < 2:
             raise InvalidStructureError("fused-ring assembly requires at least two fragments")
         fragment_maps: list[set[int]] = []
+        parsed_fragments: list[Chem.Mol] = []
+        map_occurrences: Counter[int] = Counter()
         for index, fragment in enumerate(fragments):
             if not isinstance(fragment, str) or not fragment.strip():
                 raise InvalidStructureError(f"fragment {index} must be a non-empty string")
@@ -107,6 +110,8 @@ class MolcanoBackend:
                     f"fragment {index} repeats an atom-map junction tag"
                 )
             fragment_maps.append(set(maps))
+            parsed_fragments.append(molecule)
+            map_occurrences.update(maps)
 
         # Every fragment must be reachable through at least one shared junction.
         # This catches unassemblable tag sets before MOLCANO silently drops input.
@@ -126,6 +131,9 @@ class MolcanoBackend:
             raise InvalidStructureError(
                 "fragments do not share a connected set of junction tags"
             )
+        expected_atoms = sum(
+            molecule.GetNumAtoms() for molecule in parsed_fragments
+        ) - sum(count - 1 for count in map_occurrences.values() if count > 1)
 
         converter = self._converter()
         assembled = converter.decode(fragments, max_attempt=max(2, max_attempts))
@@ -134,6 +142,11 @@ class MolcanoBackend:
                 "MOLCANO could not combine the fragments into one connected structure"
             )
         molecule = parse_molecule(assembled)
+        if molecule.GetNumAtoms() != expected_atoms:
+            raise OperationFailedError(
+                "MOLCANO did not merge every input fragment: "
+                f"expected {expected_atoms} heavy atoms, got {molecule.GetNumAtoms()}"
+            )
         for atom in molecule.GetAtoms():
             atom.SetAtomMapNum(0)
         try:

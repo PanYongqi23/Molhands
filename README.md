@@ -32,8 +32,9 @@ assembly. MOLCANO is optional for other projects.
 MolHands separates two kinds of fragment data:
 
 - A bundled, versioned library of 36 aromatic ring templates. These templates
-  carry stable fusion-edge IDs and are translated by MolHands into MOLCANO
-  junction notation.
+  carry graph-derived C-C, C-N, and N-N fusion sites and are translated by
+  MolHands into MOLCANO junction notation. Bridgehead and non-peripheral sites
+  are included rather than filtered out in advance.
 - An external CReM fragment database for mutation, growth, linking, and
   substituent exploration. The installer uses an existing configured ChEMBL
   database when it finds one; otherwise it downloads the official compressed
@@ -169,7 +170,7 @@ server from the example above.
 
 ## Status
 
-Version 0.2.0 adds the generic template library, edge-aware fused-core
+Version 0.2.1 adds the generic template library, edge-aware fused-core
 construction, bounded combinatorial search, dataset installation, and workspace
 data configuration. RDKit operations, CReM-backed
 fragment operations, MOLCANO-backed fused-ring assembly, candidate provenance,
@@ -181,6 +182,6 @@ MOLCANO's deterministic converter and fusion path does not require model
 weights. The optional checkpoint would add a learned proposal prior, not a
 replacement for MolHands validation.
 
-The current suite has 24 passing tests. It includes a genuine MOLCANO ring
+The current suite has 25 passing tests. It includes a genuine MOLCANO ring
 assembly from three fragments, MCP tool discovery and invocation, CReM fragment
 mutation, candidate lineage, and cross-batch duplicate rejection.

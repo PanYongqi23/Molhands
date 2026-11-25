@@ -8,15 +8,15 @@ MolHands uses two complementary fragment systems. They are not interchangeable.
 aromatic rings, heterocycles, and fused-ring seeds. It currently contains 36
 templates.
 
-Every template is built and validated at startup. Its fusion edges are computed
-from the molecular graph rather than hand-written atom-map strings. An edge is
-offered only when it is an aromatic carbon-carbon bond on the outer perimeter
-and both atoms can release a hydrogen in order to join another ring.
+Every template is built and validated at startup. Its fusion sites are computed
+from the molecular graph rather than hand-written atom-map strings. Aromatic
+C-C, C-N, and N-N ring bonds are exposed, including bridgehead and non-peripheral
+bonds. Each site records its bond-ring membership and anchor hydrogen counts.
 
-Some heterocycles have no such edge. For example, alternating 1,3,5-triazine has
-only carbon-nitrogen ring bonds. It remains available as a seed or reference,
-but reports an empty `fusion_edges` list rather than pretending it can be fused
-through an invalid C-C edge.
+Alternating heterocycles such as 1,3,5-triazine therefore expose C-N sites.
+MOLCANO assembly and RDKit sanitization decide whether a selected pair produces
+a valid structure. A chemically impossible combination raises a specific
+fusion error instead of disappearing from the site list.
 
 Agents should use template IDs and edge IDs:
 
@@ -33,6 +33,10 @@ Agents do not need to write or repair those atom-map strings.
 Shared-edge template operations create fused rings. For two complete rings or
 larger fragments connected through a sigma bond or linker, register the
 fragments as references and use the CReM-backed `link_fragments` operation.
+
+Template search permits neutral quinoidal and other non-aromatic sp2 fused
+systems by default. Set `aromatic_only=true` when the research question
+specifically requires every ring to be RDKit-aromatic.
 
 ## Standard CReM database
 

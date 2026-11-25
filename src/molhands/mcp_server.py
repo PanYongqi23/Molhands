@@ -279,6 +279,7 @@ def molhands_search_fused_cores(
     max_results: int = 10,
     beam_width: int = 24,
     max_heavy_atoms: int = 80,
+    aromatic_only: bool = False,
 ) -> list[CandidateRecord]:
     """Build a bounded, deduplicated set of new aromatic fused-ring cores."""
     return _get_editor().search_fused_cores(
@@ -290,6 +291,7 @@ def molhands_search_fused_cores(
         max_results=max_results,
         beam_width=beam_width,
         max_heavy_atoms=max_heavy_atoms,
+        aromatic_only=aromatic_only,
     )
 
 

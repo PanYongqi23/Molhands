@@ -20,6 +20,8 @@ class FusionEdge(BaseModel):
     edge_id: str
     atom_indices: list[int]
     atoms: list[str]
+    bond_ring_membership: int
+    anchor_hydrogens: list[int]
 
 
 class FragmentTemplate(BaseModel):
@@ -54,37 +56,66 @@ def _fusion_edges(molecule: Chem.Mol) -> list[FusionEdge]:
     for bond in molecule.GetBonds():
         begin = bond.GetBeginAtom()
         end = bond.GetEndAtom()
-        if not bond.GetIsAromatic() or membership.get(bond.GetIdx()) != 1:
+        if not bond.GetIsAromatic() or membership.get(bond.GetIdx()) is None:
             continue
-        if begin.GetSymbol() != "C" or end.GetSymbol() != "C":
-            continue
-        if begin.GetTotalNumHs() < 1 or end.GetTotalNumHs() < 1:
+        if begin.GetSymbol() not in {"C", "N"} or end.GetSymbol() not in {"C", "N"}:
             continue
         atom_indices = sorted([begin.GetIdx(), end.GetIdx()])
+        atoms_by_index = {
+            begin.GetIdx(): begin.GetSymbol(),
+            end.GetIdx(): end.GetSymbol(),
+        }
+        hydrogens_by_index = {
+            begin.GetIdx(): begin.GetTotalNumHs(),
+            end.GetIdx(): end.GetTotalNumHs(),
+        }
         edges.append(
             FusionEdge(
                 edge_id=f"edge_{atom_indices[0]}_{atom_indices[1]}",
                 atom_indices=atom_indices,
-                atoms=["C", "C"],
+                atoms=[atoms_by_index[index] for index in atom_indices],
+                bond_ring_membership=membership.get(bond.GetIdx(), 1),
+                anchor_hydrogens=[
+                    hydrogens_by_index[index] for index in atom_indices
+                ],
             )
         )
     return edges
 
 
-def tagged_fragment(smiles: str, edge: FusionEdge) -> str:
+def tagged_fragment(
+    smiles: str,
+    edge: FusionEdge,
+    *,
+    reverse: bool = False,
+) -> str:
     molecule = Chem.RWMol(parse_molecule(smiles))
-    for map_number, atom_index in enumerate(edge.atom_indices, start=1):
+    atom_indices = list(reversed(edge.atom_indices)) if reverse else edge.atom_indices
+    for map_number, atom_index in enumerate(atom_indices, start=1):
         atom = molecule.GetAtomWithIdx(atom_index)
+        if atom.GetSymbol() not in {"C", "N"}:
+            raise InvalidStructureError(
+                f"edge {edge.edge_id} contains unsupported anchor atom {atom.GetSymbol()}"
+            )
         atom.SetAtomMapNum(map_number)
-        if atom.GetIsAromatic():
-            atom.SetNumExplicitHs(0)
-            atom.SetNoImplicit(True)
+        atom.SetNumExplicitHs(0)
+        atom.SetNoImplicit(True)
     tagged = canonicalize(molecule.GetMol())
     if Chem.MolFromSmarts(tagged) is None:
         raise InvalidStructureError(
             f"could not create MOLCANO junction notation for edge {edge.edge_id}"
         )
     return tagged
+
+
+def _require_sp2_ring_atoms(smiles: str) -> None:
+    molecule = parse_molecule(smiles)
+    for atom in molecule.GetAtoms():
+        if atom.IsInRing() and atom.GetHybridization() != Chem.HybridizationType.SP2:
+            raise InvalidStructureError(
+                "fusion produced a saturated ring atom; the fused core must remain "
+                "aromatic or conjugated sp2"
+            )
 
 
 class FragmentTemplateRegistry:
@@ -212,20 +243,42 @@ class FragmentTemplateRegistry:
         *,
         max_attempts: int = 12,
     ) -> tuple[str, dict[str, Any]]:
-        fragments = [
-            tagged_fragment(candidate_smiles, candidate_edge),
-            tagged_fragment(template.smiles, template_edge),
-        ]
-        assembled, provenance = backend.fuse(fragments, max_attempts=max_attempts)
-        provenance.update(
-            {
-                "template_library_version": self.version,
-                "candidate_edge_id": candidate_edge.edge_id,
-                "extension_template_id": template.template_id,
-                "extension_edge_id": template_edge.edge_id,
-            }
+        if sorted(candidate_edge.atoms) != sorted(template_edge.atoms):
+            raise InvalidStructureError(
+                "fusion edges have incompatible anchor atom types: "
+                f"{candidate_edge.atoms} vs {template_edge.atoms}"
+            )
+        candidate_fragment = tagged_fragment(candidate_smiles, candidate_edge)
+        failures: list[str] = []
+        for reverse, orientation in ((False, "same"), (True, "reversed")):
+            template_fragment = tagged_fragment(
+                template.smiles,
+                template_edge,
+                reverse=reverse,
+            )
+            try:
+                assembled, provenance = backend.fuse(
+                    [candidate_fragment, template_fragment],
+                    max_attempts=max_attempts,
+                )
+            except MolHandsError as exc:
+                failures.append(f"{orientation}: {exc}")
+                continue
+            provenance.update(
+                {
+                    "template_library_version": self.version,
+                    "candidate_edge_id": candidate_edge.edge_id,
+                    "extension_template_id": template.template_id,
+                    "extension_edge_id": template_edge.edge_id,
+                    "template_edge_orientation": orientation,
+                }
+            )
+            _require_sp2_ring_atoms(assembled)
+            return assembled, provenance
+        raise InvalidStructureError(
+            "could not produce a valid fusion for the selected edges; "
+            + " | ".join(failures)
         )
-        return assembled, provenance
 
     def search_fused_cores(
         self,
@@ -238,6 +291,7 @@ class FragmentTemplateRegistry:
         max_results: int = 10,
         beam_width: int = 24,
         max_heavy_atoms: int = 80,
+        aromatic_only: bool = False,
         max_expansions: int = 20_000,
     ) -> list[tuple[str, dict[str, Any]]]:
         seed = canonicalize(parse_molecule(seed_smiles))
@@ -275,15 +329,18 @@ class FragmentTemplateRegistry:
                 current_edges = self.unique_fusion_edges(node.smiles)
                 for template in templates:
                     template_edges = self.unique_fusion_edges(template.smiles)
-                    for current_edge, tagged_current in current_edges:
-                        for template_edge, tagged_template in template_edges:
+                    for current_edge, _ in current_edges:
+                        for template_edge, _ in template_edges:
                             if expansions >= max_expansions:
                                 break
                             expansions += 1
-                            fragments = [tagged_current, tagged_template]
                             try:
-                                assembled, provenance = backend.fuse(
-                                    fragments,
+                                assembled, provenance = self.fuse_pair(
+                                    backend,
+                                    node.smiles,
+                                    current_edge,
+                                    template,
+                                    template_edge,
                                     max_attempts=12,
                                 )
                             except (MolHandsError, RuntimeError, ValueError):
@@ -295,7 +352,25 @@ class FragmentTemplateRegistry:
                                 continue
                             if validation.ring_count > max_rings:
                                 continue
-                            if validation.ring_count != validation.aromatic_ring_count:
+                            molecule = parse_molecule(assembled)
+                            ring_atoms = [
+                                atom for atom in molecule.GetAtoms() if atom.IsInRing()
+                            ]
+                            if not ring_atoms or any(
+                                not atom.IsInRing() for atom in molecule.GetAtoms()
+                            ):
+                                continue
+                            if any(
+                                atom.GetHybridization()
+                                != Chem.HybridizationType.SP2
+                                for atom in ring_atoms
+                            ):
+                                continue
+                            if (
+                                aromatic_only
+                                and validation.ring_count
+                                != validation.aromatic_ring_count
+                            ):
                                 continue
                             if (validation.heavy_atoms or 0) > max_heavy_atoms:
                                 continue

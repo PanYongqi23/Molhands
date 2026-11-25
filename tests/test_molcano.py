@@ -5,7 +5,8 @@ from pathlib import Path
 import pytest
 
 from molhands import MolHands
-from molhands.errors import InvalidStructureError
+from molhands.errors import InvalidStructureError, OperationFailedError
+from molhands.templates import tagged_fragment
 
 pytest.importorskip("molcano.converter")
 
@@ -89,3 +90,17 @@ def test_molcano_rejects_invalid_or_unassemblable_fragments(
 
     with pytest.raises(InvalidStructureError, match="connected set of junction tags"):
         editor.fuse_fragments(["[c:1]1[c:2]cccc1", "[c:3]1[c:4]cccc1"])
+
+    benzene_edge = editor.templates.get("benzene").fusion_edges[0]
+    pyridine_cn_edge = next(
+        edge
+        for edge in editor.templates.get("pyridine").fusion_edges
+        if sorted(edge.atoms) == ["C", "N"]
+    )
+    with pytest.raises(OperationFailedError, match="did not merge every input"):
+        editor.fuse_fragments(
+            [
+                tagged_fragment("c1ccccc1", benzene_edge),
+                tagged_fragment("c1ccncc1", pyridine_cn_edge),
+            ]
+        )

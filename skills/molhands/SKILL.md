@@ -45,7 +45,8 @@ selects operations; MolHands constructs and verifies molecular candidates.
     `candidate_edge_id` from `molhands_inspect_candidate.fusion_edges` and a
     `template_edge_id` from the template listing.
   - Bounded exploration: call `molhands_search_fused_cores` with a small
-    template subset, ring bounds, and a result limit.
+    template subset, ring bounds, and a result limit. Set `aromatic_only=true`
+    only when the research question excludes quinoidal/non-aromatic cores.
   - Exact MOLCANO round-trip/debugging: call `molhands_decompose_structure`,
     then `molhands_fuse_fragments` with the returned tags.
 

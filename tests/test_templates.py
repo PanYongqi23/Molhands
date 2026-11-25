@@ -30,9 +30,12 @@ def test_template_library_is_versioned_and_self_validating() -> None:
     benzene = registry.get("benzene")
     assert benzene.ring_count == 1
     assert benzene.fusion_edges
+    naphthalene = registry.get("naphthalene")
+    assert any(edge.bond_ring_membership == 2 for edge in naphthalene.fusion_edges)
 
     triazine = registry.get("triazine-135")
-    assert triazine.fusion_edges == []
+    assert triazine.fusion_edges
+    assert any("N" in edge.atoms for edge in triazine.fusion_edges)
 
     for template in registry.list(limit=len(registry)):
         if not template.fusion_edges:
@@ -78,6 +81,7 @@ def test_bounded_fused_core_search_returns_distinct_aromatic_products(
         max_rings=2,
         max_results=8,
         beam_width=8,
+        aromatic_only=True,
     )
     assert 3 <= len(candidates) <= 8
     assert len({candidate.smiles_sha256 for candidate in candidates}) == len(candidates)
@@ -87,6 +91,84 @@ def test_bounded_fused_core_search_returns_distinct_aromatic_products(
     )
     assert all(candidate.operation == "search_fused_cores" for candidate in candidates)
     assert all(candidate.provenance["search_path"] for candidate in candidates)
+
+
+def test_cn_and_nonperipheral_site_fusion_are_supported(tmp_path: Path) -> None:
+    editor = MolHands(state_dir=tmp_path)
+    pyridine = editor.templates.get("pyridine")
+    pyrrole = editor.templates.get("pyrrole")
+    pyridine_edge = next(
+        edge for edge in pyridine.fusion_edges if sorted(edge.atoms) == ["C", "N"]
+    )
+    pyrrole_edge = next(
+        edge for edge in pyrrole.fusion_edges if sorted(edge.atoms) == ["C", "N"]
+    )
+
+    candidate = editor.fuse_candidate_with_template(
+        editor.register_template("pyridine").candidate_id,
+        candidate_edge_id=pyridine_edge.edge_id,
+        template_id="pyrrole",
+        template_edge_id=pyrrole_edge.edge_id,
+    )
+    assert candidate.canonical_smiles == "c1ccn2cccc2c1"
+    assert candidate.validation.aromatic_ring_count == 2
+
+    pyridazine = editor.templates.get("pyridazine")
+    bridgehead_edge = next(
+        edge
+        for edge in pyridazine.fusion_edges
+        if edge.anchor_hydrogens == [0, 0]
+    )
+    nonaromatic = editor.fuse_candidate_with_template(
+        editor.register_template("pyridazine").candidate_id,
+        candidate_edge_id=bridgehead_edge.edge_id,
+        template_id="pyridazine",
+        template_edge_id=bridgehead_edge.edge_id,
+    )
+    assert nonaromatic.validation.ring_count == 2
+    assert nonaromatic.validation.aromatic_ring_count == 0
+
+    default_search = MolHands(state_dir=tmp_path / "default-search").search_fused_cores(
+        seed_template_id="pyridazine",
+        template_ids=["pyridazine"],
+        min_rings=2,
+        max_rings=2,
+        max_results=10,
+        beam_width=8,
+    )
+    assert any(
+        candidate.validation.aromatic_ring_count == 0
+        for candidate in default_search
+    )
+
+    aromatic_search = MolHands(state_dir=tmp_path / "aromatic-search").search_fused_cores(
+        seed_template_id="pyridazine",
+        template_ids=["pyridazine"],
+        min_rings=2,
+        max_rings=2,
+        max_results=10,
+        beam_width=8,
+        aromatic_only=True,
+    )
+    assert all(
+        candidate.validation.aromatic_ring_count == candidate.validation.ring_count
+        for candidate in aromatic_search
+    )
+
+    naphthalene = editor.register_template("naphthalene")
+    internal_edge = next(
+        edge
+        for edge in editor.templates.get("naphthalene").fusion_edges
+        if edge.bond_ring_membership == 2
+    )
+    benzene_edge = editor.templates.get("benzene").fusion_edges[0]
+    with pytest.raises(InvalidStructureError, match="could not produce a valid fusion"):
+        editor.fuse_candidate_with_template(
+            naphthalene.candidate_id,
+            candidate_edge_id=internal_edge.edge_id,
+            template_id="benzene",
+            template_edge_id=benzene_edge.edge_id,
+        )
 
 
 def test_bounded_search_rejects_unsafe_limits(tmp_path: Path) -> None:

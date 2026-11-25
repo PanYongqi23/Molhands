@@ -29,13 +29,18 @@ Last updated: 2026-11-25
 
 ## Validation status
 
-- `24 passed` in the local Windows environment.
+- `25 passed` in the local Windows environment.
 - CHANCE profile reports ready with MOLCANO `1.0.1.dev1+gfb606b549`.
 - CHANCE uses the existing local CReM v0 database
   `chembl33_sa25_f5.db` (13.5 GB uncompressed).
 - The large ChEMBL database generated a real CReM fragment mutation.
 - Template search produced distinct aromatic two-ring cores from benzene,
   pyridine, and thiophene.
+- C-N fusion produced an indolizine-type structure from pyridine and pyrrole.
+- Non-peripheral/bridgehead sites are exposed and can produce valid neutral,
+  all-ring sp2 quinoidal bicyclic products.
+- MOLCANO output must contain every input fragment atom; silent partial merges
+  are rejected.
 - Three map-tagged benzene fragments assemble into phenanthrene:
   `c1ccc2c(c1)ccc1ccccc12`, C14H10, three aromatic rings.
 - Naphthalene decomposition round-trips to the same reference and is rejected as
@@ -56,9 +61,9 @@ Last updated: 2026-11-25
 - MCP v2.3 is used; older FastMCP client examples are not compatible.
 - CReM v0 databases do not support `make_cycle`; CHANCE uses MOLCANO for fused
   ring construction.
-- The template library currently exposes outer aromatic C-C fusion edges only.
-  Carbon-nitrogen and charged bridgehead fusion require a later, separately
-  validated grammar.
+- Search currently requires every heavy atom to remain inside the fused ring
+  system and ring atoms to be sp2. Non-ring linker combinations use CReM's
+  `link_fragments` operation.
 
 ## Next
 

@@ -512,6 +512,7 @@ class MolHands:
         max_results: int = 10,
         beam_width: int = 24,
         max_heavy_atoms: int = 80,
+        aromatic_only: bool = False,
     ) -> list[CandidateRecord]:
         if self.profile == "chance":
             self.molcano.require()
@@ -545,6 +546,7 @@ class MolHands:
             max_results=max_results,
             beam_width=beam_width,
             max_heavy_atoms=max_heavy_atoms,
+            aromatic_only=aromatic_only,
         )
         return self._add_generated(
             generated=generated,
@@ -561,6 +563,7 @@ class MolHands:
                 "max_results": max_results,
                 "beam_width": beam_width,
                 "max_heavy_atoms": max_heavy_atoms,
+                "aromatic_only": aromatic_only,
                 "template_library_version": self.templates.version,
             },
         )
