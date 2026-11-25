@@ -10,8 +10,15 @@ from molhands.errors import InvalidStructureError
 pytest.importorskip("molcano.converter")
 
 
-def test_decompose_and_fuse_naphthalene_round_trip(tmp_path: Path) -> None:
-    editor = MolHands(profile="chance", state_dir=tmp_path)
+def test_decompose_and_fuse_naphthalene_round_trip(
+    tmp_path: Path,
+    chance_crem_db: Path,
+) -> None:
+    editor = MolHands(
+        profile="chance",
+        state_dir=tmp_path,
+        crem_db=chance_crem_db,
+    )
     reference = editor.register_reference("c1ccc2ccccc2c1")
 
     fragments = editor.decompose_structure(reference.candidate_id)
@@ -33,8 +40,15 @@ def test_decompose_and_fuse_naphthalene_round_trip(tmp_path: Path) -> None:
         raise AssertionError("unchanged fused structure should not become a new candidate")
 
 
-def test_molcano_builds_a_genuinely_new_fused_ring_topology(tmp_path: Path) -> None:
-    editor = MolHands(profile="chance", state_dir=tmp_path)
+def test_molcano_builds_a_genuinely_new_fused_ring_topology(
+    tmp_path: Path,
+    chance_crem_db: Path,
+) -> None:
+    editor = MolHands(
+        profile="chance",
+        state_dir=tmp_path,
+        crem_db=chance_crem_db,
+    )
     health = editor.health()
     molcano = next(backend for backend in health.backends if backend.name == "molcano")
     assert health.ready is True
@@ -60,8 +74,15 @@ def test_molcano_builds_a_genuinely_new_fused_ring_topology(tmp_path: Path) -> N
     assert batch.candidate_ids == [candidate.candidate_id]
 
 
-def test_molcano_rejects_invalid_or_unassemblable_fragments(tmp_path: Path) -> None:
-    editor = MolHands(profile="chance", state_dir=tmp_path)
+def test_molcano_rejects_invalid_or_unassemblable_fragments(
+    tmp_path: Path,
+    chance_crem_db: Path,
+) -> None:
+    editor = MolHands(
+        profile="chance",
+        state_dir=tmp_path,
+        crem_db=chance_crem_db,
+    )
 
     with pytest.raises(InvalidStructureError, match="not valid MOLCANO notation"):
         editor.fuse_fragments(["[c:1]1[c:2]cccc1", "not-a-fragment"])

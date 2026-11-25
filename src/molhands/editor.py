@@ -20,6 +20,7 @@ from .chemistry import (
     structural_inventory,
     validate_smiles,
 )
+from .config import resolve_crem_database, resolve_state_dir
 from .errors import (
     BackendUnavailableError,
     DuplicateCandidateError,
@@ -28,6 +29,7 @@ from .errors import (
 )
 from .models import BackendStatus, BatchRecord, CandidateRecord, HealthReport
 from .store import CandidateStore, record_candidate
+from .templates import FragmentTemplate, FragmentTemplateRegistry
 
 
 def _package_version(name: str) -> str | None:
@@ -35,6 +37,14 @@ def _package_version(name: str) -> str | None:
         return version(name)
     except PackageNotFoundError:
         return None
+
+
+def _bounded_int(value: int, *, name: str, minimum: int, maximum: int) -> int:
+    if not minimum <= value <= maximum:
+        raise InvalidStructureError(
+            f"{name} must be between {minimum} and {maximum}"
+        )
+    return value
 
 
 class MolHands:
@@ -47,24 +57,21 @@ class MolHands:
         state_dir: str | Path | None = None,
         crem_db: str | Path | None = None,
         fragment_source: str | Path | None = None,
+        template_source: str | Path | None = None,
         enforce_profile: bool = True,
     ):
         self.profile = (profile or os.environ.get("MOLHANDS_PROFILE") or "general").lower()
         if self.profile not in {"general", "chance"}:
             raise ValueError("MOLHANDS_PROFILE must be 'general' or 'chance'")
 
-        root = Path(
-            state_dir
-            or os.environ.get("MOLHANDS_STATE_DIR")
-            or (Path.cwd() / ".molhands")
-        ).resolve()
+        root = resolve_state_dir(state_dir)
         root.mkdir(parents=True, exist_ok=True)
         self.state_dir = root
-        self.crem_db = Path(
-            crem_db
-            or os.environ.get("MOLHANDS_CREM_DB")
-            or (root / "crem_fragments.db")
-        ).resolve()
+        self.crem_db = resolve_crem_database(
+            profile=self.profile,
+            state_dir=root,
+            explicit=crem_db,
+        )
 
         source = fragment_source or os.environ.get("MOLHANDS_FRAGMENT_SOURCE")
         if source:
@@ -76,18 +83,28 @@ class MolHands:
 
         self.store = CandidateStore(root / "candidates.db")
         self.molcano = MolcanoBackend(required=self.profile == "chance")
+        template_path = template_source or os.environ.get("MOLHANDS_TEMPLATE_SOURCE")
+        self.templates = FragmentTemplateRegistry(template_path)
         self.crem = CremBackend(
             self.crem_db,
             fragment_source=self.fragment_source,
+            required=self.profile == "chance",
         )
 
         if enforce_profile:
             self._enforce_profile()
 
     def _enforce_profile(self) -> None:
-        if self.profile == "chance" and not self.molcano.status().available:
+        unavailable = [
+            backend.name
+            for backend in (self.molcano.status(), self.crem.status())
+            if backend.required and not backend.available
+        ]
+        if unavailable:
             raise BackendUnavailableError(
-                "The CHANCE profile requires MOLCANO. Install it with scripts/install.ps1."
+                "The CHANCE profile requires these unavailable backends: "
+                + ", ".join(unavailable)
+                + ". Install MOLCANO and configure a CReM fragment database."
             )
 
     def health(self) -> HealthReport:
@@ -103,11 +120,14 @@ class MolHands:
             self.molcano.status(),
         ]
         return HealthReport(
-            version=_package_version("molhands") or "0.1.0.dev0",
+            version=_package_version("molhands") or "0.2.0.dev0",
             profile=self.profile,
             ready=all(item.available for item in backends if item.required or item.name == "rdkit"),
             state_db=str(self.store.path),
             crem_db=str(self.crem_db),
+            template_library=str(self.templates.source),
+            template_library_version=self.templates.version,
+            template_count=len(self.templates),
             backends=backends,
         )
 
@@ -145,6 +165,12 @@ class MolHands:
             "candidate": record.model_dump(mode="json"),
             "descriptors": descriptor_summary(record.canonical_smiles),
             "structure": structural_inventory(record.canonical_smiles),
+            "fusion_edges": [
+                edge.model_dump(mode="json")
+                for edge, _ in self.templates.unique_fusion_edges(
+                    record.canonical_smiles
+                )
+            ],
         }
 
     def compare_candidates(self, parent_candidate_id: str, child_candidate_id: str) -> dict[str, Any]:
@@ -202,6 +228,8 @@ class MolHands:
         seed: int | None = None,
         max_size: int = 10,
     ) -> list[CandidateRecord]:
+        _bounded_int(limit, name="limit", minimum=1, maximum=100)
+        _bounded_int(max_size, name="max_size", minimum=0, maximum=40)
         parent = self.store.get(candidate_id)
         generated = self.crem.mutate(
             parent.canonical_smiles,
@@ -226,6 +254,8 @@ class MolHands:
         seed: int | None = None,
         max_atoms: int = 4,
     ) -> list[CandidateRecord]:
+        _bounded_int(limit, name="limit", minimum=1, maximum=100)
+        _bounded_int(max_atoms, name="max_atoms", minimum=1, maximum=20)
         parent = self.store.get(candidate_id)
         generated = self.crem.grow(
             parent.canonical_smiles,
@@ -251,6 +281,8 @@ class MolHands:
         seed: int | None = None,
         max_atoms: int = 4,
     ) -> list[CandidateRecord]:
+        _bounded_int(limit, name="limit", minimum=1, maximum=100)
+        _bounded_int(max_atoms, name="max_atoms", minimum=1, maximum=20)
         left = self.store.get(left_candidate_id)
         right = self.store.get(right_candidate_id)
         generated = self.crem.link(
@@ -278,6 +310,13 @@ class MolHands:
         ring_size_min: int = 5,
         ring_size_max: int = 7,
     ) -> list[CandidateRecord]:
+        _bounded_int(limit, name="limit", minimum=1, maximum=100)
+        _bounded_int(ring_size_min, name="ring_size_min", minimum=3, maximum=20)
+        _bounded_int(ring_size_max, name="ring_size_max", minimum=3, maximum=20)
+        if ring_size_min > ring_size_max:
+            raise InvalidStructureError(
+                "ring_size_min cannot exceed ring_size_max"
+            )
         parent = self.store.get(candidate_id)
         generated = self.crem.cycle(
             parent.canonical_smiles,
@@ -307,6 +346,7 @@ class MolHands:
         replace_all: bool = False,
         limit: int = 10,
     ) -> list[CandidateRecord]:
+        _bounded_int(limit, name="limit", minimum=1, maximum=100)
         parent = self.store.get(candidate_id)
         generated = replace_substructure(
             parent.canonical_smiles,
@@ -384,6 +424,147 @@ class MolHands:
         record = self.store.get(candidate_id)
         return self.molcano.decompose(record.canonical_smiles)
 
+    def list_fragment_templates(
+        self,
+        *,
+        query: str = "",
+        kind: str | None = None,
+        limit: int = 100,
+    ) -> list[FragmentTemplate]:
+        return self.templates.list(
+            query=query,
+            kind=kind,
+            limit=max(1, min(limit, len(self.templates))),
+        )
+
+    def register_template(
+        self,
+        template_id: str,
+        *,
+        label: str | None = None,
+    ) -> CandidateRecord:
+        template = self.templates.get(template_id)
+        return self.register_reference(
+            template.smiles,
+            label=label or f"template:{template.template_id}",
+        )
+
+    def fuse_candidate_with_template(
+        self,
+        candidate_id: str,
+        *,
+        candidate_edge_id: str,
+        template_id: str,
+        template_edge_id: str,
+        max_attempts: int = 12,
+    ) -> CandidateRecord:
+        _bounded_int(max_attempts, name="max_attempts", minimum=2, maximum=200)
+        if self.profile == "chance":
+            self.molcano.require()
+        parent = self.store.get(candidate_id)
+        template = self.templates.get(template_id)
+        candidate_edges = {
+            edge.edge_id: edge
+            for edge, _ in self.templates.unique_fusion_edges(parent.canonical_smiles)
+        }
+        template_edges = {edge.edge_id: edge for edge in template.fusion_edges}
+        if candidate_edge_id not in candidate_edges:
+            raise InvalidStructureError(
+                f"unknown or non-fusible candidate edge: {candidate_edge_id}"
+            )
+        if template_edge_id not in template_edges:
+            raise InvalidStructureError(
+                f"unknown or non-fusible template edge: {template_edge_id}"
+            )
+        smiles, provenance = self.templates.fuse_pair(
+            self.molcano,
+            parent.canonical_smiles,
+            candidate_edges[candidate_edge_id],
+            template,
+            template_edges[template_edge_id],
+            max_attempts=max_attempts,
+        )
+        provenance["diffs_from_parents"] = [
+            molecule_diff(parent.canonical_smiles, smiles)
+        ]
+        return self._add_generated(
+            generated=[(smiles, provenance)],
+            operation="fuse_candidate_with_template",
+            backend=self.molcano.name,
+            backend_version=self.molcano.version,
+            parent_candidate_ids=[candidate_id],
+            parameters={
+                "candidate_edge_id": candidate_edge_id,
+                "template_id": template_id,
+                "template_edge_id": template_edge_id,
+                "max_attempts": max_attempts,
+            },
+        )[0]
+
+    def search_fused_cores(
+        self,
+        *,
+        seed_template_id: str | None = None,
+        seed_candidate_id: str | None = None,
+        template_ids: list[str] | None = None,
+        min_rings: int = 2,
+        max_rings: int = 3,
+        max_results: int = 10,
+        beam_width: int = 24,
+        max_heavy_atoms: int = 80,
+    ) -> list[CandidateRecord]:
+        if self.profile == "chance":
+            self.molcano.require()
+        if (seed_template_id is None) == (seed_candidate_id is None):
+            raise InvalidStructureError(
+                "provide exactly one of seed_template_id or seed_candidate_id"
+            )
+        if min_rings < 1 or max_rings < min_rings or max_rings > 12:
+            raise InvalidStructureError("ring bounds must satisfy 1 <= min <= max <= 12")
+        if not 1 <= max_results <= 100:
+            raise InvalidStructureError("max_results must be between 1 and 100")
+        if not 1 <= beam_width <= 200:
+            raise InvalidStructureError("beam_width must be between 1 and 200")
+        if not 10 <= max_heavy_atoms <= 300:
+            raise InvalidStructureError("max_heavy_atoms must be between 10 and 300")
+
+        parent_ids: list[str] = []
+        if seed_candidate_id is not None:
+            seed = self.store.get(seed_candidate_id)
+            seed_smiles = seed.canonical_smiles
+            parent_ids = [seed_candidate_id]
+        else:
+            seed_smiles = self.templates.get(str(seed_template_id)).smiles
+
+        generated = self.templates.search_fused_cores(
+            self.molcano,
+            seed_smiles=seed_smiles,
+            template_ids=template_ids,
+            min_rings=min_rings,
+            max_rings=max_rings,
+            max_results=max_results,
+            beam_width=beam_width,
+            max_heavy_atoms=max_heavy_atoms,
+        )
+        return self._add_generated(
+            generated=generated,
+            operation="search_fused_cores",
+            backend=self.molcano.name,
+            backend_version=self.molcano.version,
+            parent_candidate_ids=parent_ids,
+            parameters={
+                "seed_template_id": seed_template_id,
+                "seed_candidate_id": seed_candidate_id,
+                "template_ids": template_ids,
+                "min_rings": min_rings,
+                "max_rings": max_rings,
+                "max_results": max_results,
+                "beam_width": beam_width,
+                "max_heavy_atoms": max_heavy_atoms,
+                "template_library_version": self.templates.version,
+            },
+        )
+
     def fuse_fragments(
         self,
         fragments: list[str],
@@ -391,6 +572,7 @@ class MolHands:
         parent_candidate_ids: list[str] | None = None,
         max_attempts: int = 50,
     ) -> CandidateRecord:
+        _bounded_int(max_attempts, name="max_attempts", minimum=2, maximum=200)
         if self.profile == "chance":
             self.molcano.require()
         for candidate_id in parent_candidate_ids or []:

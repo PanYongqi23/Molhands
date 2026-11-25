@@ -23,6 +23,7 @@ _ALLOWED_ELEMENTS = {
     "Si",
     "P",
     "S",
+    "Se",
     "Cl",
     "Br",
     "I",

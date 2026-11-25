@@ -4,7 +4,18 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+from pathlib import Path
 
+from crem.db import get_db_info
+
+from .config import (
+    configure_crem_database,
+    load_state_config,
+    resolve_crem_database,
+    resolve_state_dir,
+)
+from .datasets import STANDARD_CREM_DATABASE, install_standard_crem_database
 from .editor import MolHands
 
 
@@ -30,6 +41,25 @@ def _parser() -> argparse.ArgumentParser:
     listing.add_argument("--limit", type=int, default=20)
     listing.add_argument("--include-references", action="store_true")
 
+    data = subparsers.add_parser("data", help="manage fragment databases and templates")
+    data_subparsers = data.add_subparsers(dest="data_command", required=True)
+    data_subparsers.add_parser("show", help="show the active fragment data configuration")
+
+    use = data_subparsers.add_parser("use-fragment-db", help="use an existing CReM database")
+    use.add_argument("path")
+    use.add_argument(
+        "--scope",
+        choices=["general", "chance", "all"],
+        default="all",
+    )
+
+    standard = data_subparsers.add_parser(
+        "install-standard-fragment-db",
+        help=f"download and install {STANDARD_CREM_DATABASE.name}",
+    )
+    standard.add_argument("--destination")
+    standard.add_argument("--force", action="store_true")
+
     serve = subparsers.add_parser("serve", help="run the MCP server")
     serve.add_argument("--transport", default="stdio", choices=["stdio", "sse", "streamable-http"])
 
@@ -49,9 +79,55 @@ def _print(value) -> None:
 
 def main() -> None:
     args = _parser().parse_args()
-    if args.command == "serve":
-        import os
+    state_dir = resolve_state_dir(args.state_dir)
+    if args.command == "data":
+        profile = args.profile or os.environ.get("MOLHANDS_PROFILE") or "general"
+        if args.data_command == "show":
+            config = load_state_config(state_dir)
+            database = resolve_crem_database(profile=profile, state_dir=state_dir)
+            database_info = get_db_info(database) if database.exists() else None
+            _print(
+                {
+                    "state_dir": str(state_dir),
+                    "profile": profile,
+                    "active_crem_db": str(database),
+                    "exists": database.exists(),
+                    "database_info": database_info,
+                    "config": config.model_dump(mode="json"),
+                    "standard_database": STANDARD_CREM_DATABASE.model_dump(mode="json"),
+                }
+            )
+        elif args.data_command == "use-fragment-db":
+            database = Path(args.path).expanduser().resolve()
+            if not database.exists():
+                raise SystemExit(f"fragment database does not exist: {database}")
+            config = configure_crem_database(
+                state_dir,
+                database,
+                scope=args.scope,
+            )
+            _print(
+                {
+                    "configured": str(database),
+                    "scope": args.scope,
+                    "state_dir": str(state_dir),
+                    "config": config.model_dump(mode="json"),
+                }
+            )
+        elif args.data_command == "install-standard-fragment-db":
+            result = install_standard_crem_database(
+                state_dir,
+                destination=args.destination,
+                force=args.force,
+                progress=lambda message: print(message, flush=True),
+            )
+            configure_crem_database(state_dir, result.path, scope="all")
+            _print(result)
+        else:
+            raise SystemExit(f"unsupported data command: {args.data_command}")
+        return
 
+    if args.command == "serve":
         os.environ["MOLHANDS_MCP_TRANSPORT"] = args.transport
         from .mcp_server import main as run_mcp
 
@@ -60,7 +136,7 @@ def main() -> None:
 
     editor = MolHands(
         profile=args.profile,
-        state_dir=args.state_dir,
+        state_dir=state_dir,
         enforce_profile=args.command != "doctor",
     )
     if args.command == "doctor":

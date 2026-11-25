@@ -13,6 +13,9 @@ retyped SMILES, to later operations.
 stored canonical structure. `mutate_atom` and `change_bond` should use those
 indices, not indices guessed from a differently ordered SMILES.
 
+The same inspection returns the candidate's currently available `fusion_edges`.
+Those IDs are the valid values for `fuse_candidate_with_template`.
+
 ## Operations
 
 | Operation | Meaning | Backend |
@@ -27,6 +30,10 @@ indices, not indices guessed from a differently ordered SMILES.
 | `make_cycle` | create a ring closure | CReM |
 | `decompose_structure` | expose MOLCANO fragments with junction tags | MOLCANO |
 | `fuse_fragments` | merge fragments via shared atom-map labels | MOLCANO |
+| `list_fragment_templates` | list ring templates and graph-derived fusion edges | MolHands |
+| `register_template` | register a template as a research reference | RDKit |
+| `fuse_candidate_with_template` | fuse one selected template edge to one candidate edge | MOLCANO |
+| `search_fused_cores` | build a bounded, deduplicated fused-core set | MOLCANO |
 | `commit_batch` | atomically validate and accept a batch | MolHands |
 
 For `fuse_fragments`, identical atom-map numbers across fragments denote the
@@ -37,6 +44,23 @@ The backend checks every fragment before assembly. Each fragment must be one
 connected MOLCANO fragment, contain positive atom-map junction tags, and connect
 transitively to every other fragment through shared tags. An unchanged assembly
 that reproduces a known structure is discarded as a duplicate.
+
+## Template-guided fused rings
+
+`list_fragment_templates` returns each template's canonical SMILES, ring count,
+heavy-atom count, tags, and fusion edges. Edge IDs are derived from the canonical
+molecular graph. Some heterocycles expose no fusion edge and can only be used as
+seeds or references.
+
+`fuse_candidate_with_template` performs one explicit edge-level fusion. The
+backend translates both selected edges into MOLCANO notation, assembles the
+structure, removes junction tags, sanitizes it, and records both edge IDs.
+
+`search_fused_cores` expands a bounded frontier. It accepts a template or
+candidate seed, an extension-template subset, ring bounds, a beam width, a
+heavy-atom limit, and a result limit. Symmetry-equivalent edges are collapsed,
+canonical duplicates are discarded, and every retained structure must contain
+only aromatic rings.
 
 ## Reading the evidence
 

@@ -6,6 +6,7 @@ MolHands does not relicense third-party software.
 | --- | --- | --- |
 | RDKit | graph chemistry and validation | BSD-3-Clause |
 | CReM | fragment mutation/growth/linking/ring closure | BSD-3-Clause |
+| CReM ChEMBL fragment databases | optional downloaded fragment data by Pavel Polishchuk | CC BY 4.0, DOI `10.5281/zenodo.16909329` |
 | MOLCANO | fused-fragment notation and assembly | installed separately from upstream |
 | chemicalgof | MOLCANO converter dependency | MIT |
 | t-SMILES | MOLCANO converter dependency | MIT |

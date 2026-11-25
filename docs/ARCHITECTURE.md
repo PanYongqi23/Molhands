@@ -17,11 +17,11 @@ Agent
                     | atomic batch commit          |
                     +-------------+---------------+
                                   |
-              +-------------------+------------------+
-              |                   |                  |
-            RDKit               CReM             MOLCANO
-       atom/bond/core      fragment edits     fragment overlap
-       graph validation    mutate/grow/link   fused-ring assembly
+              +-------------------+------------------+----------------+
+              |                   |                  |                |
+            RDKit               CReM             MOLCANO       Template registry
+       atom/bond/core      fragment edits     fragment overlap   ring/edge metadata
+       graph validation    mutate/grow/link   fused-ring assembly bounded search
                            ring closure
 ```
 
@@ -36,6 +36,10 @@ Agent
    not create a second proposal slot.
 7. Operation provenance records backend, parameters, parents, and prior hashes.
 8. The Agent Skill contains usage rules, not a duplicate implementation.
+9. Ring templates expose graph-derived fusion edges; Agents never hand-write
+   atom-map junction notation.
+10. Combinatorial fused-core search is bounded by ring count, heavy-atom count,
+    beam width, expansion count, and result count.
 
 ## Storage
 
@@ -54,9 +58,13 @@ Override with `MOLHANDS_STATE_DIR`, `MOLHANDS_CREM_DB`, or
 unique `batch_candidates` relation that prevents a candidate from being
 committed twice.
 
+`config.json`, when present, selects the CReM databases used by the general and
+CHANCE profiles. It is local state rather than tracked project configuration.
+
 ## MCP
 
 The MCP server exposes MolHands operations and structured Pydantic records.
+Template listing and fused-core search are first-class Agent tools.
 State is persisted in SQLite so candidate IDs remain usable across tool calls.
 The server exposes structured Pydantic output and an MCP `structured_content`
 payload for Agent clients.

@@ -66,4 +66,7 @@ class HealthReport(BaseModel):
     ready: bool
     state_db: str
     crem_db: str
+    template_library: str
+    template_library_version: str
+    template_count: int
     backends: list[BackendStatus]

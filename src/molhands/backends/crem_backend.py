@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from crem.crem import grow_mol, link_mols, make_cycle, mutate_mol
-from crem.db import create_db
+from crem.db import create_db, get_db_info
 from rdkit import Chem
 
 from ..chemistry import canonicalize, parse_molecule
@@ -31,14 +31,29 @@ def _take_unique(items: Iterable[str], *, limit: int, excluded: set[str]) -> lis
     return output
 
 
+def _canonical_generated(items: Iterable[str]) -> Iterable[str]:
+    for item in items:
+        molecule = Chem.MolFromSmiles(item)
+        if molecule is not None:
+            yield canonicalize(molecule)
+
+
 class CremBackend:
     """CReM operations backed by a local fragment database."""
 
     name = "crem"
 
-    def __init__(self, db_path: str | Path, *, fragment_source: str | Path | None = None):
+    def __init__(
+        self,
+        db_path: str | Path,
+        *,
+        fragment_source: str | Path | None = None,
+        required: bool = False,
+    ):
         self.db_path = Path(db_path)
         self.fragment_source = Path(fragment_source) if fragment_source else None
+        self.required = required
+        self._db_info: dict[str, Any] | None = None
 
     @property
     def version(self) -> str | None:
@@ -56,17 +71,63 @@ class CremBackend:
                 available=False,
                 version=self.version,
                 detail=f"CReM import failed: {exc}",
+                required=self.required,
+            )
+        if not self.db_path.exists():
+            return BackendStatus(
+                name=self.name,
+                available=not self.required,
+                version=self.version,
+                detail=(
+                    f"configured fragment database does not exist: {self.db_path}"
+                    if self.required
+                    else "starter database will be built on first fragment operation"
+                ),
+                required=self.required,
+            )
+        try:
+            info = self.database_info()
+        except (OSError, ValueError, RuntimeError) as exc:
+            return BackendStatus(
+                name=self.name,
+                available=False,
+                version=self.version,
+                detail=f"invalid CReM fragment database: {exc}",
+                required=self.required,
             )
         return BackendStatus(
             name=self.name,
             available=True,
             version=self.version,
-            detail=f"fragment database: {self.db_path}",
+            detail=(
+                f"fragment database v{info['version']}: {self.db_path}; "
+                f"sets={info['has_sets']}"
+            ),
+            required=self.required,
         )
+
+    def database_info(self) -> dict[str, Any]:
+        if self._db_info is None:
+            if not self.db_path.exists():
+                raise BackendUnavailableError(
+                    f"CReM fragment database does not exist: {self.db_path}"
+                )
+            self._db_info = get_db_info(self.db_path)
+        return self._db_info
+
+    def _set_names(self) -> set[str] | None:
+        info = self.database_info()
+        return {"molhands"} if info["has_sets"] else None
 
     def ensure_database(self) -> None:
         if self.db_path.exists():
             return
+        if self.required:
+            raise BackendUnavailableError(
+                f"configured CReM fragment database does not exist: {self.db_path}. "
+                "Run `molhands data use-fragment-db <path>` or "
+                "`molhands data install-standard-fragment-db`."
+            )
         source = self.fragment_source
         if source is None:
             raise BackendUnavailableError(
@@ -86,6 +147,7 @@ class CremBackend:
             frag_mode="both_optimal",
             verbose=False,
         )
+        self._db_info = None
 
     def mutate(
         self,
@@ -107,11 +169,11 @@ class CremBackend:
             max_replacements=1,
             return_mol=False,
             ncores=1,
-            set_names={"molhands"},
+            set_names=self._set_names(),
             seed=seed,
         )
         canonical = _take_unique(
-            (canonicalize(Chem.MolFromSmiles(item)) for item in generated if Chem.MolFromSmiles(item)),
+            _canonical_generated(generated),
             limit=limit,
             excluded={parent_scaffold},
         )
@@ -151,11 +213,11 @@ class CremBackend:
             max_replacements=1,
             return_mol=False,
             ncores=1,
-            set_names={"molhands"},
+            set_names=self._set_names(),
             seed=seed,
         )
         canonical = _take_unique(
-            (canonicalize(Chem.MolFromSmiles(item)) for item in generated if Chem.MolFromSmiles(item)),
+            _canonical_generated(generated),
             limit=limit,
             excluded={parent_smiles},
         )
@@ -197,12 +259,12 @@ class CremBackend:
             max_replacements=1,
             return_mol=False,
             ncores=1,
-            set_names={"molhands"},
+            set_names=self._set_names(),
             seed=seed,
         )
         excluded = {canonicalize(left), canonicalize(right)}
         canonical = _take_unique(
-            (canonicalize(Chem.MolFromSmiles(item)) for item in generated if Chem.MolFromSmiles(item)),
+            _canonical_generated(generated),
             limit=limit,
             excluded=excluded,
         )
@@ -231,6 +293,11 @@ class CremBackend:
         ring_size: tuple[int, int] = (5, 7),
     ) -> list[tuple[str, dict[str, Any]]]:
         self.ensure_database()
+        if int(self.database_info()["version"]) < 1:
+            raise BackendUnavailableError(
+                "CReM ring closure requires a v1 fragment database. "
+                "Use MOLCANO fused-ring operations with the installed v0 database."
+            )
         parent = parse_molecule(smiles)
         parent_smiles = canonicalize(parent)
         generated = make_cycle(
@@ -244,11 +311,11 @@ class CremBackend:
             max_replacements=1,
             return_mol=False,
             ncores=1,
-            set_names={"molhands"},
+            set_names=self._set_names(),
             seed=seed,
         )
         canonical = _take_unique(
-            (canonicalize(Chem.MolFromSmiles(item)) for item in generated if Chem.MolFromSmiles(item)),
+            _canonical_generated(generated),
             limit=limit,
             excluded={parent_smiles},
         )

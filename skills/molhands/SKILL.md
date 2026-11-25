@@ -17,16 +17,20 @@ selects operations; MolHands constructs and verifies molecular candidates.
 - Treat `register_reference` structures as research references, not new results.
 - Use `decompose_structure` and `fuse_fragments` when the research idea requires
   a new fused-ring topology.
+- For template-guided construction, use template and edge IDs returned by
+  `molhands_list_fragment_templates`; do not invent edge IDs.
 - Do not infer synthesis feasibility from structural validity.
 
 ## Workflow
 
 1. Call `molhands_health`.
-2. Register a known starting structure with `molhands_register_reference`.
-3. Inspect it with `molhands_inspect_candidate`.
-4. Choose an operation appropriate to the intended change.
-5. Inspect and compare the returned candidate IDs.
-6. Select distinct candidates and call `molhands_commit_batch` once.
+2. For a fused core, list templates and choose a seed and extension subset.
+3. Register a known starting structure with `molhands_register_reference` or
+   register a seed template with `molhands_register_template`.
+4. Inspect it with `molhands_inspect_candidate`.
+5. Choose an operation appropriate to the intended change.
+6. Inspect and compare the returned candidate IDs.
+7. Select distinct candidates and call `molhands_commit_batch` once.
 
 ## Operation selection
 
@@ -37,14 +41,20 @@ selects operations; MolHands constructs and verifies molecular candidates.
 - Connect two fragments: `molhands_link_fragments`.
 - Close a ring: `molhands_make_cycle`.
 - New fused-ring topology:
-  1. call `molhands_decompose_structure`;
-  2. choose fragments with compatible shared atom-map tags;
-  3. call `molhands_fuse_fragments`;
-  4. inspect the returned candidate.
+  - One controlled edit: call `molhands_fuse_candidate_with_template` with a
+    `candidate_edge_id` from `molhands_inspect_candidate.fusion_edges` and a
+    `template_edge_id` from the template listing.
+  - Bounded exploration: call `molhands_search_fused_cores` with a small
+    template subset, ring bounds, and a result limit.
+  - Exact MOLCANO round-trip/debugging: call `molhands_decompose_structure`,
+    then `molhands_fuse_fragments` with the returned tags.
+
+For search limits, diversity guidance, and database modes, read
+[references/fused-core-search.md](references/fused-core-search.md).
 
 ## Error handling
 
 Read the tool error rather than editing a failed SMILES manually. For atom and
-bond operations, take indices from `molhands_inspect_candidate`. If MOLCANO is
-unavailable in the CHANCE profile, stop: that profile is not valid without the
-fused-ring backend.
+bond operations, take indices from `molhands_inspect_candidate`. If
+`molhands_health` reports a required backend unavailable in the CHANCE profile,
+stop: that profile is not valid without MOLCANO and a configured CReM database.

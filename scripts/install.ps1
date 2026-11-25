@@ -1,3 +1,8 @@
+param(
+    [string]$CremDb = "",
+    [switch]$SkipFragmentDatabase
+)
+
 $ErrorActionPreference = "Stop"
 
 $ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -39,6 +44,27 @@ if (-not (Test-Path -LiteralPath $ChemicalGofZip)) {
 # chemicalgof pins an obsolete RDKit version. CReM needs a current version and
 # MOLCANO's README explicitly recommends relaxing that pin.
 & $VenvPython -m pip install --force-reinstall --no-deps "rdkit==2025.9.1"
+
+$KnownCremDatabases = @(
+    $CremDb,
+    $env:MOLHANDS_CHANCE_CREM_DB,
+    $env:MOLHANDS_CREM_DB,
+    "E:\projects_data\impurity_parse\crem_fragment_dbs\chembl33_sa25_f5.db"
+)
+$ExistingCremDb = $KnownCremDatabases |
+    Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Leaf) } |
+    Select-Object -First 1
+
+if ($ExistingCremDb) {
+    & $VenvPython -m molhands --state-dir (Join-Path $ProjectRoot ".molhands") `
+        data use-fragment-db $ExistingCremDb --scope all
+    Write-Host "Configured existing CReM database: $ExistingCremDb"
+} elseif (-not $SkipFragmentDatabase) {
+    & $VenvPython -m molhands --state-dir (Join-Path $ProjectRoot ".molhands") `
+        data install-standard-fragment-db
+} else {
+    Write-Host "Skipped fragment database installation."
+}
 
 Write-Host ""
 Write-Host "MolHands installation complete."

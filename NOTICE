@@ -4,6 +4,7 @@ MolHands integrates with third-party software that retains its own license:
 
 - RDKit: BSD-3-Clause
 - CReM: BSD-3-Clause
+- CReM ChEMBL fragment databases: CC BY 4.0; downloaded separately
 - MOLCANO: see its upstream LICENSE.md and pyproject.toml; install separately
 - chemicalgof: MIT
 - t-SMILES: MIT

@@ -24,6 +24,7 @@ MolHands atomically commits a formal batch
 - preventing prose-to-structure drift;
 - supporting local edits without hiding larger scaffold operations;
 - supporting fragment linking and fused-ring assembly;
+- combining a small curated aromatic alphabet into larger fused-ring topologies;
 - preserving candidate lineage and validation evidence;
 - providing one uniform interface over multiple chemistry engines;
 - making one installable project usable through Python, MCP, and a companion
@@ -42,3 +43,8 @@ The CHANCE non-fullerene acceptor project uses the `chance` profile. In that
 profile MOLCANO is mandatory because fused-ring decomposition and shared-edge
 assembly are part of the core task. Other projects can use the `general`
 profile without MOLCANO.
+
+MOLCANO model weights are not required for deterministic construction. The
+converter and shared-atom assembly path are active without a checkpoint.
+Weights only change how a model proposes MOLCANO sequences; MolHands still
+validates every proposed structure afterward.

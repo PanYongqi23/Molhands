@@ -64,3 +64,27 @@
   one committed proposal slot only.
 - Fixed the batch listing query to sort by the stored `created_at` column.
 - Full local test result: `15 passed`.
+
+### Generic fragment data and combinatorial fused cores
+
+- Added a versioned 36-template aromatic library covering common carbocycles,
+  nitrogen/oxygen/sulfur/selenium heterocycles, and fused-ring seeds.
+- Derived fusion-edge IDs from validated molecular graphs. Templates without a
+  valid outer C-C fusion edge remain usable as seeds but expose no fake edge.
+- Added controlled edge-to-MOLCANO translation, one-step candidate/template
+  fusion, and a bounded symmetry-aware fused-core search.
+- Added workspace-level database configuration for general and CHANCE profiles.
+- Found the existing `impurity_parse` CReM database at
+  `E:\projects_data\impurity_parse\crem_fragment_dbs\chembl33_sa25_f5.db`,
+  validated its SQLite/CReM metadata, and configured CHANCE to use it.
+- Verified the 13.5 GB v0 database with a real CReM mutation.
+- Added the official 159 MB `chembl22_sa2_hac12.db.gz` downloader with pinned
+  size, MD5, extraction, SQLite validation, and SHA-256 metadata.
+- Added explicit handling for CReM v0 databases without named fragment sets.
+- CReM v0 ring closure now fails with a clear message directing fused-ring work
+  to MOLCANO.
+- Search examples generate quinoline, naphthalene, benzothiophene, and related
+  two-ring cores from a small template subset.
+- Added MCP error translation so expected domain failures remain actionable
+  instead of becoming generic server crashes.
+- Full local test result: `24 passed`.

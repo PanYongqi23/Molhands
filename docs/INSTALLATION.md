@@ -22,6 +22,7 @@ MolHands + CReM/ML dependencies
 MOLCANO source in .deps/MOLCANO
 MOLCANO's bundled t-SMILES
 MOLCANO's bundled chemicalgof
+CReM fragment database, or configures an existing detected database
 ```
 
 MOLCANO's own `pyproject-deps.txt` includes the full training stack
@@ -47,12 +48,42 @@ $env:MOLHANDS_PROFILE = "chance"
 Expected current test result:
 
 ```text
-15 passed
+24 passed
 ```
 
 `pip check` will report conflicts for MOLCANO's full training stack. This is
 intentional: MolHands installs only the converter and assembly dependencies.
 Runtime imports and MOLCANO integration tests must pass instead.
+
+## Fragment databases
+
+The installer checks these sources in order:
+
+1. `-CremDb <path>`;
+2. `MOLHANDS_CHANCE_CREM_DB`;
+3. `MOLHANDS_CREM_DB`;
+4. a known existing local ChEMBL CReM database;
+5. the standard downloader.
+
+The standard download is the official compressed
+`chembl22_sa2_hac12.db.gz` (158,942,242 bytes). It is verified and extracted to
+`.molhands/crem_fragments.db`. It is never committed to Git.
+
+To skip the potentially large download:
+
+```powershell
+.\scripts\install.ps1 -SkipFragmentDatabase
+```
+
+To use an existing database explicitly:
+
+```powershell
+.\scripts\install.ps1 -CremDb "E:\data\chembl.db"
+```
+
+The standard and current local ChEMBL33 databases are CReM v0. They support
+fragment mutation, growth, and linking. Ring closure requires CReM v1;
+fused-ring construction uses MOLCANO instead.
 
 ## Agent Skill
 
