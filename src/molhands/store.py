@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import sqlite3
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from threading import RLock
 
@@ -30,8 +32,20 @@ class CandidateStore:
         connection.execute("PRAGMA foreign_keys=ON")
         return connection
 
+    @contextmanager
+    def _connection(self) -> Iterator[sqlite3.Connection]:
+        connection = self._connect()
+        try:
+            yield connection
+            connection.commit()
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()
+
     def _initialise(self) -> None:
-        with self._connect() as connection:
+        with self._connection() as connection:
             connection.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS candidates (
@@ -60,7 +74,7 @@ class CandidateStore:
             )
 
     def add(self, record: CandidateRecord) -> CandidateRecord:
-        with self._lock, self._connect() as connection:
+        with self._lock, self._connection() as connection:
             row = connection.execute(
                 "SELECT candidate_id, record_json FROM candidates WHERE smiles_sha256 = ?",
                 (record.smiles_sha256,),
@@ -89,7 +103,7 @@ class CandidateStore:
         return record
 
     def get(self, candidate_id: str) -> CandidateRecord:
-        with self._connect() as connection:
+        with self._connection() as connection:
             row = connection.execute(
                 "SELECT record_json FROM candidates WHERE candidate_id = ?",
                 (candidate_id,),
@@ -105,12 +119,12 @@ class CandidateStore:
             sql += " WHERE reference_only = 0"
         sql += " ORDER BY created_at DESC LIMIT ?"
         params.append(max(1, min(limit, 500)))
-        with self._connect() as connection:
+        with self._connection() as connection:
             rows = connection.execute(sql, params).fetchall()
         return [CandidateRecord.model_validate_json(row["record_json"]) for row in rows]
 
     def find_by_hash(self, smiles_sha256_value: str) -> CandidateRecord | None:
-        with self._connect() as connection:
+        with self._connection() as connection:
             row = connection.execute(
                 "SELECT record_json FROM candidates WHERE smiles_sha256 = ?",
                 (smiles_sha256_value,),
@@ -128,7 +142,7 @@ class CandidateStore:
         if len(unique_ids) != len(candidate_ids):
             raise CommitRejectedError("candidate IDs must be unique within a batch")
 
-        with self._lock, self._connect() as connection:
+        with self._lock, self._connection() as connection:
             connection.execute("BEGIN IMMEDIATE")
             placeholders = ",".join("?" for _ in unique_ids)
             rows = connection.execute(
@@ -211,7 +225,7 @@ class CandidateStore:
         return batch
 
     def list_batches(self, *, limit: int = 20) -> list[BatchRecord]:
-        with self._connect() as connection:
+        with self._connection() as connection:
             rows = connection.execute(
                 "SELECT record_json FROM batches ORDER BY created_at DESC LIMIT ?",
                 (max(1, min(limit, 100)),),

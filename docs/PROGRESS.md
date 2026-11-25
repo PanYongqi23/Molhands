@@ -52,6 +52,8 @@ Last updated: 2026-11-25
 - A paired real-agent pilot measured 60% semantic success for free-form SMILES,
   60% after generic structural checks, and 100% with MolHands construction
   across 10 paired evaluations per arm.
+- v0.2.3 closes SQLite connections explicitly so per-run and per-researcher
+  workspaces can be removed or reopened reliably on Windows.
 - The companion Skill passes the `skill-creator` validator.
 
 ## Current limitations

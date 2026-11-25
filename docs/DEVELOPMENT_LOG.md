@@ -115,3 +115,10 @@
   from C-N fused and non-peripheral quinoidal products.
 - Recorded the pilot and its limitations in `docs/AGENT_HALLUCINATION_EVAL.md`.
 - Full local test result: `28 passed`.
+
+### T0 integration hardening
+
+- Fixed SQLite connection lifetime in candidate storage; transactions now commit
+  or roll back and always close before temporary workspaces are removed.
+- Verified MolHands operations can back a per-researcher T0 workspace in CHANCE.
+- Version: `0.2.3`.

@@ -171,7 +171,7 @@ server from the example above.
 
 ## Status
 
-Version 0.2.2 adds the generic template library, edge-aware fused-core
+Version 0.2.3 adds the generic template library, edge-aware fused-core
 construction, bounded combinatorial search, dataset installation, and workspace
 data configuration. RDKit operations, CReM-backed
 fragment operations, MOLCANO-backed fused-ring assembly, candidate provenance,
