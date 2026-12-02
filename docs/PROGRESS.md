@@ -1,94 +1,165 @@
-# Development progress
+# Development progress and handoff
 
 Last updated: 2026-12-02
 
-## Public release foundation
+This is the canonical status page for MolHands. Read it first when taking over
+the project.
 
-- The base package now depends only on RDKit and Pydantic.
-- CReM is an optional `crem` extra and is imported only when a fragment
-  operation needs it.
-- MCP remains an optional `mcp` extra.
-- MOLCANO is installed separately through an upstream checkout.
-- The Windows bootstrap script defaults to the core plus MCP.
-- Public scope and operation maturity are documented in
-  [SCOPE.md](SCOPE.md).
-- Private workspace paths have been removed from public-facing documentation.
+## Current snapshot
 
-## Operations
+- Repository:
+  [PanYongqi23/Molhands](https://github.com/PanYongqi23/Molhands)
+- Active branch: `main`
+- Release state: `0.2.4` public-preview development checkpoint
+- Model-evaluation feature checkpoint: `56e671f`
+- Working tree: clean when this document was written
+- Validation: `42 passed`; `ruff` clean
+- Stable core: RDKit-only installation with optional MCP, CReM, and MOLCANO
+  capabilities
+- Development benchmark: 58 tasks across six task families
+- Model evaluation: paired `freeform`, `checked`, and `molhands` arms
+- Current headline result: MolHands `58/58`; freeform `40/58`; checked `41/58`
 
-- Stable core: validation, candidate registration, atom mutation, bond-order
-  mutation, substructure replacement, template listing, inspection, comparison,
-  and atomic batch commits.
+The repository is ready for continued development and internal evaluation. It
+is not yet a tagged stable release and does not yet have a frozen hidden test
+set.
+
+## What is complete
+
+### Public installation and scope
+
+- The base package depends only on RDKit and Pydantic.
+- CReM is an optional `crem` extra and is imported only when needed.
+- MCP is an optional `mcp` extra.
+- MOLCANO is installed separately from its upstream checkout.
+- Windows bootstrap defaults to the core plus MCP and exposes optional backend
+  flags.
+- Stable and experimental capabilities are documented in [SCOPE.md](SCOPE.md).
+- Installation, optional backends, and verification commands are documented in
+  [INSTALLATION.md](INSTALLATION.md).
+- License boundaries are documented in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+### Core operations
+
+- Stable RDKit core: validation, candidate registration, atom mutation,
+  bond-order mutation, substructure replacement, inspection, comparison,
+  template registration/listing, and atomic batch commits.
 - Optional CReM backend: fragment mutation, growth, linking, and ring closure.
 - Optional MOLCANO backend: decomposition, shared-atom-map fusion, edge-aware
   template fusion, and bounded fused-core search.
-- Candidate records include canonical identity, parent lineage, backend,
-  parameters, validation evidence, and operation provenance.
+- Candidates retain canonical identity, parent lineage, backend, parameters,
+  validation evidence, and operation provenance.
 - Atom, bond, and fusion-edge IDs are derived from the stored canonical graph.
+- Completed batches reject duplicates and cross-batch candidate reuse.
 
-## Examples
+### Examples and regression coverage
 
-Four end-to-end examples are available:
+Four executable examples cover:
 
-- atom editing with stable indices;
-- multiple fragment candidates;
-- edge-aware fused-ring construction;
-- explicit rejection of an invalid operation.
+1. stable atom-index editing;
+2. multiple fragment candidates;
+3. edge-aware fused-ring construction;
+4. explicit rejection of an invalid operation.
 
-Each example has a corresponding regression test and emits structured JSON.
+Each example has a regression test and emits structured JSON. The current
+suite reports `42 passed`.
 
-## Benchmark development
+### Development benchmark
 
-The archived five-task pilot has been replaced by `benchmarks/molhands_bench`.
+`benchmarks/molhands_bench` replaces the archived five-task pilot.
 
-- schema: `molhands-edit-task.v1`;
-- development split: 58 generated tasks;
-- task families: atom edit, bond edit, substructure replacement, fused-ring
-  construction, bounded fused-core search, and safe rejection;
-- independent structure and rejection oracles;
-- parent-copy and shuffled-target negative baselines;
-- known-target and direct MolHands operation baselines.
+- Schema: `molhands-edit-task.v1`.
+- Development split: 58 tasks.
+- Families: atom edit, bond edit, substructure replacement, fused-ring
+  construction, bounded fused-core search, and safe rejection.
+- Independent structure and rejection oracles.
+- Positive controls: oracle and direct MolHands operation.
+- Negative controls: parent copy, shuffled targets, and invalid structures.
 
-The deterministic baseline run currently scores 0/58 for both negative
-baselines and 58/58 for both positive baselines. These results validate the
-development split and scoring flow; they are not a model comparison.
+The deterministic run scores `58/58` for both positive baselines and `0/58` for
+all negative baselines. These results validate the task file and scoring flow;
+they are not model-performance results.
 
-## Model-backed evaluation
+### Model-backed evaluation
 
-- Added a provider-neutral submission adapter contract and an
-  OpenAI-compatible chat-completions client.
-- Added paired `freeform`, `checked`, and `molhands` arms with a fixed
-  temperature, seed, token limit, and transport retry policy.
-- Added strict prompt isolation for task oracles, target structures, and hidden
+- A provider-neutral submission adapter contract separates benchmark logic from
+  API-specific clients.
+- The first client supports OpenAI-compatible chat-completions endpoints.
+- Credentials are read only from environment variables.
+- `freeform`, `checked`, and `molhands` receive paired tasks and deterministic
+  settings.
+- Model messages exclude task oracles, expected structures, and hidden
   operation arguments.
-- Added raw model calls, token usage, latency, tool traces, candidate IDs, and
-  server error messages to versioned run artifacts.
-- Added offline replay from saved submissions without model calls.
-- The prompt-v1.2 `gpt-5.6-luna` development run scored 40/58 for freeform,
-  41/58 for checked, and 58/58 for MolHands.
-- Raw results are under `benchmarks/results/model_runs`; methodology is in
-  [EVALUATION.md](EVALUATION.md).
+- Run artifacts retain prompts, raw responses, token usage, latency, tool
+  traces, candidate IDs, backend errors, and prompt/task hashes.
+- Saved submissions can be re-scored without another model call.
 
-## Current limits
+| Arm | Semantic success | Valid but wrong | Invalid | Rejection error |
+| --- | ---: | ---: | ---: | ---: |
+| `freeform` | 40/58 | 7 | 1 | 10 |
+| `checked` | 41/58 | 7 | 0 | 10 |
+| `molhands` | 58/58 | 0 | 0 | 0 |
 
-- The public package does not claim a fully general molecular editor.
-- CReM operation output depends on the configured fragment database.
+The checked-in `gpt-5.6-luna` run used prompt `molhands-edit-model-v1.2`, seed
+`0`, and temperature `0.0`. It made 190 model calls and reported 277,600
+tokens. The endpoint did not provide a per-token cash quote, so cost is recorded
+as unavailable rather than estimated.
+
+See [EVALUATION.md](EVALUATION.md) for methodology, commands, artifacts,
+per-family results, replay instructions, and interpretation limits.
+
+## Current limitations
+
+- The public package is not a fully general molecular editor.
+- CReM operation output depends on the selected fragment database.
 - CReM ring closure requires a v1 database.
-- MOLCANO fused-ring operations remain experimental outside the tested
-  template and junction cases.
-- MOLCANO upstream license metadata needs review before redistribution or
+- MOLCANO fused-ring operations remain experimental outside tested templates
+  and junction cases.
+- MOLCANO upstream license metadata still needs review before redistribution or
   commercial use.
-- The `chance` profile remains a compatibility profile rather than the default
-  integration.
-- The current model result uses one model, one seed, and the development split.
-- The configured endpoint does not provide a per-token cash quote, so the
-  current report records token usage but leaves monetary cost unavailable.
+- The `chance` profile is a compatibility profile, not the default public
+  interface.
+- The model result covers one model, one seed, and the 58-task development
+  split.
+- Temperature zero does not guarantee deterministic provider output.
+- The hidden test split, code-generation baseline, and generic chemistry MCP
+  baseline are not complete.
+- Windows is the primary tested local environment; macOS and full cross-platform
+  installation verification remain release work.
 
-## Next
+## Immediate next steps
 
-1. Expand and freeze the hidden test split.
-2. Evaluate additional models with the same paired protocol.
+1. Expand and freeze the held-out test split before making broader performance
+   claims.
+2. Run the same paired protocol on additional models and multiple seeds.
 3. Add code-generation and generic chemistry-tool baselines.
-4. Review and, where needed, extend the supported chemical boundary.
-5. Complete cross-platform installation checks.
-6. Revisit paper scope only after the expanded evaluation is available.
+4. Review the supported chemical boundary, especially stereochemistry, charges,
+   and wider fused-ring cases.
+5. Finish cross-platform installation checks and GitHub Actions verification.
+6. Prepare release metadata: CHANGELOG, citation information, screenshots or
+   demo assets, and a version tag.
+7. Decide paper scope only after hidden-test and multi-model results are
+   available.
+
+## Verify the current state
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m ruff check src tests benchmarks examples
+.\.venv\Scripts\python.exe -m benchmarks.molhands_bench run
+.\.venv\Scripts\python.exe -m benchmarks.molhands_bench replay `
+  --input benchmarks\results\model_runs\gpt-5.6-luna_20261202_full_v1.2\results.json `
+  --output benchmarks\results\model_runs\current-replay
+```
+
+The replay command does not call a model or require an API key.
+
+## Read next
+
+- [Purpose and positioning](PURPOSE.md)
+- [Public scope](SCOPE.md)
+- [Architecture](ARCHITECTURE.md)
+- [Operation contract](OPERATIONS.md)
+- [Installation](INSTALLATION.md)
+- [Paired model evaluation](EVALUATION.md)
+- [Open-source action plan](ACTION_PLAN.md)

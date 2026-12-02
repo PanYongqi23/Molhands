@@ -141,3 +141,13 @@
   model runs, and API-free replay.
 - Prompt v1.2 with `gpt-5.6-luna` scored 40/58, 41/58, and 58/58 for the three
   arms on the development split.
+- The v1.1 diagnostic run scored 56/58 for MolHands. Its two failures came from
+  an invalid model-supplied optional argument; v1.2 correctly relies on backend
+  defaults and resolves both cases.
+- Full local regression result: `42 passed`; `ruff` reports no issues.
+- Published the source and generated evaluation artifacts to the private
+  `PanYongqi23/Molhands` repository. The model-evaluation feature checkpoint is
+  commit `56e671f`; subsequent documentation updates may advance `main`.
+- Added [PROGRESS.md](PROGRESS.md) as the canonical handoff page, with current
+  state, test evidence, model results, known limits, verification commands, and
+  next priorities.

@@ -69,15 +69,57 @@ State is persisted in SQLite so candidate IDs remain usable across tool calls.
 The server exposes structured Pydantic output and an MCP `structured_content`
 payload for Agent clients.
 
+## Evaluation pipeline
+
+The model benchmark is a separate consumer of the core rather than a second
+molecular implementation:
+
+```text
+versioned task split
+        |
+        v
+oracle-isolated context builder
+        |
+        +-- freeform adapter --> final SMILES
+        |
+        +-- checked adapter --> final SMILES + generic corrections
+        |
+        `-- MolHands adapter --> typed operation --> MolHands core
+                                      |
+                                      v
+                              verified candidates
+        |
+        v
+independent oracle
+        |
+        v
+results + raw calls + tool traces + replay
+```
+
+Evaluation invariants:
+
+1. Task oracles, expected structures, and hidden operation arguments never enter
+   model messages.
+2. The MolHands arm may select operations and stable IDs but cannot submit a
+   model-authored structure as a successful edit.
+3. Each model, arm, and task records prompt version, seed, temperature, token
+   usage, latency, raw response, and evaluation status.
+4. Replay re-scores saved submissions without calling a model.
+5. Development-split results are evidence for continued work, not a frozen
+   hidden-test claim.
+
+See [EVALUATION.md](EVALUATION.md) for the protocol and current results.
+
 ## Distribution
 
-Version 0.1 ships as one repository and one Python distribution:
+Version 0.2.4 ships as one repository and one Python distribution:
 
 ```text
 molhands package   Python core and backend adapters
 molhands-mcp       console entry point, installed through the `mcp` extra
 molhands           minimal administrative/debug console entry point
 skills/molhands    companion Agent Skill distributed beside the package
+benchmarks         deterministic baselines and model-evaluation assets
 ```
 
 This keeps installation and versioning simple. The MCP server remains a thin

@@ -138,6 +138,17 @@ Skip the large fragment download while keeping CReM installed:
 Tests that require CReM or MOLCANO are skipped when those optional dependencies
 are not installed.
 
+The OpenAI-compatible model benchmark uses the Python standard library and does
+not require another package extra. Configure its endpoint and key through
+environment variables, then follow [EVALUATION.md](EVALUATION.md). Replay uses
+checked-in submissions and requires no API credentials:
+
+```powershell
+.\.venv\Scripts\python.exe -m benchmarks.molhands_bench replay `
+  --input benchmarks\results\model_runs\gpt-5.6-luna_20261202_full_v1.2\results.json `
+  --output benchmarks\results\model_runs\current-replay
+```
+
 ## Verification
 
 ```powershell

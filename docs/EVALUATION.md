@@ -83,6 +83,10 @@ The main files are `results.json`, `model_calls.jsonl`, `manifest.json`, and
 
 ## Development result
 
+The completed model-evaluation checkpoint is commit `56e671f` on the private
+`PanYongqi23/Molhands` repository. The local regression suite accompanying this
+run reports `42 passed`, and `ruff` is clean.
+
 The checked-in `gpt-5.6-luna_20261202_full_v1.2` run uses prompt version
 `molhands-edit-model-v1.2`, seed `0`, temperature `0.0`, and all 58 development
 tasks. See its
@@ -123,3 +127,11 @@ is retained.
 - The result measures instruction-to-structure fidelity, validity, rejection,
   and tool recovery; it does not measure synthesis feasibility or molecular
   property quality.
+
+## Project status
+
+The benchmark and this development result are complete enough for internal
+review and follow-up model runs. The next evaluation milestone is a frozen
+held-out split. Do not describe the current `58/58` MolHands result as a hidden
+test, multi-model, or multi-seed result. See [PROGRESS.md](PROGRESS.md) for the
+broader project handoff and release status.

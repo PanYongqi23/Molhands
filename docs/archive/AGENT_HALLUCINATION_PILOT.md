@@ -92,7 +92,7 @@ the requested edit.
 ## Reproduction
 
 The benchmark and raw outputs are in
-[`benchmarks`](../benchmarks):
+[`benchmarks`](../../benchmarks):
 
 ```powershell
 .\.venv\Scripts\python.exe benchmarks\agent_hallucination.py `
@@ -102,4 +102,4 @@ The benchmark and raw outputs are in
 ```
 
 The saved run is in
-[`benchmarks/results/agent_hallucination_20261125`](../benchmarks/results/agent_hallucination_20261125).
+[`benchmarks/results/agent_hallucination_20261125`](../../benchmarks/results/agent_hallucination_20261125).
