@@ -15,5 +15,6 @@ def test_default_crem_library_can_generate_a_fragment_mutation(tmp_path: Path) -
         max_size=6,
     )
     assert candidates
+    assert 1 < len(candidates) <= 3
     assert all(candidate.operation == "mutate_fragment" for candidate in candidates)
     assert all(candidate.parent_candidate_ids == [reference.candidate_id] for candidate in candidates)

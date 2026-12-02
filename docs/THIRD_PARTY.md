@@ -14,6 +14,9 @@ MolHands does not relicense third-party software.
 
 MOLCANO upstream currently contains inconsistent license metadata:
 `pyproject.toml` says Apache-2.0, while `LICENSE.md` states CC BY-NC-SA 4.0 for
-original repository code unless otherwise noted. The CHANCE profile is a
-research deployment. Before redistributing a bundled MOLCANO package or using it
-in a commercial product, resolve that upstream ambiguity with the authors.
+original repository code unless otherwise noted. MolHands does not vendor
+MOLCANO. Before redistributing a bundled MOLCANO package or using MOLCANO in a
+commercial product, resolve that upstream ambiguity with its authors.
+
+The MolHands repository itself is licensed under MIT. Optional dependencies
+retain their own licenses.

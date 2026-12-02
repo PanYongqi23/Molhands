@@ -1,93 +1,156 @@
 # Installation
 
-## Validated environment
+MolHands has a lightweight core and optional chemistry backends.
 
-- Windows
-- Python 3.12
-- RDKit 2025.09.1
-- CReM 0.3.2
-- MCP Python SDK 2.3
-- MOLCANO upstream commit `fb606b549c7dfd0974ef9a2508ad71f669aff169`
+## Lightweight core
 
-## One command
+Requirements:
+
+- Python 3.11 or newer;
+- RDKit;
+- Pydantic.
+
+From a checkout:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+```
+
+This installs validation, local graph edits, candidate persistence, templates,
+and the Python API. The following operations work without CReM or MOLCANO:
+
+```text
+register_reference
+mutate_atom
+change_bond
+replace_substructure
+inspect_candidate
+compare_candidates
+list_fragment_templates
+register_template
+commit_batch
+list_batches
+```
+
+## MCP
+
+Install the optional MCP server:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[mcp]"
+.\.venv\Scripts\molhands-mcp.exe
+```
+
+The MCP process can start with only the core. Optional tools report their
+backend as unavailable until the corresponding extra is installed.
+
+## CReM fragment operations
+
+Install the CReM extra:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[crem]"
+```
+
+Configure an existing database:
+
+```powershell
+.\.venv\Scripts\molhands.exe data use-fragment-db "C:\data\fragments.db" --scope all
+```
+
+Or download the pinned standard ChEMBL starter database:
+
+```powershell
+.\.venv\Scripts\molhands.exe data install-standard-fragment-db
+```
+
+The download is approximately 159 MB compressed. See
+[fragment library](FRAGMENT_LIBRARY.md) for its source, checksum, license, and
+version.
+
+## MOLCANO fused-ring operations
+
+MOLCANO is installed from its upstream repository and is not bundled.
+
+On Windows:
+
+```powershell
+.\scripts\install-molcano.ps1
+```
+
+Or install MolHands with both optional backends:
+
+```powershell
+.\scripts\install.ps1 -Full
+```
+
+The script uses the pinned MOLCANO commit documented in the installer and
+installs only the converter and deterministic assembly dependencies. It does
+not install MOLCANO's model-training stack.
+
+On other platforms, install MOLCANO from upstream, then install MolHands with:
+
+```bash
+python -m pip install -e ".[full]"
+```
+
+## Windows installer options
+
+Default core plus MCP:
 
 ```powershell
 .\scripts\install.ps1
 ```
 
-The script installs:
+Add CReM:
 
-```text
-MolHands + CReM/ML dependencies
-MOLCANO source in .deps/MOLCANO
-MOLCANO's bundled t-SMILES
-MOLCANO's bundled chemicalgof
-CReM fragment database, or configures an existing detected database
+```powershell
+.\scripts\install.ps1 -WithCrem
 ```
 
-MOLCANO's own `pyproject-deps.txt` includes the full training stack
-(Transformers, TRL, CUDA packages, and related libraries). MolHands only needs
-its converter and fragment-assembly code, so those heavy training dependencies
-are deliberately not installed.
+Add MOLCANO:
 
-## MOLCANO dependency note
+```powershell
+.\scripts\install.ps1 -WithMolcano
+```
 
-The bundled chemicalgof wheel declares an older RDKit pin. MolHands follows the
-upstream MOLCANO README guidance and installs chemicalgof without dependencies,
-then keeps a modern RDKit compatible with CReM. The converter is covered by the
-integration tests.
+Add both and the standard fragment database:
+
+```powershell
+.\scripts\install.ps1 -Full
+```
+
+Skip the large fragment download while keeping CReM installed:
+
+```powershell
+.\scripts\install.ps1 -WithCrem -SkipFragmentDatabase
+```
+
+## Development
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m ruff check src tests benchmarks examples
+```
+
+Tests that require CReM or MOLCANO are skipped when those optional dependencies
+are not installed.
 
 ## Verification
 
 ```powershell
-$env:MOLHANDS_PROFILE = "chance"
 .\.venv\Scripts\molhands.exe doctor
-.\.venv\Scripts\python.exe -m pytest
 ```
 
-Expected current test result:
-
-```text
-28 passed
-```
-
-`pip check` will report conflicts for MOLCANO's full training stack. This is
-intentional: MolHands installs only the converter and assembly dependencies.
-Runtime imports and MOLCANO integration tests must pass instead.
-
-## Fragment databases
-
-The installer checks these sources in order:
-
-1. `-CremDb <path>`;
-2. `MOLHANDS_CHANCE_CREM_DB`;
-3. `MOLHANDS_CREM_DB`;
-4. a known existing local ChEMBL CReM database;
-5. the standard downloader.
-
-The standard download is the official compressed
-`chembl22_sa2_hac12.db.gz` (158,942,242 bytes). It is verified and extracted to
-`.molhands/crem_fragments.db`. It is never committed to Git.
-
-To skip the potentially large download:
-
-```powershell
-.\scripts\install.ps1 -SkipFragmentDatabase
-```
-
-To use an existing database explicitly:
-
-```powershell
-.\scripts\install.ps1 -CremDb "E:\data\chembl.db"
-```
-
-The standard and current local ChEMBL33 databases are CReM v0. They support
-fragment mutation, growth, and linking. Ring closure requires CReM v1;
-fused-ring construction uses MOLCANO instead.
+The core should report RDKit as available and `ready=true` in the `general`
+profile. Optional backend status is reported separately.
 
 ## Agent Skill
 
-The companion Skill is a directory that can be installed directly:
+The companion Skill is optional and contains usage guidance rather than a
+second implementation:
 
 ```powershell
 $skillRoot = if ($env:CODEX_HOME) {
@@ -98,6 +161,5 @@ $skillRoot = if ($env:CODEX_HOME) {
 Copy-Item -Recurse .\skills\molhands (Join-Path $skillRoot "molhands")
 ```
 
-Register the MCP server in the Agent client using
-[`examples/mcp-config.json`](../examples/mcp-config.json). The Skill teaches the
-Agent when to use the tools; the MCP server executes and verifies operations.
+Register the MCP server with
+[`examples/mcp-config.json`](../examples/mcp-config.json).

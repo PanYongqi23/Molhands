@@ -58,8 +58,8 @@ Override with `MOLHANDS_STATE_DIR`, `MOLHANDS_CREM_DB`, or
 unique `batch_candidates` relation that prevents a candidate from being
 committed twice.
 
-`config.json`, when present, selects the CReM databases used by the general and
-CHANCE profiles. It is local state rather than tracked project configuration.
+`config.json`, when present, selects the CReM databases used by configured
+profiles. It is local state rather than tracked project configuration.
 
 ## MCP
 

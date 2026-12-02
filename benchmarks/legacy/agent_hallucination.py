@@ -1,4 +1,4 @@
-"""Paired real-Agent benchmark for molecular-edit hallucination controls."""
+"""Archived paired real-Agent pilot for molecular-edit hallucination controls."""
 
 from __future__ import annotations
 

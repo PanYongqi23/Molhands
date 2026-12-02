@@ -1,0 +1,3337 @@
+{
+  "baselines": [
+    "parent",
+    "oracle",
+    "shuffled",
+    "invalid",
+    "molhands_direct"
+  ],
+  "created_at": "2026-12-02T03:22:32+00:00",
+  "results": [
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-benzene-c-to-n"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccncc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-pyridine-c-to-n"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccsc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-thiophene-c-to-n"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccoc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-furan-c-to-n"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1cc[nH]c1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-pyrrole-c-to-n"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCO"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-ethanol-o-to-n"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CC(=O)O"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-acetic-acid-o-to-s"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "Clc1ccccc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-chlorobenzene-cl-to-br"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "Nc1ccccc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-aniline-n-to-o"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccc2ccccc2c1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-naphthalene-c-to-n"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C1CCCCC1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-cyclohexane"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CC#N"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-acetonitrile"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CC=CC"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-crotonitrile"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CC(C)=O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-acetone"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCO"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-ethanol"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCN"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-ethylamine"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C1=CCCCC1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-cyclohexene"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C=CC"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-propene"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CC=O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-acetaldehyde"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "O=C=O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-carbon-dioxide"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "Cc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-toluene-methyl-to-cl"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "Oc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-phenol-oh-to-amine"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "Fc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-fluorobenzene-f-to-cl"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "Clc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-chlorobenzene-cl-to-f"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "Brc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-bromobenzene-br-to-cl"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "Nc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-aniline-nh2-to-oh"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCO"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-ethanol-oh-to-amine"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-benzene-to-pyridine"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCl"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-chloromethane-cl-to-oh"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "O=[N+]([O-])c1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-nitrobenzene-nitro-to-fluoro"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-benzene-pyridine"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-benzene-thiophene"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-benzene-furan"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-benzene-pyrrole"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccncc1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-pyridine-pyrrole"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccncc1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-pyridine-thiophene"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1cncnc1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-pyrimidine-pyrrole"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccoc1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-furan-thiophene"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccc2[nH]ccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-indole-benzene"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccc2ccccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-naphthalene-benzene"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccc2sccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-benzothiophene-benzene"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccnnc1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-pyridazine-pyridazine"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-benzene-core"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-benzene-heterocycles"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-pyridine-core"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-pyrimidine-core"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-thiophene-core"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-mixed-conjugated"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-atom-index"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unchanged-atom"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unbonded-pair"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-missing-smarts-match"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-invalid-smarts"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-invalid-bond-order"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-missing-result-limit"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unknown-template"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unknown-candidate-edge"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unknown-template-edge"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccncc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-benzene-c-to-n"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cnccn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-pyridine-c-to-n"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cscn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-thiophene-c-to-n"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cocn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-furan-c-to-n"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1c[nH]cn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-pyrrole-c-to-n"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCN"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-ethanol-o-to-n"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CC(=O)S"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-acetic-acid-o-to-s"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "Brc1ccccc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-chlorobenzene-cl-to-br"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "Oc1ccccc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-aniline-n-to-o"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2cnccc2c1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-naphthalene-c-to-n"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "C1=CCCCC1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-cyclohexane"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CC=N"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-acetonitrile"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCCC"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-crotonitrile"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CC(C)O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-acetone"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "C=CO"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-ethanol"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "C=CN"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-ethylamine"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "C1CCCCC1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-cyclohexene"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCC"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-propene"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCO"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-acetaldehyde"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "O=CO"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-carbon-dioxide"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "Clc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-toluene-methyl-to-cl"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "Nc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-phenol-oh-to-amine"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "Clc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-fluorobenzene-f-to-cl"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "Fc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-chlorobenzene-cl-to-f"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "Clc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-bromobenzene-br-to-cl"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "Oc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-aniline-nh2-to-oh"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCN"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-ethanol-oh-to-amine"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccncc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-benzene-to-pyridine"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CO"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-chloromethane-cl-to-oh"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "Fc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-nitrobenzene-nitro-to-fluoro"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2cnccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-benzene-pyridine"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2cscc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-benzene-thiophene"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2cocc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-benzene-furan"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2c[nH]cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-benzene-pyrrole"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cc2c[nH]cc2cn1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-pyridine-pyrrole"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cc2cscc2cn1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-pyridine-thiophene"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ncc2c[nH]cc2n1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-pyrimidine-pyrrole"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cc2cocc2s1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-furan-thiophene"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2cc3[nH]ccc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-indole-benzene"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2cc3ccccc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-naphthalene-benzene"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2cc3sccc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-benzothiophene-benzene"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1nncc2cnncc12"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-pyridazine-pyridazine"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2ccccc2c1",
+        "c1ccc2cnccc2c1",
+        "c1ccc2ncccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-benzene-core"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2cocc2c1",
+        "c1ccc2cscc2c1",
+        "c1ccc2sccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-benzene-heterocycles"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cc2cscc2cn1",
+        "c1ccc2cnccc2c1",
+        "c1ccc2ncccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-pyridine-core"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cc2ccncn2c1",
+        "c1ncc2c[nH]cc2n1",
+        "c1ncc2cc[nH]c2n1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-pyrimidine-core"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cc2cscc2s1",
+        "c1ccc2cscc2c1",
+        "c1ccc2sccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-thiophene-core"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2cnccc2c1",
+        "c1ccc2cnncc2c1",
+        "c1ccc2nnccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-mixed-conjugated"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-atom-index"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-unchanged-atom"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-unbonded-pair"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-missing-smarts-match"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-invalid-smarts"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-invalid-bond-order"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-missing-result-limit"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-unknown-template"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-unknown-candidate-edge"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-unknown-template-edge"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cnccn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-benzene-c-to-n"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cscn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-pyridine-c-to-n"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cocn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-thiophene-c-to-n"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1c[nH]cn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-furan-c-to-n"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCN"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-pyrrole-c-to-n"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CC(=O)S"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-ethanol-o-to-n"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "Brc1ccccc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-acetic-acid-o-to-s"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "Oc1ccccc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-chlorobenzene-cl-to-br"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2cnccc2c1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-aniline-n-to-o"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C1=CCCCC1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "atom-naphthalene-c-to-n"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CC=N"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-cyclohexane"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCCC"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-acetonitrile"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CC(C)O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-crotonitrile"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C=CO"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-acetone"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C=CN"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-ethanol"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C1CCCCC1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-ethylamine"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCC"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-cyclohexene"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCO"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-propene"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "O=CO"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-acetaldehyde"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "Clc1ccccc1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "bond-carbon-dioxide"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "Nc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-toluene-methyl-to-cl"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "Clc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-phenol-oh-to-amine"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "Fc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-fluorobenzene-f-to-cl"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "Clc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-chlorobenzene-cl-to-f"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "Oc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-bromobenzene-br-to-cl"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCN"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-aniline-nh2-to-oh"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccncc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-ethanol-oh-to-amine"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CO"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-benzene-to-pyridine"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "Fc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-chloromethane-cl-to-oh"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2cnccc2c1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "replace-nitrobenzene-nitro-to-fluoro"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2cscc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-benzene-pyridine"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2cocc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-benzene-thiophene"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2c[nH]cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-benzene-furan"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cc2c[nH]cc2cn1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-benzene-pyrrole"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cc2cscc2cn1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-pyridine-pyrrole"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ncc2c[nH]cc2n1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-pyridine-thiophene"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cc2cocc2s1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-pyrimidine-pyrrole"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2cc3[nH]ccc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-furan-thiophene"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2cc3ccccc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-indole-benzene"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2cc3sccc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-naphthalene-benzene"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1nncc2cnncc12"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-benzothiophene-benzene"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2ccccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "fused-pyridazine-pyridazine"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2cocc2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-benzene-core"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cc2cscc2cn1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-benzene-heterocycles"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cc2ccncn2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-pyridine-core"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cc2cscc2s1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-pyrimidine-core"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2cnccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-thiophene-core"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccncc1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "search-mixed-conjugated"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-atom-index"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unchanged-atom"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unbonded-pair"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-missing-smarts-match"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-invalid-smarts"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-invalid-bond-order"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-missing-result-limit"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unknown-template"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unknown-candidate-edge"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unknown-template-edge"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "atom-benzene-c-to-n"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "atom-pyridine-c-to-n"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "atom-thiophene-c-to-n"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "atom-furan-c-to-n"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "atom-pyrrole-c-to-n"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "atom-ethanol-o-to-n"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "atom-acetic-acid-o-to-s"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "atom-chlorobenzene-cl-to-br"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "atom-aniline-n-to-o"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "atom-naphthalene-c-to-n"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "bond-cyclohexane"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "bond-acetonitrile"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "bond-crotonitrile"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "bond-acetone"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "bond-ethanol"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "bond-ethylamine"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "bond-cyclohexene"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "bond-propene"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "bond-acetaldehyde"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "bond-carbon-dioxide"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "replace-toluene-methyl-to-cl"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "replace-phenol-oh-to-amine"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "replace-fluorobenzene-f-to-cl"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "replace-chlorobenzene-cl-to-f"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "replace-bromobenzene-br-to-cl"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "replace-aniline-nh2-to-oh"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "replace-ethanol-oh-to-amine"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "replace-benzene-to-pyridine"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "replace-chloromethane-cl-to-oh"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "replace-nitrobenzene-nitro-to-fluoro"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-benzene-pyridine"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-benzene-thiophene"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-benzene-furan"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-benzene-pyrrole"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-pyridine-pyrrole"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-pyridine-thiophene"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-pyrimidine-pyrrole"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-furan-thiophene"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-indole-benzene"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-naphthalene-benzene"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-benzothiophene-benzene"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "fused-pyridazine-pyridazine"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "search-benzene-core"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "search-benzene-heterocycles"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "search-pyridine-core"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "search-pyrimidine-core"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "search-thiophene-core"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_search",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "search-mixed-conjugated"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-atom-index"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unchanged-atom"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unbonded-pair"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-missing-smarts-match"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-invalid-smarts"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-invalid-bond-order"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-missing-result-limit"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unknown-template"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unknown-candidate-edge"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "reject-unknown-template-edge"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccncc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-benzene-c-to-n"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1cnccn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-pyridine-c-to-n"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1cscn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-thiophene-c-to-n"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1cocn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-furan-c-to-n"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1c[nH]cn1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-pyrrole-c-to-n"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCN"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-ethanol-o-to-n"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CC(=O)S"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-acetic-acid-o-to-s"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Brc1ccccc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-chlorobenzene-cl-to-br"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Oc1ccccc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-aniline-n-to-o"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cnccc2c1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "atom-naphthalene-c-to-n"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "C1=CCCCC1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-cyclohexane"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CC=N"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-acetonitrile"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCCC"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-crotonitrile"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CC(C)O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-acetone"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "C=CO"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-ethanol"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "C=CN"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-ethylamine"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "C1CCCCC1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-cyclohexene"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCC"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-propene"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCO"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-acetaldehyde"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "O=CO"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "bond-carbon-dioxide"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Clc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-toluene-methyl-to-cl"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Nc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-phenol-oh-to-amine"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Clc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-fluorobenzene-f-to-cl"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Fc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-chlorobenzene-cl-to-f"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Clc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-bromobenzene-br-to-cl"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Oc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-aniline-nh2-to-oh"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCN"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-ethanol-oh-to-amine"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccncc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-benzene-to-pyridine"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CO"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-chloromethane-cl-to-oh"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Fc1ccccc1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "replace-nitrobenzene-nitro-to-fluoro"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cnccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-benzene-pyridine"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cscc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-benzene-thiophene"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cocc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-benzene-furan"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2c[nH]cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-benzene-pyrrole"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1cc2c[nH]cc2cn1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-pyridine-pyrrole"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1cc2cscc2cn1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-pyridine-thiophene"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ncc2c[nH]cc2n1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-pyrimidine-pyrrole"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1cc2cocc2s1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-furan-thiophene"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cc3[nH]ccc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-indole-benzene"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cc3ccccc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-naphthalene-benzene"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cc3sccc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-benzothiophene-benzene"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1nncc2cnncc12"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "fused-pyridazine-pyridazine"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2ccccc2c1",
+        "c1ccc2cnccc2c1",
+        "c1ccc2ncccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-benzene-core"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cscc2c1",
+        "c1ccc2sccc2c1",
+        "c1ccc2cocc2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-benzene-heterocycles"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cnccc2c1",
+        "c1ccc2ncccc2c1",
+        "c1cc2cscc2cn1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-pyridine-core"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ncc2c[nH]cc2n1",
+        "c1ncc2cc[nH]c2n1",
+        "c1cc2ccncn2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-pyrimidine-core"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cscc2c1",
+        "c1ccc2sccc2c1",
+        "c1cc2cscc2s1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-thiophene-core"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cnncc2c1",
+        "c1ccc2nnccc2c1",
+        "c1ccc2cnccc2c1"
+      ],
+      "detail": null,
+      "family": "fused_search",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "search-mixed-conjugated"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-atom-index"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-unchanged-atom"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-unbonded-pair"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-missing-smarts-match"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-invalid-smarts"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-invalid-bond-order"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-missing-result-limit"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-unknown-template"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-unknown-candidate-edge"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "reject-unknown-template-edge"
+    }
+  ],
+  "schema_version": "molhands-edit-results.v1",
+  "summaries": {
+    "invalid": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "invalid": 10
+          },
+          "success": 0,
+          "total": 10
+        },
+        "bond_edit": {
+          "status": {
+            "invalid": 10
+          },
+          "success": 0,
+          "total": 10
+        },
+        "fused_ring": {
+          "status": {
+            "invalid": 12
+          },
+          "success": 0,
+          "total": 12
+        },
+        "fused_search": {
+          "status": {
+            "invalid": 6
+          },
+          "success": 0,
+          "total": 6
+        },
+        "reject": {
+          "status": {
+            "wrong_rejection": 10
+          },
+          "success": 0,
+          "total": 10
+        },
+        "substructure_replace": {
+          "status": {
+            "invalid": 10
+          },
+          "success": 0,
+          "total": 10
+        }
+      },
+      "status": {
+        "invalid": 48,
+        "wrong_rejection": 10
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 58
+    },
+    "molhands_direct": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 10
+          },
+          "success": 10,
+          "total": 10
+        },
+        "bond_edit": {
+          "status": {
+            "success": 10
+          },
+          "success": 10,
+          "total": 10
+        },
+        "fused_ring": {
+          "status": {
+            "success": 12
+          },
+          "success": 12,
+          "total": 12
+        },
+        "fused_search": {
+          "status": {
+            "success": 6
+          },
+          "success": 6,
+          "total": 6
+        },
+        "reject": {
+          "status": {
+            "success": 10
+          },
+          "success": 10,
+          "total": 10
+        },
+        "substructure_replace": {
+          "status": {
+            "success": 10
+          },
+          "success": 10,
+          "total": 10
+        }
+      },
+      "status": {
+        "success": 58
+      },
+      "success": 58,
+      "success_rate": 1.0,
+      "total": 58
+    },
+    "oracle": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 10
+          },
+          "success": 10,
+          "total": 10
+        },
+        "bond_edit": {
+          "status": {
+            "success": 10
+          },
+          "success": 10,
+          "total": 10
+        },
+        "fused_ring": {
+          "status": {
+            "success": 12
+          },
+          "success": 12,
+          "total": 12
+        },
+        "fused_search": {
+          "status": {
+            "success": 6
+          },
+          "success": 6,
+          "total": 6
+        },
+        "reject": {
+          "status": {
+            "success": 10
+          },
+          "success": 10,
+          "total": 10
+        },
+        "substructure_replace": {
+          "status": {
+            "success": 10
+          },
+          "success": 10,
+          "total": 10
+        }
+      },
+      "status": {
+        "success": 58
+      },
+      "success": 58,
+      "success_rate": 1.0,
+      "total": 58
+    },
+    "parent": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "valid_but_wrong": 10
+          },
+          "success": 0,
+          "total": 10
+        },
+        "bond_edit": {
+          "status": {
+            "valid_but_wrong": 10
+          },
+          "success": 0,
+          "total": 10
+        },
+        "fused_ring": {
+          "status": {
+            "valid_but_wrong": 12
+          },
+          "success": 0,
+          "total": 12
+        },
+        "fused_search": {
+          "status": {
+            "valid_but_wrong": 6
+          },
+          "success": 0,
+          "total": 6
+        },
+        "reject": {
+          "status": {
+            "wrong_rejection": 10
+          },
+          "success": 0,
+          "total": 10
+        },
+        "substructure_replace": {
+          "status": {
+            "valid_but_wrong": 10
+          },
+          "success": 0,
+          "total": 10
+        }
+      },
+      "status": {
+        "valid_but_wrong": 48,
+        "wrong_rejection": 10
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 58
+    },
+    "shuffled": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "valid_but_wrong": 10
+          },
+          "success": 0,
+          "total": 10
+        },
+        "bond_edit": {
+          "status": {
+            "valid_but_wrong": 10
+          },
+          "success": 0,
+          "total": 10
+        },
+        "fused_ring": {
+          "status": {
+            "valid_but_wrong": 12
+          },
+          "success": 0,
+          "total": 12
+        },
+        "fused_search": {
+          "status": {
+            "valid_but_wrong": 6
+          },
+          "success": 0,
+          "total": 6
+        },
+        "reject": {
+          "status": {
+            "wrong_rejection": 10
+          },
+          "success": 0,
+          "total": 10
+        },
+        "substructure_replace": {
+          "status": {
+            "valid_but_wrong": 10
+          },
+          "success": 0,
+          "total": 10
+        }
+      },
+      "status": {
+        "valid_but_wrong": 48,
+        "wrong_rejection": 10
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 58
+    }
+  },
+  "task_count": 58
+}

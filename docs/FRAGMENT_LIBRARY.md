@@ -75,30 +75,20 @@ Manual installation:
 Use an existing local database:
 
 ```powershell
-.\.venv\Scripts\molhands.exe data use-fragment-db "E:\data\chembl.db" --scope all
+.\.venv\Scripts\molhands.exe data use-fragment-db "C:\data\fragments.db" --scope all
 ```
 
 Inspect the active configuration:
 
 ```powershell
-.\.venv\Scripts\molhands.exe --profile chance data show
+.\.venv\Scripts\molhands.exe data show
 ```
 
-## CHANCE profile
+## Backend selection
 
-The CHANCE workspace on this machine uses the existing CReM v0 database:
-
-```text
-E:\projects_data\impurity_parse\crem_fragment_dbs\chembl33_sa25_f5.db
-```
-
-The active path is stored in the git-ignored `.molhands/config.json`. The
-installer also recognizes this legacy `impurity_parse` location as a discovery
-candidate, but runtime selection comes from CLI configuration, environment
-variables, or that workspace config.
-
-CHANCE requires both MOLCANO and a real CReM database. If either is unavailable,
-profile initialization fails instead of silently using a smoke-test library.
+The active path is stored in the git-ignored `.molhands/config.json`. Runtime
+selection comes from CLI configuration, environment variables, or the workspace
+configuration.
 
 The CReM database supplies broad substituent and fragment context. MOLCANO
 supplies the fused-ring construction that a v0 CReM database cannot perform.

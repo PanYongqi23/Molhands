@@ -37,14 +37,16 @@ MolHands atomically commits a formal batch
 - it is not an autonomous research agent;
 - it does not treat a model-authored SMILES as verified evidence.
 
-## CHANCE profile
+## Optional backends
 
-The CHANCE non-fullerene acceptor project uses the `chance` profile. In that
-profile MOLCANO is mandatory because fused-ring decomposition and shared-edge
-assembly are part of the core task. Other projects can use the `general`
-profile without MOLCANO.
+The `general` profile can run the stable core with RDKit alone. CReM fragment
+operations and MOLCANO fused-ring operations are installed separately and are
+reported as optional backend capabilities.
+
+The `chance` profile is retained for compatibility with existing research
+workspaces and requires both backends. It is not the default public interface.
 
 MOLCANO model weights are not required for deterministic construction. The
-converter and shared-atom assembly path are active without a checkpoint.
-Weights only change how a model proposes MOLCANO sequences; MolHands still
-validates every proposed structure afterward.
+converter and shared-atom assembly path work without a checkpoint. Model weights
+affect proposal generation, while MolHands still validates every resulting
+structure.

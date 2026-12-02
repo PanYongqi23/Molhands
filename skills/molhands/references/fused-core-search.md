@@ -45,6 +45,6 @@ research targets.
 
 ## CReM database modes
 
-The standard and local ChEMBL33 CReM databases are v0. They support mutation,
+The standard and ChEMBL33-derived CReM databases are v0. They support mutation,
 growth, and linking. CReM ring closure requires v1; use MOLCANO for fused-ring
 construction.

@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
-import importlib
+import gc
 from collections.abc import Iterable
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any
 
-from crem.crem import grow_mol, link_mols, make_cycle, mutate_mol
-from crem.db import create_db, get_db_info
 from rdkit import Chem
 
 from ..chemistry import canonicalize, parse_molecule
@@ -21,21 +19,37 @@ from ..utils import ensure_parent
 def _take_unique(items: Iterable[str], *, limit: int, excluded: set[str]) -> list[str]:
     output: list[str] = []
     seen = set(excluded)
-    for item in items:
-        if not item or item in seen:
-            continue
-        seen.add(item)
-        output.append(item)
-        if len(output) >= limit:
-            break
+    iterator = iter(items)
+    try:
+        for item in iterator:
+            if not item or item in seen:
+                continue
+            seen.add(item)
+            output.append(item)
+            if len(output) >= limit:
+                break
+    finally:
+        close = getattr(iterator, "close", None)
+        if close is not None:
+            close()
+        # CReM closes SQLite context managers by relying on connection
+        # finalization. On Windows that can keep a freshly built temporary
+        # fragment database locked until cyclic garbage collection runs.
+        gc.collect()
     return output
 
 
 def _canonical_generated(items: Iterable[str]) -> Iterable[str]:
-    for item in items:
-        molecule = Chem.MolFromSmiles(item)
-        if molecule is not None:
-            yield canonicalize(molecule)
+    iterator = iter(items)
+    try:
+        for item in iterator:
+            molecule = Chem.MolFromSmiles(item)
+            if molecule is not None:
+                yield canonicalize(molecule)
+    finally:
+        close = getattr(iterator, "close", None)
+        if close is not None:
+            close()
 
 
 class CremBackend:
@@ -55,6 +69,26 @@ class CremBackend:
         self.required = required
         self._db_info: dict[str, Any] | None = None
 
+    @staticmethod
+    def _load_modules():
+        """Import CReM only when a fragment operation needs it."""
+        try:
+            from crem.crem import grow_mol, link_mols, make_cycle, mutate_mol
+            from crem.db import create_db, get_db_info
+        except ImportError as exc:
+            raise BackendUnavailableError(
+                "The CReM backend is optional and is not installed. "
+                'Install it with `pip install "molhands[crem]"`.'
+            ) from exc
+        return {
+            "grow_mol": grow_mol,
+            "link_mols": link_mols,
+            "make_cycle": make_cycle,
+            "mutate_mol": mutate_mol,
+            "create_db": create_db,
+            "get_db_info": get_db_info,
+        }
+
     @property
     def version(self) -> str | None:
         try:
@@ -64,13 +98,13 @@ class CremBackend:
 
     def status(self) -> BackendStatus:
         try:
-            importlib.import_module("crem.crem")
-        except ImportError as exc:
+            self._load_modules()
+        except BackendUnavailableError as exc:
             return BackendStatus(
                 name=self.name,
                 available=False,
                 version=self.version,
-                detail=f"CReM import failed: {exc}",
+                detail=str(exc),
                 required=self.required,
             )
         if not self.db_path.exists():
@@ -112,12 +146,18 @@ class CremBackend:
                 raise BackendUnavailableError(
                     f"CReM fragment database does not exist: {self.db_path}"
                 )
+            get_db_info = self._load_modules()["get_db_info"]
             self._db_info = get_db_info(self.db_path)
         return self._db_info
 
     def _set_names(self) -> set[str] | None:
         info = self.database_info()
-        return {"molhands"} if info["has_sets"] else None
+        if not info["has_sets"]:
+            return None
+        names = set(info["radius_tables"].get("radius3", []))
+        if "molhands" in names:
+            return {"molhands"}
+        return names or None
 
     def ensure_database(self) -> None:
         if self.db_path.exists():
@@ -136,6 +176,7 @@ class CremBackend:
         if not source.exists():
             raise BackendUnavailableError(f"CReM fragment source does not exist: {source}")
         ensure_parent(self.db_path)
+        create_db = self._load_modules()["create_db"]
         create_db(
             input=source,
             output=self.db_path,
@@ -160,13 +201,14 @@ class CremBackend:
         self.ensure_database()
         parent = parse_molecule(smiles)
         parent_scaffold = Chem.MolToSmiles(parent)
+        mutate_mol = self._load_modules()["mutate_mol"]
         generated = mutate_mol(
             parent,
             db_name=str(self.db_path),
             radius=3,
             min_size=0,
             max_size=max_size,
-            max_replacements=1,
+            max_replacements=limit,
             return_mol=False,
             ncores=1,
             set_names=self._set_names(),
@@ -204,13 +246,14 @@ class CremBackend:
         self.ensure_database()
         parent = parse_molecule(smiles)
         parent_smiles = canonicalize(parent)
+        grow_mol = self._load_modules()["grow_mol"]
         generated = grow_mol(
             parent,
             db_name=str(self.db_path),
             radius=3,
             min_atoms=1,
             max_atoms=max_atoms,
-            max_replacements=1,
+            max_replacements=limit,
             return_mol=False,
             ncores=1,
             set_names=self._set_names(),
@@ -249,6 +292,7 @@ class CremBackend:
         self.ensure_database()
         left = parse_molecule(left_smiles)
         right = parse_molecule(right_smiles)
+        link_mols = self._load_modules()["link_mols"]
         generated = link_mols(
             left,
             right,
@@ -256,7 +300,7 @@ class CremBackend:
             radius=3,
             min_atoms=1,
             max_atoms=max_atoms,
-            max_replacements=1,
+            max_replacements=limit,
             return_mol=False,
             ncores=1,
             set_names=self._set_names(),
@@ -300,6 +344,7 @@ class CremBackend:
             )
         parent = parse_molecule(smiles)
         parent_smiles = canonicalize(parent)
+        make_cycle = self._load_modules()["make_cycle"]
         generated = make_cycle(
             parent,
             db_name=str(self.db_path),
@@ -308,7 +353,7 @@ class CremBackend:
             ring_closures=True,
             min_atoms=1,
             max_atoms=4,
-            max_replacements=1,
+            max_replacements=limit,
             return_mol=False,
             ncores=1,
             set_names=self._set_names(),

@@ -18,23 +18,26 @@ Those IDs are the valid values for `fuse_candidate_with_template`.
 
 ## Operations
 
-| Operation | Meaning | Backend |
-| --- | --- | --- |
-| `register_reference` | import a known starting structure; cannot be committed as a new result | RDKit |
-| `replace_substructure` | replace SMARTS-matched atoms with a supplied fragment | RDKit |
-| `mutate_atom` | change one atom element by atom index | RDKit |
-| `change_bond` | change one existing bond order | RDKit |
-| `mutate_fragment` | chemically constrained fragment replacement | CReM |
-| `grow_fragment` | grow a structure with a fragment | CReM |
-| `link_fragments` | connect two structures through a linker from the fragment library | CReM |
-| `make_cycle` | create a ring closure | CReM |
-| `decompose_structure` | expose MOLCANO fragments with junction tags | MOLCANO |
-| `fuse_fragments` | merge fragments via shared atom-map labels | MOLCANO |
-| `list_fragment_templates` | list ring templates and graph-derived fusion edges | MolHands |
-| `register_template` | register a template as a research reference | RDKit |
-| `fuse_candidate_with_template` | fuse one selected template edge to one candidate edge | MOLCANO |
-| `search_fused_cores` | build a bounded, deduplicated fused-core set | MOLCANO |
-| `commit_batch` | atomically validate and accept a batch | MolHands |
+| Operation | Meaning | Backend | Status |
+| --- | --- | --- | --- |
+| `register_reference` | import a known starting structure; cannot be committed as a new result | RDKit | Stable |
+| `replace_substructure` | replace SMARTS-matched atoms with a supplied fragment | RDKit | Stable |
+| `mutate_atom` | change one atom element by atom index | RDKit | Stable |
+| `change_bond` | change one existing bond order | RDKit | Stable |
+| `mutate_fragment` | chemically constrained fragment replacement | CReM | Experimental |
+| `grow_fragment` | grow a structure with a fragment | CReM | Experimental |
+| `link_fragments` | connect two structures through a linker from the fragment library | CReM | Experimental |
+| `make_cycle` | create a ring closure | CReM | Experimental |
+| `decompose_structure` | expose MOLCANO fragments with junction tags | MOLCANO | Experimental |
+| `fuse_fragments` | merge fragments via shared atom-map labels | MOLCANO | Experimental |
+| `list_fragment_templates` | list ring templates and graph-derived fusion edges | MolHands | Stable |
+| `register_template` | register a template as a research reference | RDKit | Stable |
+| `fuse_candidate_with_template` | fuse one selected template edge to one candidate edge | MOLCANO | Experimental |
+| `search_fused_cores` | build a bounded, deduplicated fused-core set | MOLCANO | Experimental |
+| `commit_batch` | atomically validate and accept a batch | MolHands | Stable |
+
+See [public scope](SCOPE.md) for the supported chemical boundary and optional
+install combinations.
 
 For `fuse_fragments`, identical atom-map numbers across fragments denote the
 same atom in the assembled structure. Sharing a bonded atom pair therefore
@@ -92,4 +95,5 @@ MolHands fails closed:
 - repeated IDs or structures within a batch are rejected;
 - a candidate already committed in another batch is rejected;
 - malformed or unassemblable MOLCANO fragments are rejected;
-- MOLCANO operations fail in the `chance` profile when MOLCANO is unavailable.
+- Strict backend profiles fail when their required MOLCANO or CReM backend is
+  unavailable.

@@ -1,4 +1,8 @@
-# Agent molecular-edit hallucination pilot
+# Archived agent molecular-edit hallucination pilot
+
+> Historical pilot. The current development benchmark is
+> `benchmarks/molhands_bench`; this document is retained as an early motivating
+> experiment.
 
 Date: 2026-11-25
 
@@ -92,7 +96,7 @@ The benchmark and raw outputs are in
 
 ```powershell
 .\.venv\Scripts\python.exe benchmarks\agent_hallucination.py `
-  --chance-root "D:\projects\chance" `
+  --chance-root "<path-to-private-research-harness>" `
   --models deepseek,qwen `
   --budget-per-model 0.5
 ```

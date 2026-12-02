@@ -57,5 +57,6 @@ For search limits, diversity guidance, and database modes, read
 
 Read the tool error rather than editing a failed SMILES manually. For atom and
 bond operations, take indices from `molhands_inspect_candidate`. If
-`molhands_health` reports a required backend unavailable in the CHANCE profile,
-stop: that profile is not valid without MOLCANO and a configured CReM database.
+`molhands_health` reports an optional backend unavailable, choose an operation
+that uses an available backend or report the missing capability. The legacy
+`chance` profile requires both MOLCANO and a configured CReM database.

@@ -4,7 +4,7 @@
 
 ### Project initialized
 
-- Created the standalone `D:\projects\molhands` repository.
+- Created the standalone MolHands repository.
 - Chose the name MolHands and the positioning:
   "Molecular structure operations for AI agents."
 - Fixed the architecture boundary: Python core library, MCP as the main Agent
@@ -74,9 +74,7 @@
 - Added controlled edge-to-MOLCANO translation, one-step candidate/template
   fusion, and a bounded symmetry-aware fused-core search.
 - Added workspace-level database configuration for general and CHANCE profiles.
-- Found the existing `impurity_parse` CReM database at
-  `E:\projects_data\impurity_parse\crem_fragment_dbs\chembl33_sa25_f5.db`,
-  validated its SQLite/CReM metadata, and configured CHANCE to use it.
+- Validated a local ChEMBL33 CReM database and configured it for development.
 - Verified the 13.5 GB v0 database with a real CReM mutation.
 - Added the official 159 MB `chembl22_sa2_hac12.db.gz` downloader with pinned
   size, MD5, extraction, SQLite validation, and SHA-256 metadata.
@@ -113,8 +111,10 @@
   achieved 10/10.
 - All easy atom/substituent tasks succeeded in every arm. The separation came
   from C-N fused and non-peripheral quinoidal products.
-- Recorded the pilot and its limitations in `docs/AGENT_HALLUCINATION_EVAL.md`.
-- Full local test result: `28 passed`.
+- Recorded the pilot and its limitations in
+  `docs/archive/AGENT_HALLUCINATION_PILOT.md`.
+- The regression suite passed in the development environment at that
+  checkpoint.
 
 ### T0 integration hardening
 

@@ -11,7 +11,6 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from crem.db import get_db_info
 from pydantic import BaseModel
 
 from .models import utc_now
@@ -64,6 +63,17 @@ def _md5(path: Path) -> str:
 
 def _metadata_path(database: Path) -> Path:
     return database.with_suffix(database.suffix + ".meta.json")
+
+
+def _crem_database_info(database: Path) -> dict[str, Any]:
+    try:
+        from crem.db import get_db_info
+    except ImportError as exc:
+        raise RuntimeError(
+            "CReM is required to validate a fragment database. "
+            'Install the optional backend with `pip install "molhands[crem]"`.'
+        ) from exc
+    return get_db_info(database)
 
 
 def _existing_install(database: Path, spec: CremDatabaseSpec) -> DatasetInstallResult | None:
@@ -138,7 +148,7 @@ def install_standard_crem_database(
                 digest.update(chunk)
                 uncompressed_bytes += len(chunk)
 
-        database_info = get_db_info(temporary)
+        database_info = _crem_database_info(temporary)
         temporary.replace(database)
         result = DatasetInstallResult(
             spec=spec,

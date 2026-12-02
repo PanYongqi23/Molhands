@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import gzip
 import hashlib
+import importlib.util
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,11 @@ from molhands.datasets import (
 )
 from molhands.errors import BackendUnavailableError, InvalidStructureError
 from molhands.templates import FragmentTemplateRegistry
+
+requires_molcano = pytest.mark.skipif(
+    importlib.util.find_spec("molcano") is None,
+    reason="MOLCANO is an optional dependency",
+)
 
 
 def test_template_library_is_versioned_and_self_validating() -> None:
@@ -46,6 +52,7 @@ def test_template_library_is_versioned_and_self_validating() -> None:
             assert Chem.MolFromSmarts(tagged) is not None
 
 
+@requires_molcano
 def test_candidate_can_be_fused_to_a_selected_template_edge(tmp_path: Path) -> None:
     editor = MolHands(state_dir=tmp_path)
     base = editor.register_template("benzene")
@@ -70,6 +77,7 @@ def test_candidate_can_be_fused_to_a_selected_template_edge(tmp_path: Path) -> N
     )
 
 
+@requires_molcano
 def test_bounded_fused_core_search_returns_distinct_aromatic_products(
     tmp_path: Path,
 ) -> None:
@@ -93,6 +101,7 @@ def test_bounded_fused_core_search_returns_distinct_aromatic_products(
     assert all(candidate.provenance["search_path"] for candidate in candidates)
 
 
+@requires_molcano
 def test_cn_and_nonperipheral_site_fusion_are_supported(tmp_path: Path) -> None:
     editor = MolHands(state_dir=tmp_path)
     pyridine = editor.templates.get("pyridine")

@@ -7,8 +7,6 @@ import json
 import os
 from pathlib import Path
 
-from crem.db import get_db_info
-
 from .config import (
     configure_crem_database,
     load_state_config,
@@ -85,7 +83,15 @@ def main() -> None:
         if args.data_command == "show":
             config = load_state_config(state_dir)
             database = resolve_crem_database(profile=profile, state_dir=state_dir)
-            database_info = get_db_info(database) if database.exists() else None
+            database_info = None
+            database_error = None
+            if database.exists():
+                try:
+                    from crem.db import get_db_info
+
+                    database_info = get_db_info(database)
+                except (ImportError, RuntimeError, ValueError) as exc:
+                    database_error = str(exc)
             _print(
                 {
                     "state_dir": str(state_dir),
@@ -93,6 +99,7 @@ def main() -> None:
                     "active_crem_db": str(database),
                     "exists": database.exists(),
                     "database_info": database_info,
+                    "database_error": database_error,
                     "config": config.model_dump(mode="json"),
                     "standard_database": STANDARD_CREM_DATABASE.model_dump(mode="json"),
                 }

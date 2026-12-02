@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "molhands"
-version = "0.2.3"
+version = "0.2.4"
 description = "Reliable molecular structure operations for AI agents"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,19 +16,26 @@ keywords = ["agents", "chemistry", "mcp", "molecule", "rdkit", "molcano"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Topic :: Scientific/Engineering :: Chemistry",
 ]
 dependencies = [
-  "crem>=0.3.2,<0.4",
   "pydantic>=2.10,<3",
   "rdkit>=2025.3.5,<2026",
 ]
 
 [project.optional-dependencies]
+crem = ["crem>=0.3.2,<0.4"]
 mcp = ["mcp>=2.3,<3"]
+full = [
+  "crem>=0.3.2,<0.4",
+  "mcp>=2.3,<3",
+]
 dev = [
+  "crem>=0.3.2,<0.4",
   "mcp>=2.3,<3",
   "pytest>=8.4,<10",
   "ruff>=0.12,<1",

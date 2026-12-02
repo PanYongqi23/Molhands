@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -101,19 +102,20 @@ def test_mcp_stdio_server_completes_a_client_round_trip(tmp_path: Path) -> None:
             assert templates.content
             assert "fusion_edges" in templates.content[0].text
 
-            searched = await client.call_tool(
-                "molhands_search_fused_cores",
-                {
-                    "seed_template_id": "benzene",
-                    "template_ids": ["benzene", "thiophene"],
-                    "min_rings": 2,
-                    "max_rings": 2,
-                    "max_results": 2,
-                    "beam_width": 4,
-                },
-            )
-            assert searched.is_error is False
-            assert searched.content
-            assert "search_fused_cores" in searched.content[0].text
+            if importlib.util.find_spec("molcano") is not None:
+                searched = await client.call_tool(
+                    "molhands_search_fused_cores",
+                    {
+                        "seed_template_id": "benzene",
+                        "template_ids": ["benzene", "thiophene"],
+                        "min_rings": 2,
+                        "max_rings": 2,
+                        "max_results": 2,
+                        "beam_width": 4,
+                    },
+                )
+                assert searched.is_error is False
+                assert searched.content
+                assert "search_fused_cores" in searched.content[0].text
 
     asyncio.run(run_client())

@@ -1,80 +1,74 @@
 # Development progress
 
-Last updated: 2026-11-25
+Last updated: 2026-12-02
 
-## Implemented
+## Public release foundation
 
-- Project identity and positioning as an Agent-first molecular operation layer.
-- Python package and installable `molhands` core.
-- RDKit validation, canonicalization, descriptors, graph diff, atom mutation,
-  bond-order mutation, and substructure replacement.
-- CReM adapter for fragment mutation, growth, linking, and ring closure.
-- MOLCANO adapter for decomposition and shared-atom fused-ring assembly.
-- SQLite candidate registry with ID, hash, parent lineage, backend, parameters,
-  provenance, and validation state.
-- Atomic batch commit with duplicate, reference-only, and cross-batch reuse
-  rejection.
-- Stable atom and bond index inventories for Agent-directed edits.
-- MCP server exposing the full Agent operation surface.
-- Minimal CLI for health checks and administrative debugging.
-- Companion Agent Skill.
-- Initial unit and integration tests.
-- Versioned library of 36 aromatic rings, heterocycles, and fused-ring seeds.
-- Graph-derived fusion-edge IDs and controlled template-to-MOLCANO translation.
-- Explicit candidate-with-template fusion and bounded combinatorial core search.
-- Local workspace database configuration for general and CHANCE profiles.
-- Standard CReM database downloader with pinned size, MD5, SQLite validation,
-  and installation metadata.
-- CReM v0/v1 adaptation and explicit v0 ring-closure limitation.
+- The base package now depends only on RDKit and Pydantic.
+- CReM is an optional `crem` extra and is imported only when a fragment
+  operation needs it.
+- MCP remains an optional `mcp` extra.
+- MOLCANO is installed separately through an upstream checkout.
+- The Windows bootstrap script defaults to the core plus MCP.
+- Public scope and operation maturity are documented in
+  [SCOPE.md](SCOPE.md).
+- Private workspace paths have been removed from public-facing documentation.
 
-## Validation status
+## Operations
 
-- `28 passed` in the local Windows environment.
-- CHANCE profile reports ready with MOLCANO `1.0.1.dev1+gfb606b549`.
-- CHANCE uses the existing local CReM v0 database
-  `chembl33_sa25_f5.db` (13.5 GB uncompressed).
-- The large ChEMBL database generated a real CReM fragment mutation.
-- Template search produced distinct aromatic two-ring cores from benzene,
-  pyridine, and thiophene.
-- C-N fusion produced an indolizine-type structure from pyridine and pyrrole.
-- Non-peripheral/bridgehead sites are exposed and can produce valid neutral,
-  all-ring sp2 quinoidal bicyclic products.
-- MOLCANO output must contain every input fragment atom; silent partial merges
-  are rejected.
-- Three map-tagged benzene fragments assemble into phenanthrene:
-  `c1ccc2c(c1)ccc1ccccc12`, C14H10, three aromatic rings.
-- Naphthalene decomposition round-trips to the same reference and is rejected as
-  a new candidate.
-- CReM generates a fragment mutation from the bundled smoke-test library.
-- MCP exposes 20 `molhands_*` tools and returns structured health output through
-  both an in-process check and a real stdio client round trip.
-- MCP domain errors preserve their error type and actionable message for Agents.
-- A paired real-agent pilot measured 60% semantic success for free-form SMILES,
-  60% after generic structural checks, and 100% with MolHands construction
-  across 10 paired evaluations per arm.
-- v0.2.3 closes SQLite connections explicitly so per-run and per-researcher
-  workspaces can be removed or reopened reliably on Windows.
-- The companion Skill passes the `skill-creator` validator.
+- Stable core: validation, candidate registration, atom mutation, bond-order
+  mutation, substructure replacement, template listing, inspection, comparison,
+  and atomic batch commits.
+- Optional CReM backend: fragment mutation, growth, linking, and ring closure.
+- Optional MOLCANO backend: decomposition, shared-atom-map fusion, edge-aware
+  template fusion, and bounded fused-core search.
+- Candidate records include canonical identity, parent lineage, backend,
+  parameters, validation evidence, and operation provenance.
+- Atom, bond, and fusion-edge IDs are derived from the stored canonical graph.
 
-## Current limitations
+## Examples
 
-- MOLCANO's trained de novo checkpoint is not bundled. The deterministic
-  fragment decomposition and assembly path is available.
-- MOLCANO upstream has inconsistent license metadata between `pyproject.toml`
-  and `LICENSE.md`; CHANCE is a research project. Any broader redistribution
-  needs a separate license review.
-- MCP v2.3 is used; older FastMCP client examples are not compatible.
-- CReM v0 databases do not support `make_cycle`; CHANCE uses MOLCANO for fused
-  ring construction.
-- Search currently requires every heavy atom to remain inside the fused ring
-  system and ring atoms to be sp2. Non-ring linker combinations use CReM's
-  `link_fragments` operation.
+Four end-to-end examples are available:
+
+- atom editing with stable indices;
+- multiple fragment candidates;
+- edge-aware fused-ring construction;
+- explicit rejection of an invalid operation.
+
+Each example has a corresponding regression test and emits structured JSON.
+
+## Benchmark development
+
+The archived five-task pilot has been replaced by `benchmarks/molhands_bench`.
+
+- schema: `molhands-edit-task.v1`;
+- development split: 58 generated tasks;
+- task families: atom edit, bond edit, substructure replacement, fused-ring
+  construction, bounded fused-core search, and safe rejection;
+- independent structure and rejection oracles;
+- parent-copy and shuffled-target negative baselines;
+- known-target and direct MolHands operation baselines.
+
+The deterministic baseline run currently scores 0/58 for both negative
+baselines and 58/58 for both positive baselines. These results validate the
+development split and scoring flow; they are not a model comparison.
+
+## Current limits
+
+- The public package does not claim a fully general molecular editor.
+- CReM operation output depends on the configured fragment database.
+- CReM ring closure requires a v1 database.
+- MOLCANO fused-ring operations remain experimental outside the tested
+  template and junction cases.
+- MOLCANO upstream license metadata needs review before redistribution or
+  commercial use.
+- The `chance` profile remains a compatibility profile rather than the default
+  integration.
 
 ## Next
 
-1. Integrate MolHands with the CHANCE researcher harness.
-2. Add optional access to a trained MOLCANO generation checkpoint.
-3. Benchmark fused-core search latency and diversity on the standard and large
-   ChEMBL databases.
-4. Add carbon-nitrogen/charged fusion rules only after dedicated valence tests.
-5. Integrate core-level property scoring with the CHANCE evaluation pipeline.
+1. Add model-backed submission adapters for the new benchmark.
+2. Expand the held-out test split after the development schema stabilizes.
+3. Review and, where needed, extend the supported chemical boundary.
+4. Complete cross-platform installation checks.
+5. Revisit paper scope only after the expanded evaluation is available.
