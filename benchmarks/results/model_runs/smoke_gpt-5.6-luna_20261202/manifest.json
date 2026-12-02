@@ -1,0 +1,26 @@
+{
+  "arms": [
+    "freeform",
+    "checked",
+    "molhands"
+  ],
+  "created_at": "2026-12-02T04:10:56+00:00",
+  "max_semantic_corrections": 2,
+  "max_tokens": 1200,
+  "model": "gpt-5.6-luna",
+  "network_retries": 3,
+  "prompt_version": "molhands-edit-model-v1",
+  "schema_version": "molhands-model-run-manifest.v1",
+  "seed": 0,
+  "task_count": 5,
+  "task_ids": [
+    "atom-benzene-c-to-n",
+    "bond-cyclohexane",
+    "replace-toluene-methyl-to-cl",
+    "fused-benzene-pyridine",
+    "reject-atom-index"
+  ],
+  "task_set_sha256": "9ec37868519747b3b03b07c4ba480f6cd33ceaeed6a38a942a79c048da070288",
+  "temperature": 0.0,
+  "workers": 3
+}

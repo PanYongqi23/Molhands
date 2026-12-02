@@ -66,6 +66,44 @@ class Submission(BaseModel):
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
+class ModelUsage(BaseModel):
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cached_tokens: int = 0
+    reasoning_tokens: int = 0
+
+    @property
+    def total_tokens(self) -> int:
+        return self.input_tokens + self.output_tokens
+
+
+class ModelCallTrace(BaseModel):
+    step: int
+    purpose: Literal["submission", "schema_repair", "feedback"]
+    prompt_version: str
+    request_messages: list[dict[str, str]] = Field(default_factory=list)
+    response_id: str | None = None
+    response_text: str | None = None
+    parsed_response: dict[str, Any] | None = None
+    usage: ModelUsage = Field(default_factory=ModelUsage)
+    latency_seconds: float = 0.0
+    estimated_cost: float | None = None
+    finish_reason: str | None = None
+    error_type: str | None = None
+    error_message: str | None = None
+
+
+class ToolTrace(BaseModel):
+    step: int
+    action: str
+    arguments: dict[str, Any] = Field(default_factory=dict)
+    status: Literal["candidate", "rejected", "error"]
+    candidate_ids: list[str] = Field(default_factory=list)
+    structures: list[str] = Field(default_factory=list)
+    error_type: str | None = None
+    message: str | None = None
+
+
 class EvaluationResult(BaseModel):
     task_id: str
     family: TaskFamily
@@ -74,3 +112,16 @@ class EvaluationResult(BaseModel):
     status: EvaluationStatus
     canonical_structures: list[str] = Field(default_factory=list)
     detail: str | None = None
+
+
+class ModelRunRecord(BaseModel):
+    task_id: str
+    family: TaskFamily
+    model: str
+    arm: Literal["freeform", "checked", "molhands"]
+    seed: int
+    submission: Submission
+    evaluation: EvaluationResult
+    calls: list[ModelCallTrace] = Field(default_factory=list)
+    tool_traces: list[ToolTrace] = Field(default_factory=list)
+    metadata: dict[str, Any] = Field(default_factory=dict)

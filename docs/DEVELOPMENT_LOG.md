@@ -122,3 +122,22 @@
   or roll back and always close before temporary workspaces are removed.
 - Verified MolHands operations can back a per-researcher T0 workspace in CHANCE.
 - Version: `0.2.3`.
+
+## 2026-12-02
+
+### Public preview and model-backed benchmark
+
+- Separated the stable RDKit core from optional CReM, MOLCANO, and MCP
+  dependencies.
+- Published the current public operation boundary, installation paths,
+  four executable examples, and third-party licence notes.
+- Replaced the five-task pilot with the 58-task
+  `molhands-edit-task.v1` development split.
+- Added deterministic positive and negative baselines and a versioned result
+  report.
+- Added OpenAI-compatible model submission adapters for `freeform`, `checked`,
+  and mandatory structured-operation arms.
+- Added oracle isolation tests, call telemetry, semantic/tool recovery traces,
+  model runs, and API-free replay.
+- Prompt v1.2 with `gpt-5.6-luna` scored 40/58, 41/58, and 58/58 for the three
+  arms on the development split.

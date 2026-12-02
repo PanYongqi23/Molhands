@@ -53,6 +53,22 @@ The deterministic baseline run currently scores 0/58 for both negative
 baselines and 58/58 for both positive baselines. These results validate the
 development split and scoring flow; they are not a model comparison.
 
+## Model-backed evaluation
+
+- Added a provider-neutral submission adapter contract and an
+  OpenAI-compatible chat-completions client.
+- Added paired `freeform`, `checked`, and `molhands` arms with a fixed
+  temperature, seed, token limit, and transport retry policy.
+- Added strict prompt isolation for task oracles, target structures, and hidden
+  operation arguments.
+- Added raw model calls, token usage, latency, tool traces, candidate IDs, and
+  server error messages to versioned run artifacts.
+- Added offline replay from saved submissions without model calls.
+- The prompt-v1.2 `gpt-5.6-luna` development run scored 40/58 for freeform,
+  41/58 for checked, and 58/58 for MolHands.
+- Raw results are under `benchmarks/results/model_runs`; methodology is in
+  [EVALUATION.md](EVALUATION.md).
+
 ## Current limits
 
 - The public package does not claim a fully general molecular editor.
@@ -64,11 +80,15 @@ development split and scoring flow; they are not a model comparison.
   commercial use.
 - The `chance` profile remains a compatibility profile rather than the default
   integration.
+- The current model result uses one model, one seed, and the development split.
+- The configured endpoint does not provide a per-token cash quote, so the
+  current report records token usage but leaves monetary cost unavailable.
 
 ## Next
 
-1. Add model-backed submission adapters for the new benchmark.
-2. Expand the held-out test split after the development schema stabilizes.
-3. Review and, where needed, extend the supported chemical boundary.
-4. Complete cross-platform installation checks.
-5. Revisit paper scope only after the expanded evaluation is available.
+1. Expand and freeze the hidden test split.
+2. Evaluate additional models with the same paired protocol.
+3. Add code-generation and generic chemistry-tool baselines.
+4. Review and, where needed, extend the supported chemical boundary.
+5. Complete cross-platform installation checks.
+6. Revisit paper scope only after the expanded evaluation is available.

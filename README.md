@@ -144,6 +144,19 @@ for the versioned task data.
 These deterministic baselines validate the task file and scoring flow; they are
 not model-performance results.
 
+The benchmark also includes paired `freeform`, `checked`, and `molhands`
+submission adapters for OpenAI-compatible models, with raw-call telemetry and
+offline replay:
+
+```powershell
+.\.venv\Scripts\python.exe -m benchmarks.molhands_bench model-run `
+  --model gpt-5.6-luna `
+  --workers 6
+```
+
+See [the evaluation guide](docs/EVALUATION.md) for API configuration,
+oracle-isolation rules, and current development results.
+
 ## Project documents
 
 - [Public scope and operation maturity](docs/SCOPE.md)
@@ -153,6 +166,7 @@ not model-performance results.
 - [Fragment library](docs/FRAGMENT_LIBRARY.md)
 - [Installation and backend notes](docs/INSTALLATION.md)
 - [Open-source evaluation plan](docs/ACTION_PLAN.md)
+- [Paired LLM evaluation](docs/EVALUATION.md)
 - [Third-party components](docs/THIRD_PARTY.md)
 - [Development progress](docs/PROGRESS.md)
 - [Archived pilot](docs/archive/AGENT_HALLUCINATION_PILOT.md)

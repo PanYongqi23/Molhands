@@ -58,6 +58,28 @@ Run selected baselines:
 The runner writes `results.json` and `REPORT.md` under
 `benchmarks/results/dev_baselines` by default.
 
+Run the paired model evaluation:
+
+```powershell
+.\.venv\Scripts\python.exe -m benchmarks.molhands_bench model-run `
+  --model gpt-5.6-luna `
+  --limit 5 `
+  --workers 6
+```
+
+Omit `--limit` for the full 58-task split. The client requires an
+OpenAI-compatible endpoint and API key through environment variables. See
+[the evaluation guide](../../docs/EVALUATION.md) for configuration and artifact
+details.
+
+Replay saved model submissions without an API call:
+
+```powershell
+.\.venv\Scripts\python.exe -m benchmarks.molhands_bench replay `
+  --input benchmarks\results\model_runs\<run>\results.json `
+  --output benchmarks\results\model_runs\<run>-replay
+```
+
 ## Baseline meaning
 
 | Baseline | Purpose |
@@ -85,3 +107,18 @@ The checked-in development run reports:
 | `molhands_direct` | 58/58 |
 
 See [the generated report](../results/dev_baselines/REPORT.md).
+
+## Model-backed development result
+
+The prompt-v1.2 run with `gpt-5.6-luna` scored:
+
+| Arm | Semantic success | Valid but wrong | Invalid | Rejection error |
+| --- | ---: | ---: | ---: | ---: |
+| `freeform` | 40/58 | 7 | 1 | 10 |
+| `checked` | 41/58 | 7 | 0 | 10 |
+| `molhands` | 58/58 | 0 | 0 | 0 |
+
+This is one development-split sample and is not a hidden-test or
+multiple-model result. Raw prompts, responses, tool traces, token usage, and
+replay outputs are stored under
+[`results/model_runs`](../results/model_runs).

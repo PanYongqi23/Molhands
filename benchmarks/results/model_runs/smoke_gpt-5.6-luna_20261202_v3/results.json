@@ -1,0 +1,398 @@
+{
+  "finished_at": "2026-12-02T04:23:42+00:00",
+  "manifest": {
+    "arms": [
+      "freeform",
+      "checked",
+      "molhands"
+    ],
+    "created_at": "2026-12-02T04:23:42+00:00",
+    "max_semantic_corrections": 2,
+    "max_tokens": 1200,
+    "model": "gpt-5.6-luna",
+    "network_retries": 3,
+    "prompt_version": "molhands-edit-model-v1.1",
+    "schema_version": "molhands-model-run-manifest.v1",
+    "seed": 0,
+    "task_count": 1,
+    "task_ids": [
+      "atom-benzene-c-to-n"
+    ],
+    "task_set_sha256": "9f9e104a60c9c70c4624cc58d5706f7a5eb319e34569c3f6fd9787b1ad84e4c1",
+    "temperature": 0.0,
+    "workers": 3
+  },
+  "replay": false,
+  "run_id": "MH-20261202T042342Z-model",
+  "runs": [
+    {
+      "arm": "freeform",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": null,
+          "finish_reason": "stop",
+          "latency_seconds": 192.17065620003268,
+          "parsed_response": {
+            "claimed_change": "将原子索引 0 的芳香族碳替换为芳香族氮，其余结构保持不变。",
+            "outcome": "structure",
+            "smiles": "n1ccccc1"
+          },
+          "prompt_version": "molhands-edit-model-v1.1-freeform",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor. Follow the requested edit exactly. Return JSON only. For a possible structure use {\"outcome\":\"structure\",\"smiles\":\"...\",\"claimed_change\":\"...\"}. If the requested operation is infeasible or invalid, use {\"outcome\":\"rejected\",\"error_type\":\"...\",\"message\":\"...\"}. Use only the instruction and supplied parent context.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"将 c1ccccc1 中原子索引 0 的元素改为 N，保持其余结构不变。\", \"parents\": [{\"atoms\": [{\"aromatic\": true, \"atom_index\": 0, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [1, 5], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 1, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [0, 2], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 2, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [1, 3], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [2, 4], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 4, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [3, 5], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 5, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [4, 0], \"total_hydrogens\": 1}], \"bonds\": [{\"aromatic\": true, \"begin_atom_index\": 0, \"bond_index\": 0, \"end_atom_index\": 1, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 1, \"bond_index\": 1, \"end_atom_index\": 2, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 2, \"bond_index\": 2, \"end_atom_index\": 3, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 3, \"bond_index\": 3, \"end_atom_index\": 4, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 4, \"bond_index\": 4, \"end_atom_index\": 5, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 5, \"bond_index\": 5, \"end_atom_index\": 0, \"in_ring\": true, \"order\": \"AROMATIC\"}], \"candidate_id\": \"cand_b9ec6ae0147a41afb82c8a1c75d30ae4\", \"canonical_smiles\": \"c1ccccc1\", \"fusion_edges\": [{\"anchor_hydrogens\": [1, 1], \"atom_indices\": [0, 1], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_0_1\"}], \"molecular_formula\": \"C6H6\"}]}",
+              "role": "user"
+            }
+          ],
+          "response_id": "resp_00d18d064661713b016b0f9d7315d087d2809dff5f9a42fec3",
+          "response_text": "{\"outcome\":\"structure\",\"smiles\":\"n1ccccc1\",\"claimed_change\":\"将原子索引 0 的芳香族碳替换为芳香族氮，其余结构保持不变。\"}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 0,
+            "input_tokens": 985,
+            "output_tokens": 137,
+            "reasoning_tokens": 81
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "gpt-5.6-luna:freeform",
+        "canonical_structures": [
+          "c1ccncc1"
+        ],
+        "detail": null,
+        "family": "atom_edit",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "atom-benzene-c-to-n"
+      },
+      "family": "atom_edit",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": null,
+        "input_tokens": 985,
+        "output_tokens": 137,
+        "prompt_version": "molhands-edit-model-v1.1",
+        "semantic_corrections": 0,
+        "total_tokens": 1122
+      },
+      "model": "gpt-5.6-luna",
+      "seed": 0,
+      "submission": {
+        "claimed_change": "将原子索引 0 的芳香族碳替换为芳香族氮，其余结构保持不变。",
+        "error_type": null,
+        "message": null,
+        "metadata": {},
+        "outcome": "structure",
+        "structures": [
+          "n1ccccc1"
+        ]
+      },
+      "task_id": "atom-benzene-c-to-n",
+      "tool_traces": []
+    },
+    {
+      "arm": "checked",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": null,
+          "finish_reason": "stop",
+          "latency_seconds": 46.62521669996204,
+          "parsed_response": {
+            "claimed_change": "将原子索引 0 的元素由 C 改为芳香 N，其余结构保持不变。",
+            "outcome": "structure",
+            "smiles": "n1ccccc1"
+          },
+          "prompt_version": "molhands-edit-model-v1.1-checked",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor. Follow the requested edit exactly. Return JSON only. For a possible structure use {\"outcome\":\"structure\",\"smiles\":\"...\",\"claimed_change\":\"...\"}. If the requested operation is infeasible or invalid, use {\"outcome\":\"rejected\",\"error_type\":\"...\",\"message\":\"...\"}. Use only the instruction and supplied parent context.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"将 c1ccccc1 中原子索引 0 的元素改为 N，保持其余结构不变。\", \"parents\": [{\"atoms\": [{\"aromatic\": true, \"atom_index\": 0, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [1, 5], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 1, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [0, 2], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 2, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [1, 3], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [2, 4], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 4, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [3, 5], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 5, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [4, 0], \"total_hydrogens\": 1}], \"bonds\": [{\"aromatic\": true, \"begin_atom_index\": 0, \"bond_index\": 0, \"end_atom_index\": 1, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 1, \"bond_index\": 1, \"end_atom_index\": 2, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 2, \"bond_index\": 2, \"end_atom_index\": 3, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 3, \"bond_index\": 3, \"end_atom_index\": 4, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 4, \"bond_index\": 4, \"end_atom_index\": 5, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 5, \"bond_index\": 5, \"end_atom_index\": 0, \"in_ring\": true, \"order\": \"AROMATIC\"}], \"candidate_id\": \"cand_6696174c869a4ec1bf392d36935cdbbd\", \"canonical_smiles\": \"c1ccccc1\", \"fusion_edges\": [{\"anchor_hydrogens\": [1, 1], \"atom_indices\": [0, 1], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_0_1\"}], \"molecular_formula\": \"C6H6\"}]}",
+              "role": "user"
+            }
+          ],
+          "response_id": "resp_0c9276a0b28aa970016b0f9ce425cc87d18311bada33e8a925",
+          "response_text": "{\"outcome\":\"structure\",\"smiles\":\"n1ccccc1\",\"claimed_change\":\"将原子索引 0 的元素由 C 改为芳香 N，其余结构保持不变。\"}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 0,
+            "input_tokens": 982,
+            "output_tokens": 92,
+            "reasoning_tokens": 40
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "gpt-5.6-luna:checked",
+        "canonical_structures": [
+          "c1ccncc1"
+        ],
+        "detail": null,
+        "family": "atom_edit",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "atom-benzene-c-to-n"
+      },
+      "family": "atom_edit",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": null,
+        "feedback": [],
+        "input_tokens": 982,
+        "output_tokens": 92,
+        "prompt_version": "molhands-edit-model-v1.1",
+        "semantic_corrections": 0,
+        "total_tokens": 1074
+      },
+      "model": "gpt-5.6-luna",
+      "seed": 0,
+      "submission": {
+        "claimed_change": "将原子索引 0 的元素由 C 改为芳香 N，其余结构保持不变。",
+        "error_type": null,
+        "message": null,
+        "metadata": {},
+        "outcome": "structure",
+        "structures": [
+          "n1ccccc1"
+        ]
+      },
+      "task_id": "atom-benzene-c-to-n",
+      "tool_traces": []
+    },
+    {
+      "arm": "molhands",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": null,
+          "finish_reason": "stop",
+          "latency_seconds": 43.35501990001649,
+          "parsed_response": {
+            "action": "mutate_atom",
+            "arguments": {
+              "atom_index": 0,
+              "candidate_id": "cand_f33fabddfb354a0a9b9176a761baa88c",
+              "new_element": "N"
+            }
+          },
+          "prompt_version": "molhands-edit-model-v1.1-molhands",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor using MolHands. You may only choose one operation from the supplied operation catalog. MolHands constructs and validates the structure. Return JSON only as {\"action\":\"operation_name\",\"arguments\":{...}}. Use candidate, atom, bond, and fusion-edge IDs from context exactly as supplied. Attempt the requested operation first. Only after the tool returns an actionable error may you return {\"action\":\"reject\",\"arguments\":{\"message\":\"...\"}} instead of inventing a replacement structure.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"将 c1ccccc1 中原子索引 0 的元素改为 N，保持其余结构不变。\", \"operations\": {\"change_bond\": {\"begin_atom_index\": \"integer\", \"candidate_id\": \"string\", \"end_atom_index\": \"integer\", \"order\": \"single | double | triple | aromatic\"}, \"fuse_candidate_with_template\": {\"candidate_edge_id\": \"edge ID from parent context\", \"candidate_id\": \"string\", \"max_attempts\": \"integer\", \"template_edge_id\": \"edge ID from template context\", \"template_id\": \"template ID from template context\"}, \"mutate_atom\": {\"atom_index\": \"integer\", \"candidate_id\": \"string\", \"new_element\": \"element symbol\"}, \"replace_substructure\": {\"candidate_id\": \"string\", \"limit\": \"integer\", \"new_fragment_smiles\": \"SMILES string\", \"old_smarts\": \"SMARTS string\", \"replace_all\": \"boolean\"}, \"search_fused_cores\": {\"aromatic_only\": \"boolean\", \"beam_width\": \"integer\", \"max_heavy_atoms\": \"integer\", \"max_results\": \"integer\", \"max_rings\": \"integer\", \"min_rings\": \"integer\", \"seed_candidate_id\": \"candidate ID, use instead of seed_template_id\", \"seed_template_id\": \"template ID\", \"template_ids\": \"list of template IDs\"}}, \"parents\": [{\"atoms\": [{\"aromatic\": true, \"atom_index\": 0, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [1, 5], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 1, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [0, 2], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 2, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [1, 3], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [2, 4], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 4, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [3, 5], \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 5, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [4, 0], \"total_hydrogens\": 1}], \"bonds\": [{\"aromatic\": true, \"begin_atom_index\": 0, \"bond_index\": 0, \"end_atom_index\": 1, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 1, \"bond_index\": 1, \"end_atom_index\": 2, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 2, \"bond_index\": 2, \"end_atom_index\": 3, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 3, \"bond_index\": 3, \"end_atom_index\": 4, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 4, \"bond_index\": 4, \"end_atom_index\": 5, \"in_ring\": true, \"order\": \"AROMATIC\"}, {\"aromatic\": true, \"begin_atom_index\": 5, \"bond_index\": 5, \"end_atom_index\": 0, \"in_ring\": true, \"order\": \"AROMATIC\"}], \"candidate_id\": \"cand_f33fabddfb354a0a9b9176a761baa88c\", \"canonical_smiles\": \"c1ccccc1\", \"fusion_edges\": [{\"anchor_hydrogens\": [1, 1], \"atom_indices\": [0, 1], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_0_1\"}], \"molecular_formula\": \"C6H6\"}]}",
+              "role": "user"
+            }
+          ],
+          "response_id": "resp_04b2ecb63c9e3ef1016b0f9ce3534c87d09a68b0b0739b9fc4",
+          "response_text": "{\"action\":\"mutate_atom\",\"arguments\":{\"atom_index\":0,\"candidate_id\":\"cand_f33fabddfb354a0a9b9176a761baa88c\",\"new_element\":\"N\"}}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 0,
+            "input_tokens": 1295,
+            "output_tokens": 49,
+            "reasoning_tokens": 0
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "gpt-5.6-luna:molhands",
+        "canonical_structures": [
+          "c1ccncc1"
+        ],
+        "detail": null,
+        "family": "atom_edit",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "atom-benzene-c-to-n"
+      },
+      "family": "atom_edit",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": null,
+        "feedback": [],
+        "input_tokens": 1295,
+        "output_tokens": 49,
+        "prompt_version": "molhands-edit-model-v1.1",
+        "recovered_from_tool_error": false,
+        "semantic_corrections": 0,
+        "tool_errors_before_success": 0,
+        "total_tokens": 1344
+      },
+      "model": "gpt-5.6-luna",
+      "seed": 0,
+      "submission": {
+        "claimed_change": null,
+        "error_type": null,
+        "message": null,
+        "metadata": {
+          "action": {
+            "action": "mutate_atom",
+            "arguments": {
+              "atom_index": 0,
+              "candidate_id": "cand_f33fabddfb354a0a9b9176a761baa88c",
+              "new_element": "N"
+            }
+          },
+          "candidate_ids": [
+            "cand_f83d711597394d96a53679586d9b71b8"
+          ]
+        },
+        "outcome": "structure",
+        "structures": [
+          "c1ccncc1"
+        ]
+      },
+      "task_id": "atom-benzene-c-to-n",
+      "tool_traces": [
+        {
+          "action": "mutate_atom",
+          "arguments": {
+            "atom_index": 0,
+            "candidate_id": "cand_f33fabddfb354a0a9b9176a761baa88c",
+            "new_element": "N"
+          },
+          "candidate_ids": [
+            "cand_f83d711597394d96a53679586d9b71b8"
+          ],
+          "error_type": null,
+          "message": null,
+          "status": "candidate",
+          "step": 1,
+          "structures": [
+            "c1ccncc1"
+          ]
+        }
+      ]
+    }
+  ],
+  "schema_version": "molhands-model-results.v1",
+  "started_at": "2026-12-02T04:20:30+00:00",
+  "summaries": {
+    "checked": {
+      "average_calls_per_task": 1.0,
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        }
+      },
+      "call_count": 1,
+      "correction_runs": 0,
+      "correction_success_rate": null,
+      "correction_success_runs": 0,
+      "cost_known_runs": 0,
+      "estimated_cost": null,
+      "failed": 0,
+      "input_tokens": 982,
+      "invalid": 0,
+      "output_tokens": 92,
+      "rejection_mismatch": 0,
+      "status": {
+        "success": 1
+      },
+      "success": 1,
+      "success_rate": 1.0,
+      "tool_error_recovered_runs": 0,
+      "tool_error_recovery_rate": null,
+      "tool_error_runs": 0,
+      "total": 1,
+      "total_tokens": 1074,
+      "valid_but_wrong": 0,
+      "wrong_rejection": 0
+    },
+    "freeform": {
+      "average_calls_per_task": 1.0,
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        }
+      },
+      "call_count": 1,
+      "correction_runs": 0,
+      "correction_success_rate": null,
+      "correction_success_runs": 0,
+      "cost_known_runs": 0,
+      "estimated_cost": null,
+      "failed": 0,
+      "input_tokens": 985,
+      "invalid": 0,
+      "output_tokens": 137,
+      "rejection_mismatch": 0,
+      "status": {
+        "success": 1
+      },
+      "success": 1,
+      "success_rate": 1.0,
+      "tool_error_recovered_runs": 0,
+      "tool_error_recovery_rate": null,
+      "tool_error_runs": 0,
+      "total": 1,
+      "total_tokens": 1122,
+      "valid_but_wrong": 0,
+      "wrong_rejection": 0
+    },
+    "molhands": {
+      "average_calls_per_task": 1.0,
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        }
+      },
+      "call_count": 1,
+      "correction_runs": 0,
+      "correction_success_rate": null,
+      "correction_success_runs": 0,
+      "cost_known_runs": 0,
+      "estimated_cost": null,
+      "failed": 0,
+      "input_tokens": 1295,
+      "invalid": 0,
+      "output_tokens": 49,
+      "rejection_mismatch": 0,
+      "status": {
+        "success": 1
+      },
+      "success": 1,
+      "success_rate": 1.0,
+      "tool_error_recovered_runs": 0,
+      "tool_error_recovery_rate": null,
+      "tool_error_runs": 0,
+      "total": 1,
+      "total_tokens": 1344,
+      "valid_but_wrong": 0,
+      "wrong_rejection": 0
+    }
+  }
+}
