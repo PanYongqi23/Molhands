@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import statistics
 from collections import Counter
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -36,6 +37,8 @@ def select_stratified_tasks(tasks: list[Task], limit: int) -> list[Task]:
         "bond_edit",
         "substructure_replace",
         "fused_ring",
+        "multistep",
+        "stereo_edit",
         "reject",
         "fused_search",
     ]
@@ -247,6 +250,8 @@ def _build_payload(
         "schema_version": MANIFEST_SCHEMA_VERSION,
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "model": getattr(client, "model", "model"),
+        "wire_api": getattr(client, "wire_api", "chat_completions"),
+        "extra_body": dict(getattr(client, "extra_body", {})),
         "prompt_version": PROMPT_VERSION,
         "temperature": 0.0,
         "seed": seed,
@@ -413,6 +418,287 @@ def write_model_outputs(output: Path, payload: dict[str, Any]) -> None:
                 )
     (output / "REPORT.md").write_text(
         _render_model_report(payload),
+        encoding="utf-8",
+    )
+
+
+def aggregate_model_suite(
+    runs: list[dict[str, Any]],
+    *,
+    tasks: list[Task],
+    models: list[str],
+    seeds: list[int],
+    arms: list[str],
+    model_costs: dict[str, tuple[float | None, float | None]] | None = None,
+) -> dict[str, Any]:
+    task_families = Counter(task.family for task in tasks)
+    domains = sorted(
+        {
+            tag.split(":", 1)[1]
+            for task in tasks
+            for tag in task.tags
+            if tag.startswith("domain:")
+        }
+    )
+    aggregates: dict[str, Any] = {}
+    for model in models:
+        aggregates[model] = {}
+        for arm in arms:
+            matching = [
+                run
+                for run in runs
+                if run["manifest"]["model"] == model
+                and arm in run["manifest"]["arms"]
+            ]
+            seed_rates = [
+                float(run["summaries"][arm]["success_rate"])
+                for run in matching
+                if arm in run["summaries"]
+            ]
+            total = sum(
+                int(run["summaries"][arm]["total"])
+                for run in matching
+                if arm in run["summaries"]
+            )
+            success = sum(
+                int(run["summaries"][arm]["success"])
+                for run in matching
+                if arm in run["summaries"]
+            )
+            status: Counter[str] = Counter()
+            calls = 0
+            input_tokens = 0
+            output_tokens = 0
+            tokens = 0
+            known_cost = 0.0
+            cost_runs = 0
+            correction_runs = 0
+            by_family: dict[str, dict[str, int]] = {}
+            by_domain: dict[str, dict[str, int]] = {
+                domain: {"success": 0, "total": 0} for domain in domains
+            }
+            for run in matching:
+                if arm not in run["summaries"]:
+                    continue
+                summary = run["summaries"][arm]
+                status.update(summary["status"])
+                calls += int(summary["call_count"])
+                input_tokens += int(summary.get("input_tokens", 0))
+                output_tokens += int(summary.get("output_tokens", 0))
+                tokens += int(summary["total_tokens"])
+                correction_runs += int(summary["correction_runs"])
+                if summary.get("estimated_cost") is not None:
+                    known_cost += float(summary["estimated_cost"])
+                    cost_runs += 1
+                for family, family_summary in summary["by_family"].items():
+                    target = by_family.setdefault(
+                        family,
+                        {"success": 0, "total": 0},
+                    )
+                    target["success"] += int(family_summary["success"])
+                    target["total"] += int(family_summary["total"])
+                for result in run["runs"]:
+                    if result["arm"] != arm:
+                        continue
+                    for tag in next(
+                        task.tags for task in tasks if task.task_id == result["task_id"]
+                    ):
+                        if not tag.startswith("domain:"):
+                            continue
+                        domain = tag.split(":", 1)[1]
+                        by_domain[domain]["total"] += 1
+                        by_domain[domain]["success"] += int(
+                            result["evaluation"]["semantic_success"]
+                        )
+            aggregates[model][arm] = {
+                "runs": len(matching),
+                "total": total,
+                "success": success,
+                "success_rate": success / total if total else 0.0,
+                "seed_mean_success_rate": (
+                    statistics.fmean(seed_rates) if seed_rates else 0.0
+                ),
+                "seed_stdev_success_rate": (
+                    statistics.stdev(seed_rates) if len(seed_rates) > 1 else 0.0
+                ),
+                "status": dict(status),
+                "by_family": by_family,
+                "by_domain": by_domain,
+                "call_count": calls,
+                "input_tokens": input_tokens,
+                "output_tokens": output_tokens,
+                "total_tokens": tokens,
+                "correction_runs": correction_runs,
+                "estimated_cost": _suite_estimated_cost(
+                    model=model,
+                    input_tokens=input_tokens,
+                    output_tokens=output_tokens,
+                    known_cost=known_cost,
+                    known_cost_runs=cost_runs,
+                    run_count=len(matching),
+                    model_costs=model_costs,
+                ),
+            }
+
+    advantages: dict[str, dict[str, float]] = {}
+    for model in models:
+        if "molhands" not in aggregates[model]:
+            continue
+        molhands_rate = aggregates[model]["molhands"]["seed_mean_success_rate"]
+        advantages[model] = {
+            arm: molhands_rate
+            - aggregates[model][arm]["seed_mean_success_rate"]
+            for arm in arms
+            if arm != "molhands"
+        }
+
+    return {
+        "schema_version": "molhands-model-suite.v1",
+        "models": models,
+        "seeds": seeds,
+        "arms": arms,
+        "task_count": len(tasks),
+        "task_families": dict(sorted(task_families.items())),
+        "task_set_sha256": task_set_sha256(tasks),
+        "aggregates": aggregates,
+        "molhands_advantage_over_arm_success_rate": advantages,
+    }
+
+
+def _suite_estimated_cost(
+    *,
+    model: str,
+    input_tokens: int,
+    output_tokens: int,
+    known_cost: float,
+    known_cost_runs: int,
+    run_count: int,
+    model_costs: dict[str, tuple[float | None, float | None]] | None,
+) -> float | None:
+    if run_count and known_cost_runs == run_count:
+        return known_cost
+    if not model_costs or model not in model_costs:
+        return None
+    input_price, output_price = model_costs[model]
+    if input_price is None or output_price is None:
+        return None
+    return (
+        input_tokens * input_price + output_tokens * output_price
+    ) / 1_000_000
+
+
+def _render_suite_report(payload: dict[str, Any]) -> str:
+    lines = [
+        "# MolHands multi-model holdout suite",
+        "",
+        (
+            f"Models: {', '.join(f'`{model}`' for model in payload['models'])}; "
+            f"seeds: {payload['seeds']}; tasks: {payload['task_count']}"
+        ),
+        "",
+        f"Task-set SHA-256: `{payload['task_set_sha256']}`",
+        "",
+        "## Task coverage",
+        "",
+        "| family | tasks |",
+        "| --- | ---: |",
+    ]
+    lines.extend(
+        f"| {family} | {count} |"
+        for family, count in payload.get("task_families", {}).items()
+    )
+    lines.extend(
+        [
+            "",
+            (
+                "Interpret this suite only over the families listed above. "
+                "A local-edit split is not an overall capability ranking "
+                "against a chemistry MCP surface that may expose different "
+                "operations."
+            ),
+            "",
+            "## Overall",
+            "",
+            (
+                "| model | arm | pooled success | seed mean | seed stdev | "
+                "valid but wrong | invalid | rejection errors | calls | "
+                "tokens | cost |"
+            ),
+            (
+                "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | "
+                "---: | ---: | ---: |"
+            ),
+        ]
+    )
+    for model in payload["models"]:
+        for arm in payload["arms"]:
+            summary = payload["aggregates"][model][arm]
+            rejection_errors = summary["status"].get(
+                "wrong_rejection", 0
+            ) + summary["status"].get("rejection_mismatch", 0)
+            lines.append(
+                f"| `{model}` | {arm} | {summary['success']}/{summary['total']} "
+                f"({summary['success_rate']:.1%}) | "
+                f"{summary['seed_mean_success_rate']:.1%} | "
+                f"{summary['seed_stdev_success_rate']:.1%} | "
+                f"{summary['status'].get('valid_but_wrong', 0)} | "
+                f"{summary['status'].get('invalid', 0)} | "
+                f"{rejection_errors} | {summary['call_count']} | "
+                f"{summary['total_tokens']} | {_format_cost(summary)} |"
+            )
+
+    domains = sorted(
+        {
+            domain
+            for model in payload["models"]
+            for arm in payload["arms"]
+            for domain in payload["aggregates"][model][arm]["by_domain"]
+        }
+    )
+    if domains:
+        lines.extend(
+            [
+                "",
+                "## Real-molecule domains",
+                "",
+                "| model | arm | " + " | ".join(domains) + " |",
+                "| --- | --- | " + " | ".join("---:" for _ in domains) + " |",
+            ]
+        )
+        for model in payload["models"]:
+            for arm in payload["arms"]:
+                summary = payload["aggregates"][model][arm]
+                values = []
+                for domain in domains:
+                    item = summary["by_domain"][domain]
+                    values.append(f"{item['success']}/{item['total']}")
+                lines.append(
+                    f"| `{model}` | {arm} | " + " | ".join(values) + " |"
+                )
+
+    lines.extend(["", "## MolHands paired advantage", ""])
+    for model, values in payload[
+        "molhands_advantage_over_arm_success_rate"
+    ].items():
+        rendered = ", ".join(
+            f"{arm} {value:+.1%}" for arm, value in values.items()
+        )
+        lines.append(f"- `{model}`: {rendered}.")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write_model_suite(
+    output: Path,
+    payload: dict[str, Any],
+) -> None:
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "suite.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    (output / "SUMMARY.md").write_text(
+        _render_suite_report(payload),
         encoding="utf-8",
     )
 

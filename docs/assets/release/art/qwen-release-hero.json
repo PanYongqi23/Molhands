@@ -1,0 +1,23 @@
+{
+  "schema_version": "molhands-release-image.v1",
+  "output": "art/qwen-release-hero.png",
+  "sha256": "8eb9777617c7508bda5f4a70d493f85c662c251470e9c8d338a18a0160b49e5a",
+  "created_at": "2026-12-04T09:59:49+08:00",
+  "generator": {
+    "framework": "ComfyUI",
+    "model": "Qwen-Image-2.1",
+    "unet": "qwen-image-2.1-Q8_0.gguf",
+    "text_encoder": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+    "vae": "qwen_image_2.1_vae_bf16.safetensors"
+  },
+  "parameters": {
+    "width": 1536,
+    "height": 1024,
+    "steps": 28,
+    "cfg": 1.0,
+    "seed": 20261204
+  },
+  "prompt": "Wide scientific editorial release hero. Translucent precision gloves gently assemble a luminous abstract molecular lattice made of clean interconnected nodes and bonds. The graph is a generic topology, not a claimed real molecule. Deep charcoal background, mint-teal glow, restrained warm gold highlights, crisp modern journal-cover art, subtle depth and atmosphere, generous uncluttered negative space in the upper left for a title overlay.",
+  "negative_prompt": "text, letters, numbers, captions, logos, watermark, fake chemical labels, deformed bonds, duplicate atoms, clutter, beakers, faces",
+  "role": "Editorial concept artwork; not a data figure, validated structure, or scientific result."
+}

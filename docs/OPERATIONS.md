@@ -13,6 +13,22 @@ retyped SMILES, to later operations.
 stored canonical structure. `mutate_atom` and `change_bond` should use those
 indices, not indices guessed from a differently ordered SMILES.
 
+For stereochemistry, use the atom index returned by `inspect_candidate`. Its
+`cip_code` and `stereocenter` fields identify assigned R/S centers, while
+`potential_stereocenter` identifies an unassigned atom that can accept R/S
+configuration.
+`invert_atom_stereocenter` requires an already assigned center;
+`set_atom_stereocenter` can assign R or S to an unassigned or oppositely
+assigned tetrahedral center; and `clear_atom_stereocenter` removes the selected
+assignment. These operations reject achiral atoms and unchanged results.
+
+`compare_candidates` reports `stereo_changed` and a per-atom
+`stereo_changes.atom_centers` list. Isomeric SMILES remain part of candidate
+identity, so enantiomers receive different candidate IDs and structure hashes.
+When the heavy-atom graph also changed, atom indices from the two candidates
+are not assumed to be comparable; `indices_comparable` is false and the
+operation provenance keeps the edited atom index.
+
 The same inspection returns the candidate's currently available `fusion_edges`.
 Those IDs are the valid values for `fuse_candidate_with_template`.
 
@@ -24,6 +40,9 @@ Those IDs are the valid values for `fuse_candidate_with_template`.
 | `replace_substructure` | replace SMARTS-matched atoms with a supplied fragment | RDKit | Stable |
 | `mutate_atom` | change one atom element by atom index | RDKit | Stable |
 | `change_bond` | change one existing bond order | RDKit | Stable |
+| `invert_atom_stereocenter` | invert one assigned tetrahedral R/S center | RDKit | Stable |
+| `set_atom_stereocenter` | assign one tetrahedral center to R or S | RDKit | Stable |
+| `clear_atom_stereocenter` | remove one assigned tetrahedral R/S center | RDKit | Stable |
 | `mutate_fragment` | chemically constrained fragment replacement | CReM | Experimental |
 | `grow_fragment` | grow a structure with a fragment | CReM | Experimental |
 | `link_fragments` | connect two structures through a linker from the fragment library | CReM | Experimental |
@@ -38,6 +57,13 @@ Those IDs are the valid values for `fuse_candidate_with_template`.
 
 See [public scope](SCOPE.md) for the supported chemical boundary and optional
 install combinations.
+
+For `replace_substructure`, `old_smarts` is a query copied from the request and
+`new_fragment_smiles` is a complete connected replacement. A neutral element
+substituent uses its ordinary unbracketed SMILES symbol (`N`, `O`, `F`, `Cl`);
+`[N]` means a radical. `replace_all=false` (the default) replaces one matching
+site per returned candidate, while `true` replaces every match. The optional
+`limit` caps the number of returned candidates and does not choose a site.
 
 For `fuse_fragments`, identical atom-map numbers across fragments denote the
 same atom in the assembled structure. Sharing a bonded atom pair therefore

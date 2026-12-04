@@ -162,6 +162,44 @@ def molhands_mutate_atom(
 
 
 @_agent_tool()
+def molhands_invert_atom_stereocenter(
+    candidate_id: str,
+    atom_index: int,
+) -> CandidateRecord:
+    """Invert one assigned tetrahedral stereocenter, preserving its graph position."""
+    return _get_editor().invert_atom_stereocenter(
+        candidate_id,
+        atom_index=atom_index,
+    )
+
+
+@_agent_tool()
+def molhands_set_atom_stereocenter(
+    candidate_id: str,
+    atom_index: int,
+    configuration: Literal["R", "S"],
+) -> CandidateRecord:
+    """Assign one tetrahedral atom as R or S."""
+    return _get_editor().set_atom_stereocenter(
+        candidate_id,
+        atom_index=atom_index,
+        configuration=configuration,
+    )
+
+
+@_agent_tool()
+def molhands_clear_atom_stereocenter(
+    candidate_id: str,
+    atom_index: int,
+) -> CandidateRecord:
+    """Clear one assigned tetrahedral stereocenter."""
+    return _get_editor().clear_atom_stereocenter(
+        candidate_id,
+        atom_index=atom_index,
+    )
+
+
+@_agent_tool()
 def molhands_change_bond(
     candidate_id: str,
     begin_atom_index: int,

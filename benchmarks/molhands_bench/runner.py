@@ -16,22 +16,104 @@ from rdkit import rdBase
 from molhands import MolHands
 from molhands.errors import MolHandsError
 
+from .coverage import (
+    DEFAULT_COVERAGE_LOCK_PATH,
+    DEFAULT_COVERAGE_TASK_PATH,
+    verify_coverage_tasks,
+    write_coverage_matrix,
+    write_coverage_tasks,
+)
+from .holdout import (
+    verify_test_tasks,
+    write_test_tasks,
+)
+from .local_env import load_local_model_env
 from .model_client import OpenAICompatibleModelClient
 from .model_experiment import (
+    aggregate_model_suite,
     replay_results,
     run_model_experiment,
     select_stratified_tasks,
+    task_set_sha256,
+    write_model_suite,
 )
 from .models import EvaluationResult, Submission, Task
+from .multistep import (
+    DEFAULT_MULTISTEP_LOCK_PATH,
+    DEFAULT_MULTISTEP_TASK_PATH,
+    execute_multistep_task,
+    verify_multistep_tasks,
+    write_multistep_tasks,
+)
 from .oracles import evaluate_submission
-from .tasks import DEFAULT_TASK_PATH, generate_dev_tasks, load_tasks, write_dev_tasks
+from .ring_fusion import (
+    DEFAULT_RING_FUSION_LOCK_PATH,
+    DEFAULT_RING_FUSION_TASK_PATH,
+    verify_ring_fusion_tasks,
+    write_ring_fusion_tasks,
+)
+from .stereochemistry import (
+    DEFAULT_STEREO_LOCK_PATH,
+    DEFAULT_STEREO_TASK_PATH,
+    verify_stereo_tasks,
+    write_stereo_tasks,
+)
+from .tasks import (
+    DEFAULT_TASK_PATH,
+    DEFAULT_TEST_LOCK_PATH,
+    DEFAULT_TEST_TASK_PATH,
+    generate_dev_tasks,
+    load_tasks,
+    write_dev_tasks,
+)
 
 CANDIDATE_OPERATIONS = {
     "mutate_atom",
     "change_bond",
     "replace_substructure",
     "fuse_candidate_with_template",
+    "invert_atom_stereocenter",
+    "set_atom_stereocenter",
+    "clear_atom_stereocenter",
 }
+
+
+def _load_model_profiles(path: Path) -> tuple[str, str, list[dict[str, Any]]]:
+    load_local_model_env()
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    base_url_env = str(payload.get("base_url_env") or "").strip()
+    base_url = str(
+        payload.get("base_url")
+        or (os.getenv(base_url_env) if base_url_env else "")
+        or ""
+    ).rstrip("/")
+    api_key_env = str(payload.get("api_key_env") or "PARATERA_API_KEY")
+    models = payload.get("models")
+    if not base_url:
+        raise ValueError(
+            "model profile file must define base_url or a populated base_url_env"
+        )
+    if not isinstance(models, list) or not models:
+        raise ValueError("model profile file must define a non-empty models list")
+    normalized = []
+    names = set()
+    for item in models:
+        if not isinstance(item, dict) or not str(item.get("model") or "").strip():
+            raise ValueError("each model profile must define model")
+        name = str(item["model"]).strip()
+        if name in names:
+            raise ValueError(f"duplicate model profile: {name}")
+        names.add(name)
+        normalized.append(
+            {
+                "model": name,
+                "extra_body": dict(item.get("extra_body") or {}),
+                "send_seed": bool(item.get("send_seed", True)),
+                "input_cost_per_million": item.get("input_cost_per_million"),
+                "output_cost_per_million": item.get("output_cost_per_million"),
+            }
+        )
+    return base_url, api_key_env, normalized
 
 
 def _parent_submission(task: Task) -> Submission:
@@ -41,10 +123,17 @@ def _parent_submission(task: Task) -> Submission:
 
 def _oracle_submission(task: Task) -> Submission:
     if task.oracle.kind == "reject":
+        fragments = task.oracle.expected_error_contains
+        if task.oracle.expected_error_any_contains:
+            fragments = [*fragments, task.oracle.expected_error_any_contains[0]]
         return Submission(
             outcome="rejected",
-            error_type=task.oracle.expected_error_types[0],
-            message=" ".join(task.oracle.expected_error_contains),
+            error_type=(
+                task.oracle.expected_error_types[0]
+                if task.oracle.expected_error_types
+                else "InvalidStructureError"
+            ),
+            message=" ".join(fragments),
         )
     return Submission(outcome="structure", structures=task.oracle.expected_smiles)
 
@@ -75,6 +164,16 @@ def _direct_molhands_submission(task: Task) -> Submission:
             editor.register_reference(smiles, label=f"benchmark:parent:{index}")
             for index, smiles in enumerate(task.parent_smiles)
         ]
+        if task.steps:
+            final = execute_multistep_task(task, editor, parents[0])
+            return Submission(
+                outcome="structure",
+                structures=[final.canonical_smiles],
+                metadata={
+                    "candidate_id": final.candidate_id,
+                    "step_count": len(task.steps),
+                },
+            )
         arguments = dict(task.operation_arguments)
         if task.operation in CANDIDATE_OPERATIONS:
             arguments["candidate_id"] = parents[0].candidate_id
@@ -206,7 +305,7 @@ def write_report(output: Path, payload: dict[str, Any]) -> None:
     lines.extend(
         [
             "",
-            "The oracle and direct-operation baselines validate that every development",
+            "The oracle and direct-operation baselines validate that every",
             "task is executable and that its scoring rule accepts the intended result.",
             "The parent, shuffled, and invalid baselines provide negative controls.",
         ]
@@ -223,6 +322,169 @@ def _parser() -> argparse.ArgumentParser:
 
     generate = subparsers.add_parser("generate", help="generate the development split")
     generate.add_argument("--output", type=Path, default=DEFAULT_TASK_PATH)
+
+    generate_test = subparsers.add_parser(
+        "generate-test",
+        help="generate and freeze the real-molecule held-out split",
+    )
+    generate_test.add_argument("--output", type=Path, default=DEFAULT_TEST_TASK_PATH)
+    generate_test.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_TEST_LOCK_PATH,
+    )
+    generate_test.add_argument("--force", action="store_true")
+
+    audit = subparsers.add_parser("audit", help="audit a benchmark task split")
+    audit.add_argument("--tasks", type=Path, default=DEFAULT_TEST_TASK_PATH)
+    audit.add_argument("--lock", type=Path, default=DEFAULT_TEST_LOCK_PATH)
+
+    generate_fusion = subparsers.add_parser(
+        "generate-fusion-test",
+        help="generate and freeze the ring-fusion holdout",
+    )
+    generate_fusion.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_RING_FUSION_TASK_PATH,
+    )
+    generate_fusion.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_RING_FUSION_LOCK_PATH,
+    )
+    generate_fusion.add_argument("--force", action="store_true")
+
+    audit_fusion = subparsers.add_parser(
+        "audit-fusion",
+        help="audit the frozen ring-fusion holdout",
+    )
+    audit_fusion.add_argument(
+        "--tasks",
+        type=Path,
+        default=DEFAULT_RING_FUSION_TASK_PATH,
+    )
+    audit_fusion.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_RING_FUSION_LOCK_PATH,
+    )
+
+    generate_multistep = subparsers.add_parser(
+        "generate-multistep",
+        help="generate and freeze the core multistep edit set",
+    )
+    generate_multistep.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_MULTISTEP_TASK_PATH,
+    )
+    generate_multistep.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_MULTISTEP_LOCK_PATH,
+    )
+    generate_multistep.add_argument("--force", action="store_true")
+
+    audit_multistep = subparsers.add_parser(
+        "audit-multistep",
+        help="audit the frozen core multistep edit set",
+    )
+    audit_multistep.add_argument(
+        "--tasks",
+        type=Path,
+        default=DEFAULT_MULTISTEP_TASK_PATH,
+    )
+    audit_multistep.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_MULTISTEP_LOCK_PATH,
+    )
+
+    generate_stereo = subparsers.add_parser(
+        "generate-stereo-test",
+        help="generate and freeze the tetrahedral stereochemistry holdout",
+    )
+    generate_stereo.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_STEREO_TASK_PATH,
+    )
+    generate_stereo.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_STEREO_LOCK_PATH,
+    )
+    generate_stereo.add_argument("--force", action="store_true")
+
+    audit_stereo = subparsers.add_parser(
+        "audit-stereo",
+        help="audit the frozen tetrahedral stereochemistry holdout",
+    )
+    audit_stereo.add_argument(
+        "--tasks",
+        type=Path,
+        default=DEFAULT_STEREO_TASK_PATH,
+    )
+    audit_stereo.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_STEREO_LOCK_PATH,
+    )
+
+    generate_coverage = subparsers.add_parser(
+        "generate-coverage",
+        help="build the unified all-family hidden coverage matrix",
+    )
+    generate_coverage.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_COVERAGE_TASK_PATH,
+    )
+    generate_coverage.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_COVERAGE_LOCK_PATH,
+    )
+    generate_coverage.add_argument("--force", action="store_true")
+
+    audit_coverage = subparsers.add_parser(
+        "audit-coverage",
+        help="audit the unified all-family hidden coverage matrix",
+    )
+    audit_coverage.add_argument(
+        "--tasks",
+        type=Path,
+        default=DEFAULT_COVERAGE_TASK_PATH,
+    )
+    audit_coverage.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_COVERAGE_LOCK_PATH,
+    )
+
+    coverage_report = subparsers.add_parser(
+        "write-coverage-report",
+        help="verify completed model runs and write the all-feature matrix",
+    )
+    coverage_report.add_argument(
+        "--run",
+        type=Path,
+        action="append",
+        required=True,
+        help="results.json for one model; repeat for every evaluated model",
+    )
+    coverage_report.add_argument("--output", type=Path, required=True)
+    coverage_report.add_argument(
+        "--tasks",
+        type=Path,
+        default=DEFAULT_COVERAGE_TASK_PATH,
+    )
+    coverage_report.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_COVERAGE_LOCK_PATH,
+    )
 
     validate = subparsers.add_parser("run", help="run deterministic baselines")
     validate.add_argument("--tasks", type=Path, default=DEFAULT_TASK_PATH)
@@ -250,6 +512,16 @@ def _parser() -> argparse.ArgumentParser:
     model_run.add_argument("--base-url")
     model_run.add_argument("--api-key-env", default="OPENAI_API_KEY")
     model_run.add_argument(
+        "--wire-api",
+        choices=("chat_completions", "responses"),
+        default="chat_completions",
+    )
+    model_run.add_argument(
+        "--extra-body-json",
+        help="JSON object merged into the chat-completions request body",
+    )
+    model_run.add_argument("--no-seed", action="store_true")
+    model_run.add_argument(
         "--limit",
         type=int,
         default=0,
@@ -262,6 +534,49 @@ def _parser() -> argparse.ArgumentParser:
     model_run.add_argument("--input-cost-per-million", type=float)
     model_run.add_argument("--output-cost-per-million", type=float)
     model_run.add_argument("--output", type=Path)
+
+    model_suite = subparsers.add_parser(
+        "model-suite",
+        help="run a paired multi-model, multi-seed holdout experiment",
+    )
+    model_suite.add_argument(
+        "--tasks",
+        type=Path,
+        default=DEFAULT_TEST_TASK_PATH,
+    )
+    model_suite.add_argument(
+        "--models",
+        default="",
+    )
+    model_suite.add_argument(
+        "--profile-file",
+        type=Path,
+        help="JSON model profiles with endpoint, API-key env, and extra body",
+    )
+    model_suite.add_argument(
+        "--arms",
+        default="freeform,checked,rdkit_code,rdkit_mcp,molhands",
+    )
+    model_suite.add_argument("--seeds", default="0,1,2")
+    model_suite.add_argument("--base-url")
+    model_suite.add_argument("--api-key-env", default="OPENAI_API_KEY")
+    model_suite.add_argument(
+        "--wire-api",
+        choices=("chat_completions", "responses"),
+        default="chat_completions",
+    )
+    model_suite.add_argument("--limit", type=int, default=0)
+    model_suite.add_argument("--max-tokens", type=int, default=1200)
+    model_suite.add_argument("--max-semantic-corrections", type=int, default=2)
+    model_suite.add_argument("--workers", type=int, default=4)
+    model_suite.add_argument("--input-cost-per-million", type=float)
+    model_suite.add_argument("--output-cost-per-million", type=float)
+    model_suite.add_argument("--output", type=Path)
+    model_suite.add_argument(
+        "--reuse-existing",
+        action="store_true",
+        help="reuse compatible completed model/seed result files",
+    )
 
     replay = subparsers.add_parser(
         "replay",
@@ -281,6 +596,86 @@ def main() -> None:
         print(f"Wrote {len(tasks)} tasks to {path}")
         return
 
+    if args.command == "generate-test":
+        lock = write_test_tasks(
+            args.output,
+            lock_path=args.lock,
+            force=args.force,
+        )
+        print(json.dumps(lock, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "audit":
+        audit = verify_test_tasks(args.tasks, lock_path=args.lock)
+        print(json.dumps(audit, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "generate-fusion-test":
+        lock = write_ring_fusion_tasks(
+            args.output,
+            lock_path=args.lock,
+            force=args.force,
+        )
+        print(json.dumps(lock, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "audit-fusion":
+        audit = verify_ring_fusion_tasks(args.tasks, lock_path=args.lock)
+        print(json.dumps(audit, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "generate-multistep":
+        lock = write_multistep_tasks(
+            args.output,
+            lock_path=args.lock,
+            force=args.force,
+        )
+        print(json.dumps(lock, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "audit-multistep":
+        audit = verify_multistep_tasks(args.tasks, lock_path=args.lock)
+        print(json.dumps(audit, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "generate-stereo-test":
+        lock = write_stereo_tasks(
+            args.output,
+            lock_path=args.lock,
+            force=args.force,
+        )
+        print(json.dumps(lock, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "audit-stereo":
+        audit = verify_stereo_tasks(args.tasks, lock_path=args.lock)
+        print(json.dumps(audit, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "generate-coverage":
+        lock = write_coverage_tasks(
+            args.output,
+            lock_path=args.lock,
+            force=args.force,
+        )
+        print(json.dumps(lock, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "audit-coverage":
+        audit = verify_coverage_tasks(args.tasks, lock_path=args.lock)
+        print(json.dumps(audit, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "write-coverage-report":
+        report = write_coverage_matrix(
+            args.run,
+            args.output,
+            task_path=args.tasks,
+            lock_path=args.lock,
+        )
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return
+
     if args.command == "model-run":
         tasks = load_tasks(args.tasks)
         selected_tasks = select_stratified_tasks(tasks, args.limit)
@@ -291,6 +686,13 @@ def main() -> None:
             api_key_env=args.api_key_env,
             input_cost_per_million=args.input_cost_per_million,
             output_cost_per_million=args.output_cost_per_million,
+            extra_body=(
+                json.loads(args.extra_body_json)
+                if args.extra_body_json
+                else None
+            ),
+            send_seed=not args.no_seed,
+            wire_api=args.wire_api,
         )
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
         safe_model = "".join(
@@ -320,6 +722,162 @@ def main() -> None:
             progress=progress,
         )
         print(json.dumps(payload["summaries"], ensure_ascii=False, indent=2))
+        print(output)
+        return
+
+    if args.command == "model-suite":
+        tasks = load_tasks(args.tasks)
+        selected_tasks = select_stratified_tasks(tasks, args.limit)
+        if args.profile_file:
+            base_url, api_key_env, profiles = _load_model_profiles(
+                args.profile_file
+            )
+        else:
+            base_url = args.base_url
+            api_key_env = args.api_key_env
+            profiles = [
+                {
+                    "model": value.strip(),
+                    "extra_body": {},
+                    "send_seed": True,
+                    "input_cost_per_million": None,
+                    "output_cost_per_million": None,
+                }
+                for value in args.models.split(",")
+                if value.strip()
+            ]
+        requested_models = [
+            value.strip() for value in args.models.split(",") if value.strip()
+        ]
+        if requested_models:
+            requested = set(requested_models)
+            profiles = [
+                profile
+                for profile in profiles
+                if profile["model"] in requested
+            ]
+            available = {
+                str(profile["model"])
+                for profile in profiles
+            }
+            missing = sorted(requested - available)
+            if missing:
+                raise ValueError(
+                    "requested models are not present in the profile: "
+                    + ", ".join(missing)
+                )
+        models = [profile["model"] for profile in profiles]
+        seeds = [int(value.strip()) for value in args.seeds.split(",") if value.strip()]
+        arms = [value.strip() for value in args.arms.split(",") if value.strip()]
+        if not models or not seeds or not arms:
+            raise ValueError("models, seeds, and arms must all be non-empty")
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        output = args.output or (
+            Path(__file__).resolve().parents[1]
+            / "results"
+            / "model_suites"
+            / f"{stamp}-holdout"
+        )
+        run_payloads = []
+        for profile in profiles:
+            model = str(profile["model"])
+            client = OpenAICompatibleModelClient(
+                model=model,
+                base_url=base_url,
+                api_key_env=api_key_env,
+                input_cost_per_million=(
+                    args.input_cost_per_million
+                    if args.input_cost_per_million is not None
+                    else profile["input_cost_per_million"]
+                ),
+                output_cost_per_million=(
+                    args.output_cost_per_million
+                    if args.output_cost_per_million is not None
+                    else profile["output_cost_per_million"]
+                ),
+                extra_body=profile["extra_body"],
+                send_seed=bool(profile["send_seed"]),
+                wire_api=args.wire_api,
+            )
+            safe_model = "".join(
+                character if character.isalnum() or character in {"-", "_"} else "_"
+                for character in model
+            )
+            for seed in seeds:
+                print(f"SUITE model={model} seed={seed}", flush=True)
+
+                def progress(
+                    index,
+                    total,
+                    task,
+                    arm,
+                    evaluation,
+                    *,
+                    model=model,
+                    seed=seed,
+                ) -> None:
+                    state = (
+                        "success"
+                        if evaluation.semantic_success
+                        else evaluation.status
+                    )
+                    print(
+                        f"[{model}/{seed} {index}/{total}] "
+                        f"{task.task_id} {arm}: {state}",
+                        flush=True,
+                    )
+
+                run_output = output / safe_model / f"seed-{seed}"
+                existing_path = run_output / "results.json"
+                if args.reuse_existing and existing_path.exists():
+                    existing = json.loads(
+                        existing_path.read_text(encoding="utf-8")
+                    )
+                    manifest = existing.get("manifest", {})
+                    if (
+                        manifest.get("model") == model
+                        and int(manifest.get("seed", -1)) == seed
+                        and manifest.get("arms") == arms
+                        and int(manifest.get("task_count", -1)) == len(selected_tasks)
+                        and manifest.get("task_set_sha256")
+                        == task_set_sha256(selected_tasks)
+                    ):
+                        print(
+                            f"REUSE model={model} seed={seed} "
+                            f"{existing_path}",
+                            flush=True,
+                        )
+                        run_payloads.append(existing)
+                        continue
+                run_payloads.append(
+                    run_model_experiment(
+                        selected_tasks,
+                        client=client,
+                        arms=arms,
+                        output=run_output,
+                        seed=seed,
+                        max_tokens=args.max_tokens,
+                        max_semantic_corrections=args.max_semantic_corrections,
+                        workers=max(1, args.workers),
+                        progress=progress,
+                    )
+                )
+        aggregate = aggregate_model_suite(
+            run_payloads,
+            tasks=selected_tasks,
+            models=models,
+            seeds=seeds,
+            arms=arms,
+            model_costs={
+                str(profile["model"]): (
+                    profile["input_cost_per_million"],
+                    profile["output_cost_per_million"],
+                )
+                for profile in profiles
+            },
+        )
+        write_model_suite(output, aggregate)
+        print(json.dumps(aggregate, ensure_ascii=False, indent=2))
         print(output)
         return
 

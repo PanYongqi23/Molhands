@@ -1,0 +1,21 @@
+{
+  "schema_version": "molhands-model-profiles.v1",
+  "base_url_env": "OPENAI_BASE_URL",
+  "api_key_env": "OPENAI_API_KEY",
+  "models": [
+    {
+      "model": "gpt-5.6-luna",
+      "extra_body": {},
+      "input_cost_per_million": null,
+      "output_cost_per_million": null,
+      "send_seed": true
+    },
+    {
+      "model": "gpt-5.5",
+      "extra_body": {},
+      "input_cost_per_million": null,
+      "output_cost_per_million": null,
+      "send_seed": true
+    }
+  ]
+}

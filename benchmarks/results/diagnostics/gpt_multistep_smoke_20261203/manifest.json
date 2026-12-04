@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "freeform",
+    "checked",
+    "rdkit_code",
+    "rdkit_mcp",
+    "molhands"
+  ],
+  "created_at": "2026-12-03T02:06:46+00:00",
+  "max_semantic_corrections": 2,
+  "max_tokens": 1200,
+  "model": "gpt-5.6-luna",
+  "network_retries": 3,
+  "prompt_version": "molhands-edit-model-v1.5",
+  "schema_version": "molhands-model-run-manifest.v1",
+  "seed": 0,
+  "task_count": 1,
+  "task_ids": [
+    "multistep-benzene-two-nitrogens"
+  ],
+  "task_set_sha256": "01180120aae45f0193239b36e0457c1de16a31caf35e2a5af4d97f971f37c43f",
+  "temperature": 0.0,
+  "workers": 6
+}

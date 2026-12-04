@@ -14,13 +14,39 @@ The core supports neutral and charged structures when RDKit can sanitize them.
 It rejects disconnected mixtures, unsupported elements, and structures with
 unpaired electrons.
 
-The public core does not currently provide dedicated operations for reaction
-prediction, tautomer normalization, stereochemical inversion, conformer
-generation, polymers, metal complexes, or multi-component salts. RDKit may
-preserve existing stereochemistry during an otherwise valid graph edit, but
-stereochemical editing is not yet a separately validated feature.
+The public core supports tetrahedral R/S assignment, inversion, and clearing on
+RDKit-recognized stereocenters. It preserves stereochemistry during other graph
+edits and returns explicit stereochemical changes in inspection and comparison
+records. Double-bond E/Z editing, axial chirality, and general stereochemical
+inference remain future work. The core does not provide reaction prediction,
+tautomer normalization, conformer generation, polymers, metal complexes, or
+multi-component salts. Charged structures are accepted when RDKit sanitizes
+them; charge preservation is tested on phospholipid edits.
 
 Structural validity is not a claim of experimental synthesizability.
+
+## Application showcase scope
+
+The public application suite demonstrates three uses of the same operation
+layer:
+
+- material-style fused-ring candidate construction from a known aromatic core;
+- paper/patent structure-claim verification;
+- tetrahedral chiral analog editing and audit.
+
+The material example may construct and batch candidates, but it does not
+predict HOMO/LUMO, emission, device efficiency, stability, toxicity,
+synthesizability, or experimental utility. Those claims require a separately
+versioned external model, simulation, or experiment.
+
+The literature example checks whether an operation produces the requested
+structure or an explicit rejection. It does not validate the truth of the
+source publication or patent.
+
+The chiral example edits and verifies tetrahedral CIP assignment. It does not
+extend to double-bond E/Z, axial, or helical stereochemistry.
+
+See [APPLICATION_SCENARIOS.md](APPLICATION_SCENARIOS.md).
 
 ## Stable core operations
 
@@ -33,6 +59,9 @@ These operations require only the base installation:
 | `mutate_atom` | Stable | RDKit |
 | `change_bond` | Stable | RDKit |
 | `replace_substructure` | Stable | RDKit |
+| `invert_atom_stereocenter` | Stable | RDKit |
+| `set_atom_stereocenter` | Stable | RDKit |
+| `clear_atom_stereocenter` | Stable | RDKit |
 | `inspect_candidate` | Stable | MolHands |
 | `compare_candidates` | Stable | MolHands |
 | `list_fragment_templates` | Stable | MolHands |
@@ -86,5 +115,6 @@ explicitly.
 - 3D geometry editing;
 - conformer generation;
 - arbitrary periodic-table coverage;
+- double-bond E/Z, axial, or helical stereochemical editing;
 - disconnected salts or mixtures as committed candidates;
 - learned property optimization or autonomous research planning.

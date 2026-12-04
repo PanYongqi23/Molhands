@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-12-03T07:40:30+00:00",
+  "families": {
+    "atom_edit": 1,
+    "fused_ring": 4,
+    "reject": 1,
+    "stereo_edit": 4,
+    "substructure_replace": 2
+  },
+  "file_sha256": "eb80dd112f0eed7ebc01be86abe98f5cc8e382cf91731919e051f65f14f4fa36",
+  "oracles": {
+    "allowed": 1,
+    "exact": 9,
+    "reject": 2
+  },
+  "scenarios": {
+    "p0_materials": 4,
+    "p1_literature_audit": 4,
+    "p2_chiral_analog": 4
+  },
+  "schema_version": "molhands-application-lock.v1",
+  "source_tasks": {
+    "local_edit": {
+      "file": "test_tasks.jsonl",
+      "sha256": "82bb8fb7504b25b6f9822270eec073f7c344c04fae3694673ad6e7f8d166373c"
+    },
+    "ring_fusion": {
+      "file": "test_ring_fusion_tasks.jsonl",
+      "sha256": "85c51c4feacc1b3503d346a88183e44aeb602a5092c479249fb5caedb9c0c6df"
+    },
+    "stereochemistry": {
+      "file": "test_stereo_tasks.jsonl",
+      "sha256": "b1ba5f89af4589bf3f571563d9ef4f82ecc606f00863ac308d9db1110601ab7a"
+    }
+  },
+  "task_count": 12,
+  "task_file": "test_application_tasks.jsonl",
+  "task_set_sha256": "ed693cbe5fd6943f23f4bbc067b45a033c36a521cf8dec6de6c1ed0b8ae269b5"
+}

@@ -1,4 +1,7 @@
 .venv/
+.release-venv/
+.release-venv-check/
+release-assets/
 .deps/
 .molhands/
 __pycache__/
@@ -13,4 +16,7 @@ __pycache__/
 .coverage
 dist/
 build/
+.env
+.secrets/
+*密钥*.txt
 benchmarks/results/*/states/

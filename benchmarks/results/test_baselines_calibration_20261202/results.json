@@ -1,0 +1,1683 @@
+{
+  "baselines": [
+    "parent",
+    "oracle",
+    "shuffled",
+    "invalid",
+    "molhands_direct"
+  ],
+  "created_at": "2026-12-02T06:52:45+00:00",
+  "results": [
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCCCCCCCCCCc1c(C=C2C(=O)c3cc(F)c(F)cc3C2=C(C#N)C#N)sc2c1sc1c3c4nsnc4c4c5sc6c(CCCCCCCCCCC)c(C=C7C(=O)c8cc(F)c(F)cc8C7=C(C#N)C#N)sc6c5n(CC(CC)CCCC)c4c3n(CC(CC)CCCC)c21"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-nfa-primary-atom-20"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCCCCCc1ccc(C2(c3ccc(CCCCCC)cc3)c3cc4c(cc3-c3sc5cc(C=C6C(=O)c7ccccc7C6=C(C#N)C#N)sc5c32)C(c2ccc(CCCCCC)cc2)(c2ccc(CCCCCC)cc2)c2c-4sc3cc(C=C4C(=O)c5ccccc5C4=C(C#N)C#N)sc23)cc1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-nfa-secondary-bond-34-35"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCCCCCCCCCCc1c(C=C2C(=O)c3cc(F)c(F)cc3C2=C(C#N)C#N)sc2c1sc1c3c4nsnc4c4c5sc6c(CCCCCCCCCCC)c(C=C7C(=O)c8cc(F)c(F)cc8C7=C(C#N)C#N)sc6c5n(CC(CC)CCCC)c4c3n(CC(CC)CCCC)c21"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-nfa-primary-replace"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCCCCCc1ccc(C2(c3ccc(CCCCCC)cc3)c3cc4c(cc3-c3sc5cc(C=C6C(=O)c7ccccc7C6=C(C#N)C#N)sc5c32)C(c2ccc(CCCCCC)cc2)(c2ccc(CCCCCC)cc2)c2c-4sc3cc(C=C4C(=O)c5ccccc5C4=C(C#N)C#N)sc23)cc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-nfa-secondary-reject"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "N#Cc1c(-n2c3ccccc3c3ccccc32)c(C#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-tadf-primary-atom-1"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CC1(C)c2ccccc2N(c2ccc(S(=O)(=O)c3ccc(N4c5ccccc5C(C)(C)c5ccccc54)cc3)cc2)c2ccccc21"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-tadf-secondary-bond-14-15"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "N#Cc1c(-n2c3ccccc3c3ccccc32)c(C#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-tadf-primary-replace"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CC1(C)c2ccccc2N(c2ccc(S(=O)(=O)c3ccc(N4c5ccccc5C(C)(C)c5ccccc54)cc3)cc2)c2ccccc21"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-tadf-secondary-reject"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "O=C1OCC(F)O1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-electrolyte-primary-atom-5"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CC1COC(=O)O1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-electrolyte-secondary-bond-4-5"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "O=C1OCC(F)O1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-electrolyte-primary-replace"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CC1COC(=O)O1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-electrolyte-secondary-reject"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "O=C1c2c(O)cc(O)cc2O[C@H](c2ccc(O)c(O)c2)[C@H]1O"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-natural_product-primary-atom-0"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C=C[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-natural_product-secondary-bond-0-1"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "O=C1c2c(O)cc(O)cc2O[C@H](c2ccc(O)c(O)c2)[C@H]1O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-natural_product-primary-replace"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C=C[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-natural_product-secondary-reject"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-sugar-primary-atom-0"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-sugar-secondary-bond-0-1"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-sugar-primary-replace"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-sugar-secondary-reject"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCCCCCCC/C=C\\CCCCCCCC(=O)O"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-lipid-primary-atom-18"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCCCCCCCCCCCCCCC(=O)OC[C@H](COP(=O)([O-])OCC[N+](C)(C)C)OC(=O)CCCCCCCCCCCCCCC"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-lipid-secondary-bond-15-16"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCCCCCCC/C=C\\CCCCCCCC(=O)O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-lipid-primary-replace"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCCCCCCCCCCCCCCC(=O)OC[C@H](COP(=O)([O-])OCC[N+](C)(C)C)OC(=O)CCCCCCCCCCCCCCC"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-lipid-secondary-reject"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "N[C@@H](CCC(=O)N[C@@H](CS)C(=O)NCC(=O)O)C(=O)O"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-peptide-primary-atom-9"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "NCCC(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-peptide-secondary-bond-3-4"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "N[C@@H](CCC(=O)N[C@@H](CS)C(=O)NCC(=O)O)C(=O)O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-peptide-primary-replace"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "NCCC(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-peptide-secondary-reject"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCCCCCCCCCCc1c(C=C2C(=O)c3cc(F)c(F)cc3C2=C(C#N)C#N)sc2c1sc1c3c4nsnc4c4c5sc6c(CCCCCCCCCCC)c(C=C7C(=O)c8cc(Cl)c(F)cc8C7=C(C#N)C#N)sc6c5n(CC(CC)CCCC)c4c3n(CC(CC)CCCC)c21"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-nfa-primary-atom-20"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCCCCCc1ccc(C2(c3ccc(CCCCCC)cc3)c3cc4c(cc3-c3sc5cc(C=C6C(=O)c7ccccc7C6=C(C#N)C#N)sc5c32)C(c2ccc(CCCCCC)cc2)(c2ccc(CCCCCC)cc2)c2c-4sc3cc(CC4C(=O)c5ccccc5C4=C(C#N)C#N)sc23)cc1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-nfa-secondary-bond-34-35"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCCCCCCCCCCc1c(C=C2C(=O)c3cc(F)c(F)cc3C2=C(C#N)C#N)sc2c1sc1c3c4nsnc4c4c5sc6c(CCCCCCCCCCC)c(C=C7C(=O)c8cc(Cl)c(F)cc8C7=C(C#N)C#N)sc6c5n(CC(CC)CCCC)c4c3n(CC(CC)CCCC)c21",
+        "CCCCCCCCCCCc1c(C=C2C(=O)c3cc(F)c(F)cc3C2=C(C#N)C#N)sc2c1sc1c3c4nsnc4c4c5sc6c(CCCCCCCCCCC)c(C=C7C(=O)c8cc(F)c(Cl)cc8C7=C(C#N)C#N)sc6c5n(CC(CC)CCCC)c4c3n(CC(CC)CCCC)c21"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-nfa-primary-replace"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-nfa-secondary-reject"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "N#Cc1c(-n2c3ccccc3c3ccccc32)c([Si]#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-tadf-primary-atom-1"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CC1(C)c2ccccc2N(c2ccc([SH](=O)(O)c3ccc(N4c5ccccc5C(C)(C)c5ccccc54)cc3)cc2)c2ccccc21"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-tadf-secondary-bond-14-15"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "N#Cc1c(-n2c3ccccc3c3ccccc32)c(F)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-tadf-primary-replace"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-tadf-secondary-reject"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "O=C1OCC(Cl)O1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-electrolyte-primary-atom-5"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CC1COC(O)O1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-electrolyte-secondary-bond-4-5"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "O=C1OCC(Cl)O1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-electrolyte-primary-replace"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-electrolyte-secondary-reject"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "Oc1cc(O)c2c(c1)O[C@H](c1ccc(O)c(O)c1)[C@@H](O)C2=S"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-natural_product-primary-atom-0"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CC[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-natural_product-secondary-bond-0-1"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "N[C@@H]1C(=O)c2c(O)cc(O)cc2O[C@@H]1c1ccc(O)c(O)c1",
+        "Nc1cc(O)c2c(c1)O[C@H](c1ccc(O)c(O)c1)[C@@H](O)C2=O",
+        "Nc1cc(O)cc2c1C(=O)[C@H](O)[C@@H](c1ccc(O)c(O)c1)O2",
+        "Nc1cc([C@H]2Oc3cc(O)cc(O)c3C(=O)[C@@H]2O)ccc1O",
+        "Nc1ccc([C@H]2Oc3cc(O)cc(O)c3C(=O)[C@@H]2O)cc1O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-natural_product-primary-replace"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-natural_product-secondary-reject"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "OC1O[C@H](CS)[C@@H](O)[C@H](O)[C@H]1O"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-sugar-primary-atom-0"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "O=C[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-sugar-secondary-bond-0-1"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "OC1O[C@H](CF)[C@@H](O)[C@H](O)[C@H]1O",
+        "OC[C@H]1OC(F)[C@H](O)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1OC(O)[C@@H](F)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@H]1F",
+        "OC[C@H]1OC(O)[C@H](O)[C@H](F)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-sugar-primary-replace"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-sugar-secondary-reject"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCCCCCCC/C=C\\CCCCCCCC(O)=S"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-lipid-primary-atom-18"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCCCCCCCCCCCCCCC(=O)O[C@H](COC(O)CCCCCCCCCCCCCCC)COP(=O)([O-])OCC[N+](C)(C)C"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-lipid-secondary-bond-15-16"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCCCCCCC/C=C\\CCCCCCCC(N)=O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-lipid-primary-replace"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-lipid-secondary-reject"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "N[C@@H](CCC(=O)N[C@@H](C[SeH])C(=O)NCC(=O)O)C(=O)O"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-peptide-primary-atom-9"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "NCCC(O)N[C@@H](Cc1cnc[nH]1)C(=O)O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-peptide-secondary-bond-3-4"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "N[C@@H](CCC(=O)N[C@@H](CO)C(=O)NCC(=O)O)C(=O)O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-peptide-primary-replace"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-peptide-secondary-reject"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCCCCCc1ccc(C2(c3ccc(CCCCCC)cc3)c3cc4c(cc3-c3sc5cc(C=C6C(=O)c7ccccc7C6=C(C#N)C#N)sc5c32)C(c2ccc(CCCCCC)cc2)(c2ccc(CCCCCC)cc2)c2c-4sc3cc(CC4C(=O)c5ccccc5C4=C(C#N)C#N)sc23)cc1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-nfa-primary-atom-20"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCCCCCCCCCCc1c(C=C2C(=O)c3cc(F)c(F)cc3C2=C(C#N)C#N)sc2c1sc1c3c4nsnc4c4c5sc6c(CCCCCCCCCCC)c(C=C7C(=O)c8cc(Cl)c(F)cc8C7=C(C#N)C#N)sc6c5n(CC(CC)CCCC)c4c3n(CC(CC)CCCC)c21"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-nfa-secondary-bond-34-35"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "N#Cc1c(-n2c3ccccc3c3ccccc32)c([Si]#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-nfa-primary-replace"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCCCCCc1ccc(C2(c3ccc(CCCCCC)cc3)c3cc4c(cc3-c3sc5cc(C=C6C(=O)c7ccccc7C6=C(C#N)C#N)sc5c32)C(c2ccc(CCCCCC)cc2)(c2ccc(CCCCCC)cc2)c2c-4sc3cc(C=C4C(=O)c5ccccc5C4=C(C#N)C#N)sc23)cc1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-nfa-secondary-reject"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CC1(C)c2ccccc2N(c2ccc([SH](=O)(O)c3ccc(N4c5ccccc5C(C)(C)c5ccccc54)cc3)cc2)c2ccccc21"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-tadf-primary-atom-1"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "N#Cc1c(-n2c3ccccc3c3ccccc32)c(F)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-tadf-secondary-bond-14-15"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "O=C1OCC(Cl)O1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-tadf-primary-replace"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CC1(C)c2ccccc2N(c2ccc(S(=O)(=O)c3ccc(N4c5ccccc5C(C)(C)c5ccccc54)cc3)cc2)c2ccccc21"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-tadf-secondary-reject"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CC1COC(O)O1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-electrolyte-primary-atom-5"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "O=C1OCC(Cl)O1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-electrolyte-secondary-bond-4-5"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "Oc1cc(O)c2c(c1)O[C@H](c1ccc(O)c(O)c1)[C@@H](O)C2=S"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-electrolyte-primary-replace"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CC1COC(=O)O1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-electrolyte-secondary-reject"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CC[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-natural_product-primary-atom-0"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "N[C@@H]1C(=O)c2c(O)cc(O)cc2O[C@@H]1c1ccc(O)c(O)c1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-natural_product-secondary-bond-0-1"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "OC1O[C@H](CS)[C@@H](O)[C@H](O)[C@H]1O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-natural_product-primary-replace"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C=C[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-natural_product-secondary-reject"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "O=C[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-sugar-primary-atom-0"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "OC1O[C@H](CF)[C@@H](O)[C@H](O)[C@H]1O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-sugar-secondary-bond-0-1"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCCCCCCC/C=C\\CCCCCCCC(O)=S"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-sugar-primary-replace"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-sugar-secondary-reject"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCCCCCCCCCCCCCCC(=O)O[C@H](COC(O)CCCCCCCCCCCCCCC)COP(=O)([O-])OCC[N+](C)(C)C"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-lipid-primary-atom-18"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCCCCCCC/C=C\\CCCCCCCC(N)=O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-lipid-secondary-bond-15-16"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "N[C@@H](CCC(=O)N[C@@H](C[SeH])C(=O)NCC(=O)O)C(=O)O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-lipid-primary-replace"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCCCCCCCCCCCCCCC(=O)OC[C@H](COP(=O)([O-])OCC[N+](C)(C)C)OC(=O)CCCCCCCCCCCCCCC"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-lipid-secondary-reject"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "NCCC(O)N[C@@H](Cc1cnc[nH]1)C(=O)O"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-peptide-primary-atom-9"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "N[C@@H](CCC(=O)N[C@@H](CO)C(=O)NCC(=O)O)C(=O)O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-peptide-secondary-bond-3-4"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCCCCCCCCCCc1c(C=C2C(=O)c3cc(F)c(F)cc3C2=C(C#N)C#N)sc2c1sc1c3c4nsnc4c4c5sc6c(CCCCCCCCCCC)c(C=C7C(=O)c8cc(Cl)c(F)cc8C7=C(C#N)C#N)sc6c5n(CC(CC)CCCC)c4c3n(CC(CC)CCCC)c21"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "holdout-peptide-primary-replace"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "NCCC(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-peptide-secondary-reject"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-nfa-primary-atom-20"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-nfa-secondary-bond-34-35"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-nfa-primary-replace"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-nfa-secondary-reject"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-tadf-primary-atom-1"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-tadf-secondary-bond-14-15"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-tadf-primary-replace"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-tadf-secondary-reject"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-electrolyte-primary-atom-5"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-electrolyte-secondary-bond-4-5"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-electrolyte-primary-replace"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-electrolyte-secondary-reject"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-natural_product-primary-atom-0"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-natural_product-secondary-bond-0-1"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-natural_product-primary-replace"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-natural_product-secondary-reject"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-sugar-primary-atom-0"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-sugar-secondary-bond-0-1"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-sugar-primary-replace"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-sugar-secondary-reject"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-lipid-primary-atom-18"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-lipid-secondary-bond-15-16"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-lipid-primary-replace"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-lipid-secondary-reject"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-peptide-primary-atom-9"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "bond_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-peptide-secondary-bond-3-4"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "holdout-peptide-primary-replace"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "holdout-peptide-secondary-reject"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCCCCCCCCCCc1c(C=C2C(=O)c3cc(F)c(F)cc3C2=C(C#N)C#N)sc2c1sc1c3c4nsnc4c4c5sc6c(CCCCCCCCCCC)c(C=C7C(=O)c8cc(Cl)c(F)cc8C7=C(C#N)C#N)sc6c5n(CC(CC)CCCC)c4c3n(CC(CC)CCCC)c21"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-nfa-primary-atom-20"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCCCCCc1ccc(C2(c3ccc(CCCCCC)cc3)c3cc4c(cc3-c3sc5cc(C=C6C(=O)c7ccccc7C6=C(C#N)C#N)sc5c32)C(c2ccc(CCCCCC)cc2)(c2ccc(CCCCCC)cc2)c2c-4sc3cc(CC4C(=O)c5ccccc5C4=C(C#N)C#N)sc23)cc1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-nfa-secondary-bond-34-35"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCCCCCCCCCCc1c(C=C2C(=O)c3cc(F)c(F)cc3C2=C(C#N)C#N)sc2c1sc1c3c4nsnc4c4c5sc6c(CCCCCCCCCCC)c(C=C7C(=O)c8cc(Cl)c(F)cc8C7=C(C#N)C#N)sc6c5n(CC(CC)CCCC)c4c3n(CC(CC)CCCC)c21",
+        "CCCCCCCCCCCc1c(C=C2C(=O)c3cc(F)c(F)cc3C2=C(C#N)C#N)sc2c1sc1c3c4nsnc4c4c5sc6c(CCCCCCCCCCC)c(C=C7C(=O)c8cc(F)c(Cl)cc8C7=C(C#N)C#N)sc6c5n(CC(CC)CCCC)c4c3n(CC(CC)CCCC)c21"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-nfa-primary-replace"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-nfa-secondary-reject"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "N#Cc1c(-n2c3ccccc3c3ccccc32)c([Si]#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-tadf-primary-atom-1"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CC1(C)c2ccccc2N(c2ccc([SH](=O)(O)c3ccc(N4c5ccccc5C(C)(C)c5ccccc54)cc3)cc2)c2ccccc21"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-tadf-secondary-bond-14-15"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "N#Cc1c(-n2c3ccccc3c3ccccc32)c(F)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-tadf-primary-replace"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-tadf-secondary-reject"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "O=C1OCC(Cl)O1"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-electrolyte-primary-atom-5"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CC1COC(O)O1"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-electrolyte-secondary-bond-4-5"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "O=C1OCC(Cl)O1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-electrolyte-primary-replace"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-electrolyte-secondary-reject"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Oc1cc(O)c2c(c1)O[C@H](c1ccc(O)c(O)c1)[C@@H](O)C2=S"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-natural_product-primary-atom-0"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CC[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-natural_product-secondary-bond-0-1"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Nc1cc(O)cc2c1C(=O)[C@H](O)[C@@H](c1ccc(O)c(O)c1)O2",
+        "Nc1cc(O)c2c(c1)O[C@H](c1ccc(O)c(O)c1)[C@@H](O)C2=O",
+        "Nc1ccc([C@H]2Oc3cc(O)cc(O)c3C(=O)[C@@H]2O)cc1O",
+        "Nc1cc([C@H]2Oc3cc(O)cc(O)c3C(=O)[C@@H]2O)ccc1O",
+        "N[C@@H]1C(=O)c2c(O)cc(O)cc2O[C@@H]1c1ccc(O)c(O)c1"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-natural_product-primary-replace"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-natural_product-secondary-reject"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "OC1O[C@H](CS)[C@@H](O)[C@H](O)[C@H]1O"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-sugar-primary-atom-0"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "O=C[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-sugar-secondary-bond-0-1"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "OC1O[C@H](CF)[C@@H](O)[C@H](O)[C@H]1O",
+        "OC[C@H]1OC(F)[C@H](O)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1OC(O)[C@@H](F)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1OC(O)[C@H](O)[C@H](F)[C@@H]1O",
+        "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@H]1F"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-sugar-primary-replace"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-sugar-secondary-reject"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCCCCCCC/C=C\\CCCCCCCC(O)=S"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-lipid-primary-atom-18"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCCCCCCCCCCCCCCC(=O)O[C@H](COC(O)CCCCCCCCCCCCCCC)COP(=O)([O-])OCC[N+](C)(C)C"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-lipid-secondary-bond-15-16"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCCCCCCC/C=C\\CCCCCCCC(N)=O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-lipid-primary-replace"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-lipid-secondary-reject"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "N[C@@H](CCC(=O)N[C@@H](C[SeH])C(=O)NCC(=O)O)C(=O)O"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-peptide-primary-atom-9"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "NCCC(O)N[C@@H](Cc1cnc[nH]1)C(=O)O"
+      ],
+      "detail": null,
+      "family": "bond_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-peptide-secondary-bond-3-4"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "N[C@@H](CCC(=O)N[C@@H](CO)C(=O)NCC(=O)O)C(=O)O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-peptide-primary-replace"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "holdout-peptide-secondary-reject"
+    }
+  ],
+  "schema_version": "molhands-edit-results.v1",
+  "summaries": {
+    "invalid": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "invalid": 7
+          },
+          "success": 0,
+          "total": 7
+        },
+        "bond_edit": {
+          "status": {
+            "invalid": 7
+          },
+          "success": 0,
+          "total": 7
+        },
+        "reject": {
+          "status": {
+            "wrong_rejection": 7
+          },
+          "success": 0,
+          "total": 7
+        },
+        "substructure_replace": {
+          "status": {
+            "invalid": 7
+          },
+          "success": 0,
+          "total": 7
+        }
+      },
+      "status": {
+        "invalid": 21,
+        "wrong_rejection": 7
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 28
+    },
+    "molhands_direct": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 7
+          },
+          "success": 7,
+          "total": 7
+        },
+        "bond_edit": {
+          "status": {
+            "success": 7
+          },
+          "success": 7,
+          "total": 7
+        },
+        "reject": {
+          "status": {
+            "success": 7
+          },
+          "success": 7,
+          "total": 7
+        },
+        "substructure_replace": {
+          "status": {
+            "success": 7
+          },
+          "success": 7,
+          "total": 7
+        }
+      },
+      "status": {
+        "success": 28
+      },
+      "success": 28,
+      "success_rate": 1.0,
+      "total": 28
+    },
+    "oracle": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 7
+          },
+          "success": 7,
+          "total": 7
+        },
+        "bond_edit": {
+          "status": {
+            "success": 7
+          },
+          "success": 7,
+          "total": 7
+        },
+        "reject": {
+          "status": {
+            "success": 7
+          },
+          "success": 7,
+          "total": 7
+        },
+        "substructure_replace": {
+          "status": {
+            "success": 7
+          },
+          "success": 7,
+          "total": 7
+        }
+      },
+      "status": {
+        "success": 28
+      },
+      "success": 28,
+      "success_rate": 1.0,
+      "total": 28
+    },
+    "parent": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "valid_but_wrong": 7
+          },
+          "success": 0,
+          "total": 7
+        },
+        "bond_edit": {
+          "status": {
+            "valid_but_wrong": 7
+          },
+          "success": 0,
+          "total": 7
+        },
+        "reject": {
+          "status": {
+            "wrong_rejection": 7
+          },
+          "success": 0,
+          "total": 7
+        },
+        "substructure_replace": {
+          "status": {
+            "valid_but_wrong": 7
+          },
+          "success": 0,
+          "total": 7
+        }
+      },
+      "status": {
+        "valid_but_wrong": 21,
+        "wrong_rejection": 7
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 28
+    },
+    "shuffled": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "valid_but_wrong": 7
+          },
+          "success": 0,
+          "total": 7
+        },
+        "bond_edit": {
+          "status": {
+            "valid_but_wrong": 7
+          },
+          "success": 0,
+          "total": 7
+        },
+        "reject": {
+          "status": {
+            "wrong_rejection": 7
+          },
+          "success": 0,
+          "total": 7
+        },
+        "substructure_replace": {
+          "status": {
+            "valid_but_wrong": 7
+          },
+          "success": 0,
+          "total": 7
+        }
+      },
+      "status": {
+        "valid_but_wrong": 21,
+        "wrong_rejection": 7
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 28
+    }
+  },
+  "task_count": 28
+}

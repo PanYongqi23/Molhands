@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-12-03T02:24:33+00:00",
+  "families": {
+    "atom_edit": 7,
+    "bond_edit": 7,
+    "fused_ring": 12,
+    "multistep": 15,
+    "reject": 7,
+    "stereo_edit": 15,
+    "substructure_replace": 7
+  },
+  "file_sha256": "dab11a15811319b85489140b4d66ff520455dee5d92a49bb79f69c9b8e01847d",
+  "schema_version": "molhands-coverage-lock.v1",
+  "source_splits": [
+    "test_tasks.jsonl",
+    "test_ring_fusion_tasks.jsonl",
+    "test_stereo_tasks.jsonl",
+    "test_multistep_tasks.jsonl"
+  ],
+  "task_count": 70,
+  "task_file": "test_coverage_tasks.jsonl",
+  "task_set_sha256": "3814afa1d7994f4d1b0a35c8f5463569b140790a7b902161cde3f76cd54915b6"
+}

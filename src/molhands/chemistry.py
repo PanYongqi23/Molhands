@@ -49,7 +49,7 @@ def parse_molecule(smiles: str) -> Chem.Mol:
         raise InvalidStructureError("RDKit could not parse the supplied SMILES")
     try:
         Chem.SanitizeMol(molecule)
-    except Exception as exc:
+    except (RuntimeError, ValueError) as exc:
         raise InvalidStructureError(f"RDKit sanitization failed: {exc}") from exc
     return molecule
 
@@ -86,6 +86,72 @@ def _aromatic_ring_count(molecule: Chem.Mol) -> int:
     return count
 
 
+def _stereo_snapshot(molecule: Chem.Mol) -> dict[str, Any]:
+    """Return a stable, human-readable inventory of assigned stereochemistry."""
+
+    copy = Chem.Mol(molecule)
+    Chem.AssignStereochemistry(copy, cleanIt=True, force=True)
+    centers: dict[str, str] = {}
+    for atom in copy.GetAtoms():
+        if atom.HasProp("_CIPCode"):
+            centers[str(atom.GetIdx())] = atom.GetProp("_CIPCode")
+    potential_centers = sorted(
+        int(index)
+        for index, _label in Chem.FindMolChiralCenters(
+            copy,
+            includeUnassigned=True,
+            useLegacyImplementation=False,
+        )
+    )
+
+    double_bonds: dict[str, dict[str, Any]] = {}
+    for bond in copy.GetBonds():
+        stereo = bond.GetStereo()
+        if stereo == Chem.BondStereo.STEREONONE:
+            continue
+        double_bonds[str(bond.GetIdx())] = {
+            "begin_atom_index": bond.GetBeginAtomIdx(),
+            "end_atom_index": bond.GetEndAtomIdx(),
+            "stereo": str(stereo),
+        }
+    return {
+        "atom_centers": centers,
+        "potential_centers": potential_centers,
+        "double_bonds": double_bonds,
+    }
+
+
+def _cip_code(molecule: Chem.Mol, atom_index: int) -> str | None:
+    copy = Chem.Mol(molecule)
+    Chem.AssignStereochemistry(copy, cleanIt=True, force=True)
+    atom = copy.GetAtomWithIdx(atom_index)
+    if not atom.HasProp("_CIPCode"):
+        return None
+    return atom.GetProp("_CIPCode")
+
+
+def _stereo_edit_provenance(
+    parent: Chem.Mol,
+    child: Chem.Mol,
+    *,
+    atom_index: int,
+    before: str | None,
+    after: str | None,
+) -> dict[str, Any]:
+    return {
+        "parent": canonicalize(parent),
+        "atom_index": atom_index,
+        "before_cip": before,
+        "after_cip": after,
+        "actual_diff": molecule_diff(
+            canonicalize(parent),
+            canonicalize(child),
+        ),
+        "stereo_before": _stereo_snapshot(parent),
+        "stereo_after": _stereo_snapshot(child),
+    }
+
+
 def validate_smiles(smiles: str) -> ValidationReport:
     try:
         molecule = parse_molecule(smiles)
@@ -100,6 +166,7 @@ def validate_smiles(smiles: str) -> ValidationReport:
         messages.append("structure contains an unsupported element")
     if any(atom.GetNumRadicalElectrons() > 0 for atom in molecule.GetAtoms()):
         messages.append("structure contains an unpaired electron")
+    stereo = _stereo_snapshot(molecule)
     return ValidationReport(
         valid=not messages,
         canonical_smiles=canonical,
@@ -110,6 +177,7 @@ def validate_smiles(smiles: str) -> ValidationReport:
         total_atoms=molecule.GetNumAtoms(),
         ring_count=molecule.GetRingInfo().NumRings(),
         aromatic_ring_count=_aromatic_ring_count(molecule),
+        stereocenter_count=len(stereo["atom_centers"]),
         formal_charge=Chem.GetFormalCharge(molecule),
         single_component=fragment_count == 1,
         messages=messages,
@@ -134,6 +202,7 @@ def descriptor_summary(smiles: str) -> dict[str, Any]:
 def structural_inventory(smiles: str) -> dict[str, list[dict[str, Any]]]:
     """Return stable atom and bond indices for Agent-directed local edits."""
     molecule = parse_molecule(smiles)
+    stereo = _stereo_snapshot(molecule)
     ring_atoms = {
         atom_index
         for ring in molecule.GetRingInfo().AtomRings()
@@ -152,6 +221,10 @@ def structural_inventory(smiles: str) -> dict[str, list[dict[str, Any]]]:
                 "in_ring": atom.GetIdx() in ring_atoms,
                 "neighbor_indices": [neighbor.GetIdx() for neighbor in atom.GetNeighbors()],
                 "chiral_tag": str(atom.GetChiralTag()),
+                "cip_code": stereo["atom_centers"].get(str(atom.GetIdx())),
+                "stereocenter": str(atom.GetIdx()) in stereo["atom_centers"],
+                "potential_stereocenter": atom.GetIdx()
+                in stereo["potential_centers"],
             }
         )
     bonds = []
@@ -164,6 +237,9 @@ def structural_inventory(smiles: str) -> dict[str, list[dict[str, Any]]]:
                 "order": str(bond.GetBondType()),
                 "aromatic": bond.GetIsAromatic(),
                 "in_ring": bond.IsInRing(),
+                "stereo": (
+                    stereo["double_bonds"].get(str(bond.GetIdx()), {}).get("stereo")
+                ),
             }
         )
     return {"atoms": atoms, "bonds": bonds}
@@ -202,6 +278,29 @@ def molecule_diff(parent_smiles: str, child_smiles: str) -> dict[str, Any]:
 
     parent_bonds = bond_counter(parent)
     child_bonds = bond_counter(child)
+    parent_stereo = _stereo_snapshot(parent)
+    child_stereo = _stereo_snapshot(child)
+    stereo_indices_comparable = (
+        Chem.MolToSmiles(parent, canonical=True, isomericSmiles=False)
+        == Chem.MolToSmiles(child, canonical=True, isomericSmiles=False)
+    )
+    center_changes = []
+    if stereo_indices_comparable:
+        for atom_index in sorted(
+            set(parent_stereo["atom_centers"])
+            | set(child_stereo["atom_centers"]),
+            key=int,
+        ):
+            before = parent_stereo["atom_centers"].get(atom_index)
+            after = child_stereo["atom_centers"].get(atom_index)
+            if before != after:
+                center_changes.append(
+                    {
+                        "atom_index": int(atom_index),
+                        "before": before,
+                        "after": after,
+                    }
+                )
     return {
         "parent_sha256": smiles_sha256(canonicalize(parent)),
         "child_sha256": smiles_sha256(canonicalize(child)),
@@ -219,7 +318,141 @@ def molecule_diff(parent_smiles: str, child_smiles: str) -> dict[str, Any]:
         "parent_aromatic_ring_count": _aromatic_ring_count(parent),
         "child_aromatic_ring_count": _aromatic_ring_count(child),
         "tanimoto": round(tanimoto_similarity(parent, child), 6),
+        "stereo_changed": parent_stereo != child_stereo,
+        "stereo_changes": {
+            "atom_centers": center_changes,
+            "indices_comparable": stereo_indices_comparable,
+            "parent_atom_centers": parent_stereo["atom_centers"],
+            "child_atom_centers": child_stereo["atom_centers"],
+            "parent_double_bonds": parent_stereo["double_bonds"],
+            "child_double_bonds": child_stereo["double_bonds"],
+        },
     }
+
+
+def invert_atom_stereocenter(
+    smiles: str,
+    atom_index: int,
+) -> tuple[str, dict[str, Any]]:
+    molecule = parse_molecule(smiles)
+    if atom_index < 0 or atom_index >= molecule.GetNumAtoms():
+        raise InvalidStructureError(
+            f"atom index {atom_index} is outside 0..{molecule.GetNumAtoms() - 1}"
+        )
+    before = _cip_code(molecule, atom_index)
+    if before is None:
+        raise InvalidStructureError(
+            "the selected atom has no assigned tetrahedral stereochemistry; "
+            "use set_atom_stereocenter to assign R or S"
+        )
+    editable = Chem.RWMol(molecule)
+    editable.GetAtomWithIdx(atom_index).InvertChirality()
+    product = editable.GetMol()
+    try:
+        Chem.SanitizeMol(product)
+    except (RuntimeError, ValueError) as exc:
+        raise InvalidStructureError(
+            f"stereocenter inversion produces an invalid structure: {exc}"
+        ) from exc
+    after = _cip_code(product, atom_index)
+    if after is None or after == before:
+        raise InvalidStructureError(
+            "the selected atom did not retain a defined stereocenter after inversion"
+        )
+    return canonicalize(product), _stereo_edit_provenance(
+        molecule,
+        product,
+        atom_index=atom_index,
+        before=before,
+        after=after,
+    )
+
+
+def set_atom_stereocenter(
+    smiles: str,
+    atom_index: int,
+    configuration: str,
+) -> tuple[str, dict[str, Any]]:
+    target = configuration.strip().upper()
+    if target not in {"R", "S"}:
+        raise InvalidStructureError("stereocenter configuration must be R or S")
+    molecule = parse_molecule(smiles)
+    if atom_index < 0 or atom_index >= molecule.GetNumAtoms():
+        raise InvalidStructureError(
+            f"atom index {atom_index} is outside 0..{molecule.GetNumAtoms() - 1}"
+        )
+    before = _cip_code(molecule, atom_index)
+    if before == target:
+        raise InvalidStructureError(
+            f"atom {atom_index} already has the requested {target} configuration"
+        )
+
+    failures: list[str] = []
+    for tag, label in (
+        (Chem.ChiralType.CHI_TETRAHEDRAL_CW, "CW"),
+        (Chem.ChiralType.CHI_TETRAHEDRAL_CCW, "CCW"),
+    ):
+        editable = Chem.RWMol(molecule)
+        editable.GetAtomWithIdx(atom_index).SetChiralTag(tag)
+        product = editable.GetMol()
+        try:
+            Chem.SanitizeMol(product)
+        except (RuntimeError, ValueError) as exc:
+            failures.append(f"{label}: {exc}")
+            continue
+        after = _cip_code(product, atom_index)
+        if after == target:
+            return canonicalize(product), _stereo_edit_provenance(
+                molecule,
+                product,
+                atom_index=atom_index,
+                before=before,
+                after=after,
+            )
+        failures.append(f"{label}: produced {after or 'no CIP configuration'}")
+    raise InvalidStructureError(
+        f"atom {atom_index} is not a tetrahedral stereocenter that can be "
+        f"assigned {target}; " + "; ".join(failures)
+    )
+
+
+def clear_atom_stereocenter(
+    smiles: str,
+    atom_index: int,
+) -> tuple[str, dict[str, Any]]:
+    molecule = parse_molecule(smiles)
+    if atom_index < 0 or atom_index >= molecule.GetNumAtoms():
+        raise InvalidStructureError(
+            f"atom index {atom_index} is outside 0..{molecule.GetNumAtoms() - 1}"
+        )
+    before = _cip_code(molecule, atom_index)
+    if before is None:
+        raise InvalidStructureError(
+            f"atom {atom_index} has no assigned tetrahedral stereochemistry to clear"
+        )
+    editable = Chem.RWMol(molecule)
+    editable.GetAtomWithIdx(atom_index).SetChiralTag(
+        Chem.ChiralType.CHI_UNSPECIFIED
+    )
+    product = editable.GetMol()
+    try:
+        Chem.SanitizeMol(product)
+    except (RuntimeError, ValueError) as exc:
+        raise InvalidStructureError(
+            f"clearing stereochemistry produces an invalid structure: {exc}"
+        ) from exc
+    after = _cip_code(product, atom_index)
+    if after is not None:
+        raise InvalidStructureError(
+            f"atom {atom_index} retained a {after} configuration after clearing"
+        )
+    return canonicalize(product), _stereo_edit_provenance(
+        molecule,
+        product,
+        atom_index=atom_index,
+        before=before,
+        after=after,
+    )
 
 
 def mutate_atom(smiles: str, atom_index: int, new_element: str) -> tuple[str, dict[str, Any]]:

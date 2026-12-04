@@ -489,6 +489,8 @@ def generate_dev_tasks() -> list[Task]:
 
 
 DEFAULT_TASK_PATH = Path(__file__).with_name("data") / "dev_tasks.jsonl"
+DEFAULT_TEST_TASK_PATH = Path(__file__).with_name("data") / "test_tasks.jsonl"
+DEFAULT_TEST_LOCK_PATH = Path(__file__).with_name("data") / "test_tasks.lock.json"
 
 
 def write_dev_tasks(path: str | Path = DEFAULT_TASK_PATH) -> Path:

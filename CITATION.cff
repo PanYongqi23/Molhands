@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software in research, cite the repository and release version."
+title: "MolHands"
+abstract: >-
+  A typed molecular structure operation layer for AI agents, with stable
+  candidate lineage, provenance, verification, stereochemistry editing, and
+  reproducible model-backed evaluation.
+type: software
+authors:
+  - name: "MolHands contributors"
+version: "0.3.0a1"
+date-released: "2026-12-04"
+license: MIT
+repository-code: "https://github.com/PanYongqi23/Molhands"
+url: "https://github.com/PanYongqi23/Molhands"
+keywords:
+  - chemistry
+  - large language models
+  - molecular editing
+  - MCP
+  - RDKit
+  - software agents

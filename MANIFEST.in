@@ -1,0 +1,12 @@
+include CHANGELOG.md
+include CITATION.cff
+include CONTRIBUTING.md
+include SECURITY.md
+
+recursive-include docs *.md *.html *.json *.svg *.png
+recursive-include paper *.md *.bib *.docx *.pdf
+recursive-include reports *.md *.docx *.pdf *.svg *.png *.html *.css
+recursive-include benchmarks/molhands_bench/data *.jsonl *.json
+recursive-include examples *.py *.json
+recursive-include scripts *.py *.ps1
+recursive-include skills *.md *.yaml

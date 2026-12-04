@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6-astra",
+  "wire_api": "responses",
+  "reasoning": {
+    "effort": "low"
+  },
+  "temperature": 0.0,
+  "seed": 0,
+  "max_tokens": 1200,
+  "max_semantic_corrections": 2,
+  "workers": 3,
+  "task_count": 12,
+  "note": "Single-seed application smoke study. Credentials and provider URL are intentionally not stored."
+}

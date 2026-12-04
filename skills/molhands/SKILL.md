@@ -12,6 +12,8 @@ selects operations; MolHands constructs and verifies molecular candidates.
 
 - Do not submit model-authored canonical SMILES as a formal proposal.
 - Use `candidate_id` created by MolHands for every follow-up operation.
+- For multistep work, feed each successful candidate ID into the next step and
+  inspect again before selecting atom or bond indices.
 - A candidate is only a draft until `molhands_commit_batch` succeeds.
 - A candidate already used in a committed batch cannot consume another slot.
 - Treat `register_reference` structures as research references, not new results.
@@ -36,6 +38,16 @@ selects operations; MolHands constructs and verifies molecular candidates.
 
 - End group, atom, or bond change: `molhands_replace_substructure`,
   `molhands_mutate_atom`, or `molhands_change_bond`.
+- Tetrahedral chirality:
+  - use `molhands_invert_atom_stereocenter` for an assigned R/S center;
+  - use `molhands_set_atom_stereocenter` to request an exact R or S result;
+  - use `molhands_clear_atom_stereocenter` to remove one assignment.
+  - Take `atom_index` and `cip_code` from `molhands_inspect_candidate`.
+- For `molhands_replace_substructure`, copy `old_smarts` exactly from the
+  request. Put a complete connected replacement in `new_fragment_smiles`; for
+  a neutral element use its ordinary unbracketed SMILES symbol (`N`, `O`, `F`,
+  `Cl`). `[N]` is a radical, not neutral `N`. Use `replace_all=false` or omit
+  it for one matching site, and `true` only for all matching sites.
 - Fragment-level analog: `molhands_mutate_fragment`.
 - Add a substituent: `molhands_grow_fragment`.
 - Connect two fragments: `molhands_link_fragments`.

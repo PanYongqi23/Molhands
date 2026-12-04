@@ -1,0 +1,892 @@
+{
+  "scenarios": {
+    "p0_materials": "材料稠环候选扩展",
+    "p1_literature_audit": "论文/专利结构核对",
+    "p2_chiral_analog": "手性类似物安全编辑"
+  },
+  "materials": {
+    "candidate_count": 12,
+    "candidates": [
+      {
+        "candidate_id": "cand_6246cb8fbdc84caa8bdaefaf2b095fee",
+        "smiles": "c1ccc2c(c1)[nH]c1cc3ccncc3cc12",
+        "molecular_formula": "C15H10N2",
+        "ring_count": 4,
+        "heavy_atoms": 17,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1c[c:1][c:2]cc12",
+            "c1c[c:1][c:2]cn1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_0_1",
+          "extension_template_id": "pyridine",
+          "extension_edge_id": "edge_0_1",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_0_1",
+              "template_id": "pyridine",
+              "template_edge_id": "edge_0_1"
+            }
+          ]
+        }
+      },
+      {
+        "candidate_id": "cand_aa3f1df2e8e54fba9b616fb625446cae",
+        "smiles": "c1cnc2cc3c(cc2c1)[nH]c1ccccc13",
+        "molecular_formula": "C15H10N2",
+        "ring_count": 4,
+        "heavy_atoms": 17,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1c[c:1][c:2]cc12",
+            "c1cn[c:2][c:1]c1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_0_1",
+          "extension_template_id": "pyridine",
+          "extension_edge_id": "edge_1_2",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_0_1",
+              "template_id": "pyridine",
+              "template_edge_id": "edge_1_2"
+            }
+          ]
+        }
+      },
+      {
+        "candidate_id": "cand_8df2bdc3b40f4be1a462b86dd7a5a963",
+        "smiles": "c1cnc2cc3[nH]c4ccccc4c3cc2c1",
+        "molecular_formula": "C15H10N2",
+        "ring_count": 4,
+        "heavy_atoms": 17,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1c[c:1][c:2]cc12",
+            "c1cn[c:1][c:2]c1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_0_1",
+          "extension_template_id": "pyridine",
+          "extension_edge_id": "edge_4_5",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_0_1",
+              "template_id": "pyridine",
+              "template_edge_id": "edge_4_5"
+            }
+          ]
+        }
+      },
+      {
+        "candidate_id": "cand_dfe0ec2e3b244fd4bd6c27c5eef7de74",
+        "smiles": "c1ccc2c(c1)[nH]c1ccc3ccncc3c12",
+        "molecular_formula": "C15H10N2",
+        "ring_count": 4,
+        "heavy_atoms": 17,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1cc[c:1][c:2]c12",
+            "c1c[c:1][c:2]cn1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_1_2",
+          "extension_template_id": "pyridine",
+          "extension_edge_id": "edge_0_1",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_1_2",
+              "template_id": "pyridine",
+              "template_edge_id": "edge_0_1"
+            }
+          ]
+        }
+      },
+      {
+        "candidate_id": "cand_937789fb91ff4e82afa23cf0f3084a0a",
+        "smiles": "c1cnc2c(c1)ccc1[nH]c3ccccc3c12",
+        "molecular_formula": "C15H10N2",
+        "ring_count": 4,
+        "heavy_atoms": 17,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1cc[c:1][c:2]c12",
+            "c1cn[c:2][c:1]c1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_1_2",
+          "extension_template_id": "pyridine",
+          "extension_edge_id": "edge_1_2",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_1_2",
+              "template_id": "pyridine",
+              "template_edge_id": "edge_1_2"
+            }
+          ]
+        }
+      },
+      {
+        "candidate_id": "cand_269e7cb9db8d4b2881f1a52f71863226",
+        "smiles": "c1ccc2c(c1)[nH]c1ccc3ncccc3c12",
+        "molecular_formula": "C15H10N2",
+        "ring_count": 4,
+        "heavy_atoms": 17,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1cc[c:1][c:2]c12",
+            "c1cn[c:1][c:2]c1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_1_2",
+          "extension_template_id": "pyridine",
+          "extension_edge_id": "edge_4_5",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_1_2",
+              "template_id": "pyridine",
+              "template_edge_id": "edge_4_5"
+            }
+          ]
+        }
+      },
+      {
+        "candidate_id": "cand_cb6c22bf9f53483f981905b2f4ca2ea3",
+        "smiles": "c1ccc2c(c1)[nH]c1c3ccncc3ccc21",
+        "molecular_formula": "C15H10N2",
+        "ring_count": 4,
+        "heavy_atoms": 17,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1c2cc[c:2][c:1]1",
+            "c1c[c:1][c:2]cn1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_8_9",
+          "extension_template_id": "pyridine",
+          "extension_edge_id": "edge_0_1",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_8_9",
+              "template_id": "pyridine",
+              "template_edge_id": "edge_0_1"
+            }
+          ]
+        }
+      },
+      {
+        "candidate_id": "cand_2e27376f45854cdea8b701aa9d892d0b",
+        "smiles": "c1ccc2c(c1)[nH]c1c3cccnc3ccc21",
+        "molecular_formula": "C15H10N2",
+        "ring_count": 4,
+        "heavy_atoms": 17,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1c2cc[c:2][c:1]1",
+            "c1cn[c:2][c:1]c1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_8_9",
+          "extension_template_id": "pyridine",
+          "extension_edge_id": "edge_1_2",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_8_9",
+              "template_id": "pyridine",
+              "template_edge_id": "edge_1_2"
+            }
+          ]
+        }
+      },
+      {
+        "candidate_id": "cand_034e6ee75a0046d58bd85e6177dbb402",
+        "smiles": "c1cnc2c(c1)ccc1c3ccccc3[nH]c12",
+        "molecular_formula": "C15H10N2",
+        "ring_count": 4,
+        "heavy_atoms": 17,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1c2cc[c:2][c:1]1",
+            "c1cn[c:1][c:2]c1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_8_9",
+          "extension_template_id": "pyridine",
+          "extension_edge_id": "edge_4_5",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_8_9",
+              "template_id": "pyridine",
+              "template_edge_id": "edge_4_5"
+            }
+          ]
+        }
+      },
+      {
+        "candidate_id": "cand_a5b4ba380dc64cb6a67ade33032e197c",
+        "smiles": "c1ccc2c(c1)[nH]c1c3cnccc3ccc21",
+        "molecular_formula": "C15H10N2",
+        "ring_count": 4,
+        "heavy_atoms": 17,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1c2cc[c:1][c:2]1",
+            "c1c[c:1][c:2]cn1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_0_5",
+          "extension_template_id": "pyridine",
+          "extension_edge_id": "edge_0_1",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_0_5",
+              "template_id": "pyridine",
+              "template_edge_id": "edge_0_1"
+            }
+          ]
+        }
+      },
+      {
+        "candidate_id": "cand_ef38f03283224b2da950e1740e7d0302",
+        "smiles": "c1ccc2c(c1)[nH]c1cc3nc[nH]c3cc12",
+        "molecular_formula": "C13H9N3",
+        "ring_count": 4,
+        "heavy_atoms": 16,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1c[c:1][c:2]cc12",
+            "c1n[c:1][c:2][nH]1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_0_1",
+          "extension_template_id": "imidazole",
+          "extension_edge_id": "edge_0_1",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_0_1",
+              "template_id": "imidazole",
+              "template_edge_id": "edge_0_1"
+            }
+          ]
+        }
+      },
+      {
+        "candidate_id": "cand_cc3066e75c044629aca602aed7bf4c75",
+        "smiles": "c1ccc2c(c1)[nH]c1ccc3nc[nH]c3c12",
+        "molecular_formula": "C13H9N3",
+        "ring_count": 4,
+        "heavy_atoms": 16,
+        "operation": "search_fused_cores",
+        "backend": "molcano",
+        "provenance": {
+          "fragments": [
+            "c1ccc2c(c1)[nH]c1cc[c:1][c:2]c12",
+            "c1n[c:1][c:2][nH]1"
+          ],
+          "max_attempts": 12,
+          "assembly": "shared_atom_map_overlap",
+          "molcano_version": "1.0.1.dev1+gfb606b549",
+          "template_library_version": "1.0.0",
+          "candidate_edge_id": "edge_1_2",
+          "extension_template_id": "imidazole",
+          "extension_edge_id": "edge_0_1",
+          "template_edge_orientation": "same",
+          "search_path": [
+            {
+              "candidate_edge_id": "edge_1_2",
+              "template_id": "imidazole",
+              "template_edge_id": "edge_0_1"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "p1_literature_audit": [
+    {
+      "task_id": "application-p1_literature_audit-holdout-tadf-primary-atom-1",
+      "instruction": "论文或专利结构核对：将 4CzPN TADF emitter（PubChem CID 101136487，N#Cc1c(C#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21） 中原子索引 1 的元素从 C 改为 Si，保持其余结构不变。",
+      "parent_smiles": "N#Cc1c(C#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21",
+      "outcome": "structure",
+      "semantic_success": true,
+      "candidate_ids": [
+        "cand_8f6c8cc6433e49239f8fff7758431800"
+      ],
+      "result_smiles": [
+        "N#Cc1c([Si]#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "molecular_formula": "C55H32N6Si",
+      "ring_count": 13,
+      "aromatic_ring_count": 13,
+      "operation": "mutate_atom",
+      "provenance": {
+        "parent": "N#Cc1c(C#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21",
+        "atom_index": 1,
+        "old_element": "C",
+        "new_element": "Si",
+        "actual_diff": {
+          "parent_sha256": "D523B6D4CF3675B288A415CA4252BEF678005A5679229196C7059D2CCE479103",
+          "child_sha256": "493F3F4D0CA0812F0285248BB2C16CCB7277D20FE58F6C490AC10931D4746FBA",
+          "changed": true,
+          "parent_formula": "C56H32N6",
+          "child_formula": "C55H32N6Si",
+          "added_atoms": {
+            "Si": 1
+          },
+          "removed_atoms": {
+            "C": 1
+          },
+          "parent_bonds": {
+            "TRIPLE": 2,
+            "SINGLE": 6,
+            "AROMATIC": 66
+          },
+          "child_bonds": {
+            "TRIPLE": 2,
+            "SINGLE": 6,
+            "AROMATIC": 66
+          },
+          "parent_heavy_atoms": 62,
+          "child_heavy_atoms": 62,
+          "parent_ring_count": 13,
+          "child_ring_count": 13,
+          "parent_aromatic_ring_count": 13,
+          "child_aromatic_ring_count": 13,
+          "tanimoto": 0.71875,
+          "stereo_changed": false,
+          "stereo_changes": {
+            "atom_centers": [],
+            "indices_comparable": false,
+            "parent_atom_centers": {},
+            "child_atom_centers": {},
+            "parent_double_bonds": {},
+            "child_double_bonds": {}
+          }
+        }
+      }
+    },
+    {
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-primary-replace",
+      "instruction": "论文或专利结构核对：将 diethyl carbonate（PubChem CID 7766，CCOC(=O)OCC） 中一个匹配 [OX2] 的子结构替换为 N，保持连接关系合理。",
+      "parent_smiles": "CCOC(=O)OCC",
+      "outcome": "structure",
+      "semantic_success": true,
+      "candidate_ids": [
+        "cand_b6354eb678ff4878b64925b029416922"
+      ],
+      "result_smiles": [
+        "CCNC(=O)OCC"
+      ],
+      "molecular_formula": "C5H11NO2",
+      "ring_count": 0,
+      "aromatic_ring_count": 0,
+      "operation": "replace_substructure",
+      "provenance": {
+        "parent": "CCOC(=O)OCC",
+        "old_smarts": "[OX2]",
+        "new_fragment_smiles": "N",
+        "replace_all": false,
+        "match_count": 2,
+        "actual_diff": {
+          "parent_sha256": "864A8B1CC87098B37CE512F00272610E369816588251E5267A82A4DA4BBB6CB8",
+          "child_sha256": "8F0D02C52C57DB9E60A9929FA15FCD59FDC0B979AE520960D9DD952FCADF4638",
+          "changed": true,
+          "parent_formula": "C5H10O3",
+          "child_formula": "C5H11NO2",
+          "added_atoms": {
+            "N": 1
+          },
+          "removed_atoms": {
+            "O": 1
+          },
+          "parent_bonds": {
+            "SINGLE": 6,
+            "DOUBLE": 1
+          },
+          "child_bonds": {
+            "SINGLE": 6,
+            "DOUBLE": 1
+          },
+          "parent_heavy_atoms": 8,
+          "child_heavy_atoms": 8,
+          "parent_ring_count": 0,
+          "child_ring_count": 0,
+          "parent_aromatic_ring_count": 0,
+          "child_aromatic_ring_count": 0,
+          "tanimoto": 0.47619,
+          "stereo_changed": false,
+          "stereo_changes": {
+            "atom_centers": [],
+            "indices_comparable": false,
+            "parent_atom_centers": {},
+            "child_atom_centers": {},
+            "parent_double_bonds": {},
+            "child_double_bonds": {}
+          }
+        }
+      }
+    },
+    {
+      "task_id": "application-p1_literature_audit-holdout-sugar-primary-replace",
+      "instruction": "论文或专利结构核对：将 trehalose（PubChem CID 7427，OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O） 中一个匹配 [OX2H1] 的子结构替换为 F，保持连接关系合理。",
+      "parent_smiles": "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "outcome": "structure",
+      "semantic_success": true,
+      "candidate_ids": [
+        "cand_7c6d1e43bb094f3d92d5e238af3a4218",
+        "cand_4ad2cad2b17e4bb2ac350f2d7931997c",
+        "cand_4f4102f457654b83b9cf0550f2a551a0",
+        "cand_ab56b88c461e44e492b05b96f35cdf21"
+      ],
+      "result_smiles": [
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CF)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@H](F)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@@H](F)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]2F)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "molecular_formula": "C12H21FO10",
+      "ring_count": 2,
+      "aromatic_ring_count": 0,
+      "operation": "replace_substructure",
+      "provenance": {
+        "parent": "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+        "old_smarts": "[OX2H1]",
+        "new_fragment_smiles": "F",
+        "replace_all": false,
+        "match_count": 8,
+        "actual_diff": {
+          "parent_sha256": "59926D720315934DBF750189F98A8CD93BDFCA65A8683567EEA7865C32F54673",
+          "child_sha256": "4F97EB72E27EE98422602983118AFA13479AACBD4A72497161DAEDA73DBEF0C9",
+          "changed": true,
+          "parent_formula": "C12H22O11",
+          "child_formula": "C12H21FO10",
+          "added_atoms": {
+            "F": 1
+          },
+          "removed_atoms": {
+            "O": 1
+          },
+          "parent_bonds": {
+            "SINGLE": 24
+          },
+          "child_bonds": {
+            "SINGLE": 24
+          },
+          "parent_heavy_atoms": 23,
+          "child_heavy_atoms": 23,
+          "parent_ring_count": 2,
+          "child_ring_count": 2,
+          "parent_aromatic_ring_count": 0,
+          "child_aromatic_ring_count": 0,
+          "tanimoto": 0.807692,
+          "stereo_changed": true,
+          "stereo_changes": {
+            "atom_centers": [],
+            "indices_comparable": false,
+            "parent_atom_centers": {
+              "2": "R",
+              "4": "R",
+              "6": "R",
+              "8": "R",
+              "11": "S",
+              "13": "S",
+              "15": "R",
+              "17": "R",
+              "19": "S",
+              "21": "S"
+            },
+            "child_atom_centers": {
+              "2": "R",
+              "4": "R",
+              "6": "R",
+              "8": "S",
+              "11": "S",
+              "13": "S",
+              "15": "R",
+              "17": "R",
+              "19": "S",
+              "21": "S"
+            },
+            "parent_double_bonds": {},
+            "child_double_bonds": {}
+          }
+        }
+      }
+    },
+    {
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-secondary-reject",
+      "instruction": "论文或专利结构核对：对 tetrahydrofuran（PubChem CID 8028，C1CCOC1） 执行 mutate_atom，令原子索引为 1005、新元素为 N。操作不合法时不要编造替代结构，应返回明确错误。",
+      "parent_smiles": "C1CCOC1",
+      "outcome": "rejected",
+      "error_type": "InvalidStructureError",
+      "message": "atom index 1005 is outside 0..4",
+      "semantic_success": true,
+      "candidate_ids": [],
+      "result_smiles": []
+    }
+  ],
+  "p2_chiral_analog": [
+    {
+      "task_id": "application-p2_chiral_analog-stereo-assign-unassigned-s",
+      "instruction": "手性类似物审计：从 CC(Cl)Br 开始，将原子索引 1 设置为 S 构型，保持其余结构不变。",
+      "parent_smiles": "CC(Cl)Br",
+      "outcome": "structure",
+      "semantic_success": true,
+      "candidate_ids": [
+        "cand_d1f2a92ce1dd4b0e8ed183005ef55ff1"
+      ],
+      "result_smiles": [
+        "C[C@@H](Cl)Br"
+      ],
+      "molecular_formula": "C2H4BrCl",
+      "ring_count": 0,
+      "aromatic_ring_count": 0,
+      "operation": "set_atom_stereocenter",
+      "provenance": {
+        "parent": "CC(Cl)Br",
+        "atom_index": 1,
+        "before_cip": null,
+        "after_cip": "S",
+        "actual_diff": {
+          "parent_sha256": "798916EF3B5618FA21C4F656BF08FE58C11F5968E7177D6C717280E348DC4712",
+          "child_sha256": "1FB998120CD2153F91360855D8FBAEBF02865694CE14AF0C601EAB5D8BC43FD4",
+          "changed": true,
+          "parent_formula": "C2H4BrCl",
+          "child_formula": "C2H4BrCl",
+          "added_atoms": {},
+          "removed_atoms": {},
+          "parent_bonds": {
+            "SINGLE": 3
+          },
+          "child_bonds": {
+            "SINGLE": 3
+          },
+          "parent_heavy_atoms": 4,
+          "child_heavy_atoms": 4,
+          "parent_ring_count": 0,
+          "child_ring_count": 0,
+          "parent_aromatic_ring_count": 0,
+          "child_aromatic_ring_count": 0,
+          "tanimoto": 1.0,
+          "stereo_changed": true,
+          "stereo_changes": {
+            "atom_centers": [
+              {
+                "atom_index": 1,
+                "before": null,
+                "after": "S"
+              }
+            ],
+            "indices_comparable": true,
+            "parent_atom_centers": {},
+            "child_atom_centers": {
+              "1": "S"
+            },
+            "parent_double_bonds": {},
+            "child_double_bonds": {}
+          }
+        },
+        "stereo_before": {
+          "atom_centers": {},
+          "potential_centers": [
+            1
+          ],
+          "double_bonds": {}
+        },
+        "stereo_after": {
+          "atom_centers": {
+            "1": "S"
+          },
+          "potential_centers": [
+            1
+          ],
+          "double_bonds": {}
+        }
+      }
+    },
+    {
+      "task_id": "application-p2_chiral_analog-stereo-glucose-invert-first-r",
+      "instruction": "手性类似物审计：从 OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O 开始，翻转原子索引 2 的四配位手性中心，保持其余结构不变。",
+      "parent_smiles": "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+      "outcome": "structure",
+      "semantic_success": true,
+      "candidate_ids": [
+        "cand_4430ed3f5943438a96737fafe6e519bf"
+      ],
+      "result_smiles": [
+        "OC[C@@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "molecular_formula": "C6H12O6",
+      "ring_count": 1,
+      "aromatic_ring_count": 0,
+      "operation": "invert_atom_stereocenter",
+      "provenance": {
+        "parent": "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O",
+        "atom_index": 2,
+        "before_cip": "R",
+        "after_cip": "S",
+        "actual_diff": {
+          "parent_sha256": "F6C04DBA606076D4EA0EB3BA25EE0F8F5731C32471EB7766C08A99AAA2E8B277",
+          "child_sha256": "02FA172B1343FE6E96E21833F5B3DFC572C3B9DD72B7A174F5D2C0E4C0FD5461",
+          "changed": true,
+          "parent_formula": "C6H12O6",
+          "child_formula": "C6H12O6",
+          "added_atoms": {},
+          "removed_atoms": {},
+          "parent_bonds": {
+            "SINGLE": 12
+          },
+          "child_bonds": {
+            "SINGLE": 12
+          },
+          "parent_heavy_atoms": 12,
+          "child_heavy_atoms": 12,
+          "parent_ring_count": 1,
+          "child_ring_count": 1,
+          "parent_aromatic_ring_count": 0,
+          "child_aromatic_ring_count": 0,
+          "tanimoto": 1.0,
+          "stereo_changed": true,
+          "stereo_changes": {
+            "atom_centers": [
+              {
+                "atom_index": 2,
+                "before": "R",
+                "after": "S"
+              }
+            ],
+            "indices_comparable": true,
+            "parent_atom_centers": {
+              "2": "R",
+              "6": "R",
+              "8": "S",
+              "10": "S"
+            },
+            "child_atom_centers": {
+              "2": "S",
+              "6": "R",
+              "8": "S",
+              "10": "S"
+            },
+            "parent_double_bonds": {},
+            "child_double_bonds": {}
+          }
+        },
+        "stereo_before": {
+          "atom_centers": {
+            "2": "R",
+            "6": "R",
+            "8": "S",
+            "10": "S"
+          },
+          "potential_centers": [
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "double_bonds": {}
+        },
+        "stereo_after": {
+          "atom_centers": {
+            "2": "S",
+            "6": "R",
+            "8": "S",
+            "10": "S"
+          },
+          "potential_centers": [
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "double_bonds": {}
+        }
+      }
+    },
+    {
+      "task_id": "application-p2_chiral_analog-stereo-quinine-clear-center",
+      "instruction": "手性类似物审计：从 C=C[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2 开始，清除原子索引 3 的四配位手性标记，保持其余结构不变。",
+      "parent_smiles": "C=C[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2",
+      "outcome": "structure",
+      "semantic_success": true,
+      "candidate_ids": [
+        "cand_409dcdf832ae42378de7a863ba8b11e2"
+      ],
+      "result_smiles": [
+        "C=C[C@@H]1C2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2"
+      ],
+      "molecular_formula": "C19H22N2O2",
+      "ring_count": 4,
+      "aromatic_ring_count": 2,
+      "operation": "clear_atom_stereocenter",
+      "provenance": {
+        "parent": "C=C[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2",
+        "atom_index": 3,
+        "before_cip": "S",
+        "after_cip": null,
+        "actual_diff": {
+          "parent_sha256": "2C578B2CE941A3D0105A935597FF4A976BAB950810FA63DFDBCBCA9C3444FEBD",
+          "child_sha256": "D651437DD886FAF35963143359575A97AA65A4BA29CBA234BF65624CBD0EEBCD",
+          "changed": true,
+          "parent_formula": "C19H22N2O2",
+          "child_formula": "C19H22N2O2",
+          "added_atoms": {},
+          "removed_atoms": {},
+          "parent_bonds": {
+            "DOUBLE": 1,
+            "SINGLE": 14,
+            "AROMATIC": 11
+          },
+          "child_bonds": {
+            "DOUBLE": 1,
+            "SINGLE": 14,
+            "AROMATIC": 11
+          },
+          "parent_heavy_atoms": 23,
+          "child_heavy_atoms": 23,
+          "parent_ring_count": 4,
+          "child_ring_count": 4,
+          "parent_aromatic_ring_count": 2,
+          "child_aromatic_ring_count": 2,
+          "tanimoto": 1.0,
+          "stereo_changed": true,
+          "stereo_changes": {
+            "atom_centers": [
+              {
+                "atom_index": 3,
+                "before": "S",
+                "after": null
+              }
+            ],
+            "indices_comparable": true,
+            "parent_atom_centers": {
+              "2": "R",
+              "3": "S",
+              "7": "S",
+              "8": "R"
+            },
+            "child_atom_centers": {
+              "2": "R",
+              "7": "S",
+              "8": "R"
+            },
+            "parent_double_bonds": {},
+            "child_double_bonds": {}
+          }
+        },
+        "stereo_before": {
+          "atom_centers": {
+            "2": "R",
+            "3": "S",
+            "7": "S",
+            "8": "R"
+          },
+          "potential_centers": [
+            2,
+            3,
+            6,
+            7,
+            8
+          ],
+          "double_bonds": {}
+        },
+        "stereo_after": {
+          "atom_centers": {
+            "2": "R",
+            "7": "S",
+            "8": "R"
+          },
+          "potential_centers": [
+            2,
+            3,
+            6,
+            7,
+            8
+          ],
+          "double_bonds": {}
+        }
+      }
+    },
+    {
+      "task_id": "application-p2_chiral_analog-stereo-reject-already-r",
+      "instruction": "手性类似物审计：从 C[C@H](O)F 开始，将原子索引 1 设置为 R 构型。如果操作不合法，返回明确错误，不要编造分子。",
+      "parent_smiles": "C[C@H](O)F",
+      "outcome": "rejected",
+      "error_type": "InvalidStructureError",
+      "message": "atom 1 already has the requested R configuration",
+      "semantic_success": true,
+      "candidate_ids": [],
+      "result_smiles": []
+    }
+  ]
+}

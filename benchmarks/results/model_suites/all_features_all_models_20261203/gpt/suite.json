@@ -1,0 +1,852 @@
+{
+  "aggregates": {
+    "gpt-5.5": {
+      "checked": {
+        "by_domain": {
+          "electrolyte": {
+            "success": 4,
+            "total": 4
+          },
+          "lipid": {
+            "success": 3,
+            "total": 4
+          },
+          "natural_product": {
+            "success": 3,
+            "total": 4
+          },
+          "nfa": {
+            "success": 3,
+            "total": 4
+          },
+          "peptide": {
+            "success": 4,
+            "total": 4
+          },
+          "sugar": {
+            "success": 3,
+            "total": 4
+          },
+          "tadf": {
+            "success": 2,
+            "total": 4
+          }
+        },
+        "by_family": {
+          "atom_edit": {
+            "success": 6,
+            "total": 7
+          },
+          "bond_edit": {
+            "success": 5,
+            "total": 7
+          },
+          "fused_ring": {
+            "success": 6,
+            "total": 12
+          },
+          "multistep": {
+            "success": 11,
+            "total": 15
+          },
+          "reject": {
+            "success": 5,
+            "total": 7
+          },
+          "stereo_edit": {
+            "success": 10,
+            "total": 15
+          },
+          "substructure_replace": {
+            "success": 6,
+            "total": 7
+          }
+        },
+        "call_count": 71,
+        "correction_runs": 1,
+        "estimated_cost": null,
+        "input_tokens": 120756,
+        "output_tokens": 39280,
+        "runs": 1,
+        "seed_mean_success_rate": 0.7,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "failed": 2,
+          "invalid": 5,
+          "rejection_mismatch": 7,
+          "success": 49,
+          "valid_but_wrong": 7
+        },
+        "success": 49,
+        "success_rate": 0.7,
+        "total": 70,
+        "total_tokens": 160036
+      },
+      "freeform": {
+        "by_domain": {
+          "electrolyte": {
+            "success": 4,
+            "total": 4
+          },
+          "lipid": {
+            "success": 3,
+            "total": 4
+          },
+          "natural_product": {
+            "success": 4,
+            "total": 4
+          },
+          "nfa": {
+            "success": 4,
+            "total": 4
+          },
+          "peptide": {
+            "success": 4,
+            "total": 4
+          },
+          "sugar": {
+            "success": 3,
+            "total": 4
+          },
+          "tadf": {
+            "success": 3,
+            "total": 4
+          }
+        },
+        "by_family": {
+          "atom_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "bond_edit": {
+            "success": 5,
+            "total": 7
+          },
+          "fused_ring": {
+            "success": 6,
+            "total": 12
+          },
+          "multistep": {
+            "success": 11,
+            "total": 15
+          },
+          "reject": {
+            "success": 6,
+            "total": 7
+          },
+          "stereo_edit": {
+            "success": 9,
+            "total": 15
+          },
+          "substructure_replace": {
+            "success": 7,
+            "total": 7
+          }
+        },
+        "call_count": 70,
+        "correction_runs": 0,
+        "estimated_cost": null,
+        "input_tokens": 122930,
+        "output_tokens": 40097,
+        "runs": 1,
+        "seed_mean_success_rate": 0.7285714285714285,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 7,
+          "rejection_mismatch": 5,
+          "success": 51,
+          "valid_but_wrong": 6,
+          "wrong_rejection": 1
+        },
+        "success": 51,
+        "success_rate": 0.7285714285714285,
+        "total": 70,
+        "total_tokens": 163027
+      },
+      "molhands": {
+        "by_domain": {
+          "electrolyte": {
+            "success": 4,
+            "total": 4
+          },
+          "lipid": {
+            "success": 4,
+            "total": 4
+          },
+          "natural_product": {
+            "success": 4,
+            "total": 4
+          },
+          "nfa": {
+            "success": 4,
+            "total": 4
+          },
+          "peptide": {
+            "success": 4,
+            "total": 4
+          },
+          "sugar": {
+            "success": 4,
+            "total": 4
+          },
+          "tadf": {
+            "success": 4,
+            "total": 4
+          }
+        },
+        "by_family": {
+          "atom_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "bond_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "fused_ring": {
+            "success": 12,
+            "total": 12
+          },
+          "multistep": {
+            "success": 14,
+            "total": 15
+          },
+          "reject": {
+            "success": 7,
+            "total": 7
+          },
+          "stereo_edit": {
+            "success": 15,
+            "total": 15
+          },
+          "substructure_replace": {
+            "success": 7,
+            "total": 7
+          }
+        },
+        "call_count": 101,
+        "correction_runs": 12,
+        "estimated_cost": null,
+        "input_tokens": 236341,
+        "output_tokens": 9144,
+        "runs": 1,
+        "seed_mean_success_rate": 0.9857142857142858,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "success": 69,
+          "valid_but_wrong": 1
+        },
+        "success": 69,
+        "success_rate": 0.9857142857142858,
+        "total": 70,
+        "total_tokens": 245485
+      },
+      "rdkit_code": {
+        "by_domain": {
+          "electrolyte": {
+            "success": 4,
+            "total": 4
+          },
+          "lipid": {
+            "success": 3,
+            "total": 4
+          },
+          "natural_product": {
+            "success": 3,
+            "total": 4
+          },
+          "nfa": {
+            "success": 3,
+            "total": 4
+          },
+          "peptide": {
+            "success": 3,
+            "total": 4
+          },
+          "sugar": {
+            "success": 2,
+            "total": 4
+          },
+          "tadf": {
+            "success": 3,
+            "total": 4
+          }
+        },
+        "by_family": {
+          "atom_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "bond_edit": {
+            "success": 5,
+            "total": 7
+          },
+          "fused_ring": {
+            "success": 8,
+            "total": 12
+          },
+          "multistep": {
+            "success": 12,
+            "total": 15
+          },
+          "reject": {
+            "success": 2,
+            "total": 7
+          },
+          "stereo_edit": {
+            "success": 10,
+            "total": 15
+          },
+          "substructure_replace": {
+            "success": 7,
+            "total": 7
+          }
+        },
+        "call_count": 74,
+        "correction_runs": 4,
+        "estimated_cost": null,
+        "input_tokens": 124827,
+        "output_tokens": 57626,
+        "runs": 1,
+        "seed_mean_success_rate": 0.7285714285714285,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "failed": 3,
+          "invalid": 2,
+          "rejection_mismatch": 8,
+          "success": 51,
+          "valid_but_wrong": 4,
+          "wrong_rejection": 2
+        },
+        "success": 51,
+        "success_rate": 0.7285714285714285,
+        "total": 70,
+        "total_tokens": 182453
+      },
+      "rdkit_mcp": {
+        "by_domain": {
+          "electrolyte": {
+            "success": 4,
+            "total": 4
+          },
+          "lipid": {
+            "success": 4,
+            "total": 4
+          },
+          "natural_product": {
+            "success": 4,
+            "total": 4
+          },
+          "nfa": {
+            "success": 4,
+            "total": 4
+          },
+          "peptide": {
+            "success": 4,
+            "total": 4
+          },
+          "sugar": {
+            "success": 4,
+            "total": 4
+          },
+          "tadf": {
+            "success": 4,
+            "total": 4
+          }
+        },
+        "by_family": {
+          "atom_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "bond_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "fused_ring": {
+            "success": 0,
+            "total": 12
+          },
+          "multistep": {
+            "success": 3,
+            "total": 15
+          },
+          "reject": {
+            "success": 7,
+            "total": 7
+          },
+          "stereo_edit": {
+            "success": 11,
+            "total": 15
+          },
+          "substructure_replace": {
+            "success": 7,
+            "total": 7
+          }
+        },
+        "call_count": 88,
+        "correction_runs": 16,
+        "estimated_cost": null,
+        "input_tokens": 187804,
+        "output_tokens": 52789,
+        "runs": 1,
+        "seed_mean_success_rate": 0.6,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 1,
+          "rejection_mismatch": 1,
+          "success": 42,
+          "valid_but_wrong": 23,
+          "wrong_rejection": 3
+        },
+        "success": 42,
+        "success_rate": 0.6,
+        "total": 70,
+        "total_tokens": 240593
+      }
+    },
+    "gpt-5.6-luna": {
+      "checked": {
+        "by_domain": {
+          "electrolyte": {
+            "success": 4,
+            "total": 4
+          },
+          "lipid": {
+            "success": 3,
+            "total": 4
+          },
+          "natural_product": {
+            "success": 4,
+            "total": 4
+          },
+          "nfa": {
+            "success": 4,
+            "total": 4
+          },
+          "peptide": {
+            "success": 4,
+            "total": 4
+          },
+          "sugar": {
+            "success": 3,
+            "total": 4
+          },
+          "tadf": {
+            "success": 3,
+            "total": 4
+          }
+        },
+        "by_family": {
+          "atom_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "bond_edit": {
+            "success": 5,
+            "total": 7
+          },
+          "fused_ring": {
+            "success": 4,
+            "total": 12
+          },
+          "multistep": {
+            "success": 11,
+            "total": 15
+          },
+          "reject": {
+            "success": 6,
+            "total": 7
+          },
+          "stereo_edit": {
+            "success": 10,
+            "total": 15
+          },
+          "substructure_replace": {
+            "success": 7,
+            "total": 7
+          }
+        },
+        "call_count": 76,
+        "correction_runs": 4,
+        "estimated_cost": null,
+        "input_tokens": 134386,
+        "output_tokens": 49757,
+        "runs": 1,
+        "seed_mean_success_rate": 0.7142857142857143,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 7,
+          "rejection_mismatch": 6,
+          "success": 50,
+          "valid_but_wrong": 7
+        },
+        "success": 50,
+        "success_rate": 0.7142857142857143,
+        "total": 70,
+        "total_tokens": 184143
+      },
+      "freeform": {
+        "by_domain": {
+          "electrolyte": {
+            "success": 4,
+            "total": 4
+          },
+          "lipid": {
+            "success": 3,
+            "total": 4
+          },
+          "natural_product": {
+            "success": 3,
+            "total": 4
+          },
+          "nfa": {
+            "success": 4,
+            "total": 4
+          },
+          "peptide": {
+            "success": 3,
+            "total": 4
+          },
+          "sugar": {
+            "success": 3,
+            "total": 4
+          },
+          "tadf": {
+            "success": 3,
+            "total": 4
+          }
+        },
+        "by_family": {
+          "atom_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "bond_edit": {
+            "success": 4,
+            "total": 7
+          },
+          "fused_ring": {
+            "success": 3,
+            "total": 12
+          },
+          "multistep": {
+            "success": 11,
+            "total": 15
+          },
+          "reject": {
+            "success": 5,
+            "total": 7
+          },
+          "stereo_edit": {
+            "success": 10,
+            "total": 15
+          },
+          "substructure_replace": {
+            "success": 7,
+            "total": 7
+          }
+        },
+        "call_count": 70,
+        "correction_runs": 0,
+        "estimated_cost": null,
+        "input_tokens": 122966,
+        "output_tokens": 42524,
+        "runs": 1,
+        "seed_mean_success_rate": 0.6714285714285714,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 13,
+          "rejection_mismatch": 6,
+          "success": 47,
+          "valid_but_wrong": 3,
+          "wrong_rejection": 1
+        },
+        "success": 47,
+        "success_rate": 0.6714285714285714,
+        "total": 70,
+        "total_tokens": 165490
+      },
+      "molhands": {
+        "by_domain": {
+          "electrolyte": {
+            "success": 4,
+            "total": 4
+          },
+          "lipid": {
+            "success": 4,
+            "total": 4
+          },
+          "natural_product": {
+            "success": 4,
+            "total": 4
+          },
+          "nfa": {
+            "success": 4,
+            "total": 4
+          },
+          "peptide": {
+            "success": 4,
+            "total": 4
+          },
+          "sugar": {
+            "success": 4,
+            "total": 4
+          },
+          "tadf": {
+            "success": 4,
+            "total": 4
+          }
+        },
+        "by_family": {
+          "atom_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "bond_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "fused_ring": {
+            "success": 12,
+            "total": 12
+          },
+          "multistep": {
+            "success": 12,
+            "total": 15
+          },
+          "reject": {
+            "success": 7,
+            "total": 7
+          },
+          "stereo_edit": {
+            "success": 15,
+            "total": 15
+          },
+          "substructure_replace": {
+            "success": 7,
+            "total": 7
+          }
+        },
+        "call_count": 102,
+        "correction_runs": 13,
+        "estimated_cost": null,
+        "input_tokens": 238501,
+        "output_tokens": 9958,
+        "runs": 1,
+        "seed_mean_success_rate": 0.9571428571428572,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "success": 67,
+          "valid_but_wrong": 3
+        },
+        "success": 67,
+        "success_rate": 0.9571428571428572,
+        "total": 70,
+        "total_tokens": 248459
+      },
+      "rdkit_code": {
+        "by_domain": {
+          "electrolyte": {
+            "success": 4,
+            "total": 4
+          },
+          "lipid": {
+            "success": 3,
+            "total": 4
+          },
+          "natural_product": {
+            "success": 3,
+            "total": 4
+          },
+          "nfa": {
+            "success": 3,
+            "total": 4
+          },
+          "peptide": {
+            "success": 3,
+            "total": 4
+          },
+          "sugar": {
+            "success": 2,
+            "total": 4
+          },
+          "tadf": {
+            "success": 2,
+            "total": 4
+          }
+        },
+        "by_family": {
+          "atom_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "bond_edit": {
+            "success": 5,
+            "total": 7
+          },
+          "fused_ring": {
+            "success": 4,
+            "total": 12
+          },
+          "multistep": {
+            "success": 11,
+            "total": 15
+          },
+          "reject": {
+            "success": 1,
+            "total": 7
+          },
+          "stereo_edit": {
+            "success": 10,
+            "total": 15
+          },
+          "substructure_replace": {
+            "success": 7,
+            "total": 7
+          }
+        },
+        "call_count": 73,
+        "correction_runs": 3,
+        "estimated_cost": null,
+        "input_tokens": 123984,
+        "output_tokens": 52717,
+        "runs": 1,
+        "seed_mean_success_rate": 0.6428571428571429,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "failed": 2,
+          "invalid": 2,
+          "rejection_mismatch": 9,
+          "success": 45,
+          "valid_but_wrong": 10,
+          "wrong_rejection": 2
+        },
+        "success": 45,
+        "success_rate": 0.6428571428571429,
+        "total": 70,
+        "total_tokens": 176701
+      },
+      "rdkit_mcp": {
+        "by_domain": {
+          "electrolyte": {
+            "success": 4,
+            "total": 4
+          },
+          "lipid": {
+            "success": 4,
+            "total": 4
+          },
+          "natural_product": {
+            "success": 4,
+            "total": 4
+          },
+          "nfa": {
+            "success": 4,
+            "total": 4
+          },
+          "peptide": {
+            "success": 4,
+            "total": 4
+          },
+          "sugar": {
+            "success": 4,
+            "total": 4
+          },
+          "tadf": {
+            "success": 4,
+            "total": 4
+          }
+        },
+        "by_family": {
+          "atom_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "bond_edit": {
+            "success": 7,
+            "total": 7
+          },
+          "fused_ring": {
+            "success": 6,
+            "total": 12
+          },
+          "multistep": {
+            "success": 4,
+            "total": 15
+          },
+          "reject": {
+            "success": 7,
+            "total": 7
+          },
+          "stereo_edit": {
+            "success": 10,
+            "total": 15
+          },
+          "substructure_replace": {
+            "success": 7,
+            "total": 7
+          }
+        },
+        "call_count": 83,
+        "correction_runs": 11,
+        "estimated_cost": null,
+        "input_tokens": 179173,
+        "output_tokens": 45457,
+        "runs": 1,
+        "seed_mean_success_rate": 0.6857142857142857,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "failed": 1,
+          "success": 48,
+          "valid_but_wrong": 16,
+          "wrong_rejection": 5
+        },
+        "success": 48,
+        "success_rate": 0.6857142857142857,
+        "total": 70,
+        "total_tokens": 224630
+      }
+    }
+  },
+  "arms": [
+    "freeform",
+    "checked",
+    "rdkit_code",
+    "rdkit_mcp",
+    "molhands"
+  ],
+  "models": [
+    "gpt-5.6-luna",
+    "gpt-5.5"
+  ],
+  "molhands_advantage_over_arm_success_rate": {
+    "gpt-5.5": {
+      "checked": 0.2857142857142858,
+      "freeform": 0.25714285714285723,
+      "rdkit_code": 0.25714285714285723,
+      "rdkit_mcp": 0.3857142857142858
+    },
+    "gpt-5.6-luna": {
+      "checked": 0.24285714285714288,
+      "freeform": 0.2857142857142858,
+      "rdkit_code": 0.3142857142857143,
+      "rdkit_mcp": 0.27142857142857146
+    }
+  },
+  "schema_version": "molhands-model-suite.v1",
+  "seeds": [
+    0
+  ],
+  "task_count": 70,
+  "task_families": {
+    "atom_edit": 7,
+    "bond_edit": 7,
+    "fused_ring": 12,
+    "multistep": 15,
+    "reject": 7,
+    "stereo_edit": 15,
+    "substructure_replace": 7
+  },
+  "task_set_sha256": "3814afa1d7994f4d1b0a35c8f5463569b140790a7b902161cde3f76cd54915b6"
+}

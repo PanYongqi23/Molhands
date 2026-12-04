@@ -1,0 +1,483 @@
+{
+  "api_key_env": "PARATERA_API_KEY",
+  "base_url": "https://llmapi.paratera.com/v1",
+  "mode_counts": {
+    "audio_transcription": 1,
+    "chat": 68,
+    "embedding": 2,
+    "image_generation": 3,
+    "unspecified": 18,
+    "video_generation": 1
+  },
+  "model_count": 93,
+  "models": [
+    {
+      "id": "Baichuan-M2",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Baichuan-M2-128K",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Baichuan-M3",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "DeepSeek-OCR",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "DeepSeek-V4-Flash-0731",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "DeepSeek-V4-Flash-Vision-Exp",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "DeepSeek-V4-Pro-0813",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "DeepSeek-V4.1-Flash",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "DeepSeek-V4.1-Flash-1017",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "DeepSeek-V4.1-Flash-1017-EV",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Doubao-Seedream-4.5",
+      "mode": "image_generation",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Doubao-Seedream-5.0-lite",
+      "mode": "image_generation",
+      "owned_by": "openai"
+    },
+    {
+      "id": "ERNIE-5.1",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4-9B",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4-Air",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4-AirX",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4-Flash",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4-FlashX",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4-Long",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4-Plus",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4.5",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4.5-Air",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4.5-AirX",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4.5-Flash",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4.5-X",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4.5V",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4.6",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4.6V",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4.7",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4V",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4V-Flash",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-4V-Plus-0111",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-5",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-5-Turbo",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-5.1",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-5.2",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-5.3",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-5.3-D07",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-5.3-EV",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-5.3-Flash",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-5.3-Flash-D07",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-5.3-FlashX",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-5.3-FlashX-D07",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-ASR-2512",
+      "mode": "audio_transcription",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-CogView3-Flash",
+      "mode": "image_generation",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-Embedding-2",
+      "mode": "embedding",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-Embedding-3",
+      "mode": "embedding",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-Rerank",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-X-F",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-Z1-Air",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-Z1-AirX",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "GLM-Z1-Flash",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Hy4",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Hy4-Flash",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Kimi-K2.6",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Kimi-K2.7",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Kimi-K3",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Kimi-K3.1-Pro",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Kimi-K3.1-Pro-HighSpeed",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiMo-V2.6-Pro",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-H3",
+      "mode": "video_generation",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-Hailuo-02",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-I2V-01",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-I2V-01-Director",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-I2V-01-Live",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-M1-80k",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-M2",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-M2.5",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-M2.7",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-M3",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-M3.1-Flash",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-T2V-01",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-T2V-01-Director",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "MiniMax-Text-01",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "PaddleOCR-VL-0.9B",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "PaddleOCR-VL-1.5",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen-Long",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.5-122B-A10B",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.5-27B",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.5-35B-A3B",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.5-397B-A17B",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.5-Plus",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.6-27B",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.6-Flash",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.6-Plus",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.7-Max",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.7-Plus",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.8-27B",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.8-Flash",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen3.8-Max",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "Qwen4-Max",
+      "mode": "chat",
+      "owned_by": "openai"
+    },
+    {
+      "id": "WanX2.1-T2I-Plus",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    },
+    {
+      "id": "WanX2.1-T2I-Turbo",
+      "mode": "unspecified",
+      "owned_by": "openai"
+    }
+  ],
+  "provider": "Paratera",
+  "retrieved_at": "2026-12-02T09:15:54+00:00",
+  "schema_version": "molhands-model-catalog.v1"
+}

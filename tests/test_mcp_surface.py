@@ -33,6 +33,9 @@ def test_mcp_lists_and_calls_the_agent_tool_surface(
             "molhands_list_fragment_templates",
             "molhands_register_reference",
             "molhands_register_template",
+            "molhands_invert_atom_stereocenter",
+            "molhands_set_atom_stereocenter",
+            "molhands_clear_atom_stereocenter",
             "molhands_decompose_structure",
             "molhands_fuse_candidate_with_template",
             "molhands_search_fused_cores",
@@ -46,6 +49,32 @@ def test_mcp_lists_and_calls_the_agent_tool_surface(
         assert result.structured_content is not None
         assert result.structured_content["ready"] is True
         assert result.structured_content["profile"] == "general"
+    finally:
+        mcp_server._editor = None
+
+
+def test_mcp_stereocenter_round_trip(monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.setenv("MOLHANDS_STATE_DIR", str(tmp_path))
+    monkeypatch.setenv("MOLHANDS_PROFILE", "general")
+    mcp_server._editor = None
+    try:
+        parent = asyncio.run(
+            mcp_server.mcp.call_tool(
+                "molhands_register_reference",
+                {"smiles": "C[C@H](O)F", "label": "mcp:stereo"},
+            )
+        )
+        candidate_id = parent.structured_content["candidate_id"]
+        result = asyncio.run(
+            mcp_server.mcp.call_tool(
+                "molhands_invert_atom_stereocenter",
+                {"candidate_id": candidate_id, "atom_index": 1},
+            )
+        )
+        assert result.is_error is False
+        assert result.structured_content is not None
+        assert result.structured_content["canonical_smiles"] == "C[C@@H](O)F"
+        assert result.structured_content["provenance"]["after_cip"] == "S"
     finally:
         mcp_server._editor = None
 

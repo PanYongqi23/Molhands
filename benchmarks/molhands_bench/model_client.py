@@ -11,6 +11,7 @@ from typing import Any, ClassVar
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from .local_env import load_local_model_env
 from .models import ModelUsage
 
 
@@ -37,33 +38,65 @@ def _normalize_chat_url(base_url: str) -> str:
     return f"{value}/chat/completions"
 
 
+def _normalize_responses_url(base_url: str) -> str:
+    value = base_url.rstrip("/")
+    if value.endswith("/responses"):
+        return value
+    if value.endswith("/chat/completions"):
+        return value.removesuffix("/chat/completions") + "/responses"
+    return f"{value}/responses"
+
+
 def _extract_content(payload: Mapping[str, Any]) -> str:
     choices = payload.get("choices") or []
-    if not choices:
-        raise ModelClientError("response contains no choices")
-    message = choices[0].get("message") or {}
-    content = message.get("content")
-    if isinstance(content, str) and content.strip():
-        return content
-    if isinstance(content, list):
-        parts = [
-            str(part.get("text", ""))
-            for part in content
-            if isinstance(part, Mapping)
-            and part.get("type") in {"text", "output_text"}
-        ]
-        if parts:
-            return "".join(parts)
-    reasoning = message.get("reasoning_content")
-    if isinstance(reasoning, str) and reasoning.strip():
-        return reasoning
+    if choices:
+        message = choices[0].get("message") or {}
+        content = message.get("content")
+        if isinstance(content, str) and content.strip():
+            return content
+        if isinstance(content, list):
+            parts = [
+                str(part.get("text", ""))
+                for part in content
+                if isinstance(part, Mapping)
+                and part.get("type") in {"text", "output_text"}
+            ]
+            if parts:
+                return "".join(parts)
+        reasoning = message.get("reasoning_content")
+        if isinstance(reasoning, str) and reasoning.strip():
+            return reasoning
+
+    parts = []
+    for item in payload.get("output") or []:
+        if not isinstance(item, Mapping):
+            continue
+        for content in item.get("content") or []:
+            if (
+                isinstance(content, Mapping)
+                and content.get("type") in {"text", "output_text"}
+                and content.get("text")
+            ):
+                parts.append(str(content["text"]))
+    if parts:
+        return "".join(parts)
+    if isinstance(payload.get("output_text"), str) and payload["output_text"].strip():
+        return str(payload["output_text"])
     raise ModelClientError("response choice has no text content")
 
 
 def _extract_usage(payload: Mapping[str, Any]) -> ModelUsage:
     usage = payload.get("usage") or {}
-    prompt_details = usage.get("prompt_tokens_details") or {}
-    completion_details = usage.get("completion_tokens_details") or {}
+    prompt_details = (
+        usage.get("prompt_tokens_details")
+        or usage.get("input_tokens_details")
+        or {}
+    )
+    completion_details = (
+        usage.get("completion_tokens_details")
+        or usage.get("output_tokens_details")
+        or {}
+    )
     return ModelUsage(
         input_tokens=int(
             usage.get("prompt_tokens", usage.get("input_tokens", 0)) or 0
@@ -105,12 +138,17 @@ class OpenAICompatibleModelClient:
         max_attempts: int = 3,
         input_cost_per_million: float | None = None,
         output_cost_per_million: float | None = None,
+        extra_body: Mapping[str, Any] | None = None,
+        send_seed: bool = True,
+        wire_api: str = "chat_completions",
         sleep=time.sleep,
     ):
+        load_local_model_env()
         self.model = model
         self.base_url = (
             base_url
             or os.getenv("MOLHANDS_MODEL_BASE_URL")
+            or os.getenv("PARATERA_BASE_URL")
             or os.getenv("OPENAI_BASE_URL")
         )
         if not self.base_url:
@@ -118,7 +156,16 @@ class OpenAICompatibleModelClient:
                 "missing model endpoint; set MOLHANDS_MODEL_BASE_URL or "
                 "OPENAI_BASE_URL"
             )
-        self.chat_url = _normalize_chat_url(self.base_url)
+        if wire_api not in {"chat_completions", "responses"}:
+            raise ModelClientError(
+                "wire_api must be either 'chat_completions' or 'responses'"
+            )
+        self.wire_api = wire_api
+        self.chat_url = (
+            _normalize_responses_url(self.base_url)
+            if wire_api == "responses"
+            else _normalize_chat_url(self.base_url)
+        )
         self.api_key_env = api_key_env
         self.api_key = os.getenv(api_key_env)
         if not self.api_key:
@@ -137,6 +184,8 @@ class OpenAICompatibleModelClient:
         self.max_attempts = max(1, int(max_attempts))
         self.input_cost_per_million = input_cost_per_million
         self.output_cost_per_million = output_cost_per_million
+        self.extra_body = dict(extra_body or {})
+        self.send_seed = send_seed
         self.sleep = sleep
 
     def complete(
@@ -148,17 +197,29 @@ class OpenAICompatibleModelClient:
         seed: int | None = None,
         response_format: Mapping[str, Any] | None = None,
     ) -> ModelCompletion:
-        body: dict[str, Any] = {
-            "model": self.model,
-            "messages": [dict(message) for message in messages],
-            "max_tokens": max_tokens,
-            "temperature": temperature,
-            "stream": False,
-        }
-        if seed is not None:
+        if self.wire_api == "responses":
+            body: dict[str, Any] = {
+                "model": self.model,
+                "input": [dict(message) for message in messages],
+                "max_output_tokens": max_tokens,
+                "temperature": temperature,
+                "stream": False,
+            }
+            if response_format is not None:
+                body["text"] = {"format": dict(response_format)}
+        else:
+            body = {
+                "model": self.model,
+                "messages": [dict(message) for message in messages],
+                "max_tokens": max_tokens,
+                "temperature": temperature,
+                "stream": False,
+            }
+            if response_format is not None:
+                body["response_format"] = dict(response_format)
+        body.update(self.extra_body)
+        if seed is not None and self.send_seed:
             body["seed"] = seed
-        if response_format is not None:
-            body["response_format"] = dict(response_format)
 
         encoded = json.dumps(body, ensure_ascii=False).encode("utf-8")
         last_error: Exception | None = None
@@ -181,7 +242,10 @@ class OpenAICompatibleModelClient:
                 latency = time.perf_counter() - started
                 choices = payload.get("choices") or []
                 finish_reason = (
-                    choices[0].get("finish_reason") if choices else None
+                    choices[0].get("finish_reason")
+                    if choices
+                    else payload.get("status")
+                    or (payload.get("incomplete_details") or {}).get("reason")
                 )
                 return ModelCompletion(
                     response_id=(

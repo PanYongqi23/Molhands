@@ -22,6 +22,7 @@ class ValidationReport(BaseModel):
     total_atoms: int | None = None
     ring_count: int | None = None
     aromatic_ring_count: int | None = None
+    stereocenter_count: int | None = None
     formal_charge: int | None = None
     single_component: bool = False
     messages: list[str] = Field(default_factory=list)

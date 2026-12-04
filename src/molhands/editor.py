@@ -12,11 +12,14 @@ from .backends.crem_backend import CremBackend
 from .backends.molcano_backend import MolcanoBackend
 from .chemistry import (
     change_bond,
+    clear_atom_stereocenter,
     descriptor_summary,
+    invert_atom_stereocenter,
     molecule_diff,
     mutate_atom,
     rdkit_version,
     replace_substructure,
+    set_atom_stereocenter,
     structural_inventory,
     validate_smiles,
 )
@@ -197,9 +200,12 @@ class MolHands:
         parameters: dict[str, Any],
     ) -> list[CandidateRecord]:
         records: list[CandidateRecord] = []
+        invalid_messages: list[str] = []
+        duplicate_count = 0
         for smiles, provenance in generated:
             validation = validate_smiles(smiles)
             if not validation.valid:
+                invalid_messages.extend(validation.messages)
                 continue
             record = record_candidate(
                 canonical_smiles=validation.canonical_smiles or smiles,
@@ -213,11 +219,35 @@ class MolHands:
             try:
                 records.append(self.store.add(record))
             except DuplicateCandidateError:
+                duplicate_count += 1
                 continue
         if not records:
-            raise OperationFailedError(
+            details = []
+            if invalid_messages:
+                details.append(
+                    "validation rejected generated structures: "
+                    + "; ".join(dict.fromkeys(invalid_messages))
+                )
+            if duplicate_count:
+                details.append(
+                    f"{duplicate_count} generated structure(s) were duplicates"
+                )
+            message = (
                 "backend output contained no new, valid, non-duplicate candidate"
             )
+            if details:
+                message += "; " + "; ".join(details)
+            if operation == "replace_substructure":
+                replacement = parameters.get("new_fragment_smiles")
+                message += (
+                    f". new_fragment_smiles={replacement!r}; use a connected "
+                    "replacement fragment with valid attachment valence and no "
+                    "unpaired electrons. For a neutral element replacement, use "
+                    "the ordinary unbracketed SMILES symbol, for example N "
+                    "instead of [N] (a radical); use [NH2] only for an explicit "
+                    "amino fragment."
+                )
+            raise OperationFailedError(message)
         return records
 
     def mutate_fragment(
@@ -388,6 +418,71 @@ class MolHands:
             backend_version=rdkit_version(),
             parent_candidate_ids=[candidate_id],
             parameters={"atom_index": atom_index, "new_element": new_element},
+        )[0]
+
+    def invert_atom_stereocenter(
+        self,
+        candidate_id: str,
+        *,
+        atom_index: int,
+    ) -> CandidateRecord:
+        parent = self.store.get(candidate_id)
+        smiles, provenance = invert_atom_stereocenter(
+            parent.canonical_smiles,
+            atom_index,
+        )
+        return self._add_generated(
+            generated=[(smiles, provenance)],
+            operation="invert_atom_stereocenter",
+            backend="rdkit",
+            backend_version=rdkit_version(),
+            parent_candidate_ids=[candidate_id],
+            parameters={"atom_index": atom_index},
+        )[0]
+
+    def set_atom_stereocenter(
+        self,
+        candidate_id: str,
+        *,
+        atom_index: int,
+        configuration: str,
+    ) -> CandidateRecord:
+        parent = self.store.get(candidate_id)
+        smiles, provenance = set_atom_stereocenter(
+            parent.canonical_smiles,
+            atom_index,
+            configuration,
+        )
+        return self._add_generated(
+            generated=[(smiles, provenance)],
+            operation="set_atom_stereocenter",
+            backend="rdkit",
+            backend_version=rdkit_version(),
+            parent_candidate_ids=[candidate_id],
+            parameters={
+                "atom_index": atom_index,
+                "configuration": configuration.strip().upper(),
+            },
+        )[0]
+
+    def clear_atom_stereocenter(
+        self,
+        candidate_id: str,
+        *,
+        atom_index: int,
+    ) -> CandidateRecord:
+        parent = self.store.get(candidate_id)
+        smiles, provenance = clear_atom_stereocenter(
+            parent.canonical_smiles,
+            atom_index,
+        )
+        return self._add_generated(
+            generated=[(smiles, provenance)],
+            operation="clear_atom_stereocenter",
+            backend="rdkit",
+            backend_version=rdkit_version(),
+            parent_candidate_ids=[candidate_id],
+            parameters={"atom_index": atom_index},
         )[0]
 
     def change_bond(

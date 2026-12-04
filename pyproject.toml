@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "molhands"
-version = "0.2.4"
+version = "0.3.0a1"
 description = "Reliable molecular structure operations for AI agents"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,7 +16,8 @@ keywords = ["agents", "chemistry", "mcp", "molecule", "rdkit", "molcano"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",
-  "Operating System :: OS Independent",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
@@ -30,20 +31,38 @@ dependencies = [
 [project.optional-dependencies]
 crem = ["crem>=0.3.2,<0.4"]
 mcp = ["mcp>=2.3,<3"]
+report = [
+  "matplotlib>=3.9,<4",
+  "numpy>=1.26,<3",
+  "Pillow>=10,<14",
+  "pywin32>=311; sys_platform == 'win32'",
+  "python-docx>=1.1,<2",
+]
 full = [
   "crem>=0.3.2,<0.4",
   "mcp>=2.3,<3",
 ]
 dev = [
+  "build>=1.2,<2",
   "crem>=0.3.2,<0.4",
+  "matplotlib>=3.9,<4",
   "mcp>=2.3,<3",
+  "numpy>=1.26,<3",
+  "Pillow>=10,<14",
   "pytest>=8.4,<10",
+  "python-docx>=1.1,<2",
   "ruff>=0.12,<1",
 ]
 
 [project.scripts]
 molhands = "molhands.cli:main"
 molhands-mcp = "molhands.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/PanYongqi23/Molhands"
+Repository = "https://github.com/PanYongqi23/Molhands"
+Issues = "https://github.com/PanYongqi23/Molhands/issues"
+Documentation = "https://github.com/PanYongqi23/Molhands#project-documents"
 
 [tool.setuptools.packages.find]
 where = ["src"]

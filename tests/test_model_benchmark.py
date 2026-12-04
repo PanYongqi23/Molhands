@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import os
+import re
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
@@ -10,19 +12,55 @@ from benchmarks.molhands_bench.adapters import (
     CheckedSubmissionAdapter,
     FreeformSubmissionAdapter,
     MolHandsSubmissionAdapter,
+    RDKitCodeSubmissionAdapter,
+    RDKitMCPSubmissionAdapter,
     build_task_context,
 )
-from benchmarks.molhands_bench.model_client import ModelCompletion
+from benchmarks.molhands_bench.code_runner import execute as execute_rdkit_code
+from benchmarks.molhands_bench.holdout import verify_test_tasks
+from benchmarks.molhands_bench.local_env import load_local_model_env
+from benchmarks.molhands_bench.model_client import (
+    ModelCompletion,
+    OpenAICompatibleModelClient,
+)
 from benchmarks.molhands_bench.model_experiment import (
+    aggregate_model_suite,
     replay_results,
     run_model_experiment,
+    task_set_sha256,
 )
 from benchmarks.molhands_bench.models import (
     ModelUsage,
     OracleSpec,
     Task,
 )
-from benchmarks.molhands_bench.tasks import DEFAULT_TASK_PATH, load_tasks
+from benchmarks.molhands_bench.oracles import evaluate_submission
+from benchmarks.molhands_bench.ring_fusion import (
+    DEFAULT_RING_FUSION_LOCK_PATH,
+    DEFAULT_RING_FUSION_TASK_PATH,
+    verify_ring_fusion_tasks,
+)
+from benchmarks.molhands_bench.runner import _load_model_profiles, run_baseline
+from benchmarks.molhands_bench.tasks import (
+    DEFAULT_TASK_PATH,
+    DEFAULT_TEST_LOCK_PATH,
+    DEFAULT_TEST_TASK_PATH,
+    load_tasks,
+)
+
+
+class _FakeHTTPResponse:
+    def __init__(self, payload: dict[str, Any]):
+        self.payload = payload
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+    def read(self) -> bytes:
+        return json.dumps(self.payload).encode("utf-8")
 
 
 def _task(*, require_rejection: bool = False) -> Task:
@@ -140,6 +178,118 @@ class FixedActionClient(ScriptedClient):
         return super().complete(messages, **kwargs)
 
 
+class FixedCodeClient(ScriptedClient):
+    def complete(self, messages, **kwargs):
+        context_message = next(
+            message
+            for message in messages
+            if message.get("role") == "user"
+            and str(message.get("content", "")).startswith("{")
+        )
+        context = json.loads(str(context_message["content"]))
+        parent = context["parents"][0]["canonical_smiles"]
+        code = (
+            "from rdkit import Chem\n"
+            f"molecule = Chem.MolFromSmiles({parent!r})\n"
+            "molecule.GetAtomWithIdx(0).SetAtomicNum(7)\n"
+            "result_smiles = Chem.MolToSmiles(molecule)\n"
+        )
+        self.responses = [
+            json.dumps({"code": code, "claimed_change": "C to N"})
+        ]
+        return super().complete(messages, **kwargs)
+
+
+class FixedGenericToolClient(ScriptedClient):
+    def complete(self, messages, **kwargs):
+        context_message = next(
+            message
+            for message in messages
+            if message.get("role") == "user"
+            and str(message.get("content", "")).startswith("{")
+        )
+        context = json.loads(str(context_message["content"]))
+        self.responses = [
+            json.dumps(
+                {
+                    "action": "rdkit_mutate_atom",
+                    "arguments": {
+                        "molecule_id": context["parents"][0]["molecule_id"],
+                        "atom_index": 0,
+                        "new_element": "N",
+                    },
+                }
+            )
+        ]
+        return super().complete(messages, **kwargs)
+
+
+class QwenStyleReplacementClient(ScriptedClient):
+    """Replay Qwen's observed bracketed-fragment error, then use the feedback."""
+
+    def __init__(self, task: Task):
+        super().__init__([])
+        match = re.search(
+            r"匹配 (.+?) 的子结构替换为 (.+?)，保持",
+            task.instruction,
+        )
+        assert match is not None
+        self.old_smarts = match.group(1)
+        self.replacement = match.group(2)
+
+    def complete(self, messages, **kwargs):
+        context_message = next(
+            message
+            for message in messages
+            if message.get("role") == "user"
+            and str(message.get("content", "")).startswith("{")
+        )
+        context = json.loads(str(context_message["content"]))
+        feedback = "\n".join(
+            str(message.get("content", ""))
+            for message in messages
+            if message.get("role") == "user"
+            and not str(message.get("content", "")).startswith("{")
+        )
+        if "new_fragment_smiles=" in feedback and "ordinary unbracketed" in feedback:
+            fragment = self.replacement
+        elif self.replacement in {"F", "Cl"}:
+            fragment = f"[{self.replacement}-]"
+        else:
+            fragment = f"[{self.replacement}]"
+        self.responses = [
+            json.dumps(
+                {
+                    "action": "replace_substructure",
+                    "arguments": {
+                        "candidate_id": context["parents"][0]["candidate_id"],
+                        "old_smarts": self.old_smarts,
+                        "new_fragment_smiles": fragment,
+                        "replace_all": False,
+                    },
+                }
+            )
+        ]
+        return super().complete(messages, **kwargs)
+
+
+class ModelAuthoredSmilesClient(ScriptedClient):
+    def __init__(self, smiles: str):
+        super().__init__([])
+        self.smiles = smiles
+
+    def complete(self, messages, **kwargs):
+        self.responses = [
+            json.dumps(
+                {
+                    "action": "rdkit_apply_smiles",
+                    "arguments": {"smiles": self.smiles},
+                }
+            )
+        ]
+        return super().complete(messages, **kwargs)
+
+
 def _context(client: ScriptedClient, tmp_path: Path) -> AdapterContext:
     return AdapterContext(client=client, state_dir=tmp_path, seed=17)
 
@@ -163,6 +313,33 @@ def test_model_context_excludes_oracle_and_hidden_operation_arguments(
         assert context["parents"][0]["candidate_id"]
     finally:
         temporary.cleanup()
+
+
+def test_molhands_operation_contract_teaches_safe_replacement_arguments(
+    tmp_path: Path,
+) -> None:
+    task = _task()
+    client = FixedActionClient([])
+    context, _editor, temporary = build_task_context(
+        task,
+        include_templates=False,
+        include_operations=True,
+    )
+    try:
+        replacement = context["operations"]["replace_substructure"]
+        assert "unbracketed" in replacement["new_fragment_smiles"]
+        assert "[N] is a radical" in replacement["new_fragment_smiles"]
+        assert "default false" in replacement["replace_all"]
+    finally:
+        temporary.cleanup()
+
+    result = MolHandsSubmissionAdapter().submit(
+        _task(),
+        _context(client, tmp_path),
+    )
+    system_message = result.calls[0].request_messages[0]["content"]
+    assert "ordinary unbracketed SMILES symbol" in system_message
+    assert "replace_all=false" in system_message
 
 
 def test_freeform_adapter_returns_a_scored_structure(tmp_path: Path) -> None:
@@ -252,6 +429,35 @@ def test_molhands_adapter_records_recovery_after_tool_error(
     assert result.tool_traces[1].status == "candidate"
 
 
+def test_rdkit_code_adapter_executes_in_an_isolated_runner(
+    tmp_path: Path,
+) -> None:
+    result = RDKitCodeSubmissionAdapter().submit(
+        _task(),
+        _context(FixedCodeClient([]), tmp_path),
+    )
+    assert result.submission.structures == ["c1ccncc1"]
+    assert result.tool_traces[0].action == "rdkit_code"
+
+
+def test_code_runner_blocks_non_rdkit_imports() -> None:
+    result = execute_rdkit_code("import os\nresult_smiles = 'C'")
+    assert result["ok"] is False
+    assert result["error_type"] == "CodePolicyError"
+
+
+def test_generic_rdkit_mcp_adapter_constructs_a_structure(
+    tmp_path: Path,
+) -> None:
+    result = RDKitMCPSubmissionAdapter().submit(
+        _task(),
+        _context(FixedGenericToolClient([]), tmp_path),
+    )
+    assert result.submission.structures == ["c1ccncc1"]
+    assert result.tool_traces[0].action == "rdkit_mutate_atom"
+    assert result.tool_traces[0].candidate_ids == []
+
+
 def test_replay_rescores_saved_submissions_without_model_calls(
     tmp_path: Path,
 ) -> None:
@@ -297,3 +503,291 @@ def test_stratified_smoke_selection_covers_distinct_families() -> None:
     selected = select_stratified_tasks(tasks, 5)
     assert len(selected) == 5
     assert len({task.family for task in selected}) == 5
+
+
+def test_gpt_profile_resolves_endpoint_without_storing_it(
+    monkeypatch,
+) -> None:
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://example.invalid/v1")
+    profile = (
+        Path(__file__).resolve().parents[1]
+        / "benchmarks"
+        / "gpt_model_profiles.json"
+    )
+    base_url, api_key_env, models = _load_model_profiles(profile)
+    assert base_url == "https://example.invalid/v1"
+    assert api_key_env == "OPENAI_API_KEY"
+    assert {item["model"] for item in models} == {"gpt-5.5", "gpt-5.6-luna"}
+    assert "example.invalid" not in profile.read_text(encoding="utf-8")
+
+
+def test_heldout_real_molecule_split_is_frozen_and_covers_all_domains() -> None:
+    audit = verify_test_tasks(
+        DEFAULT_TEST_TASK_PATH,
+        lock_path=DEFAULT_TEST_LOCK_PATH,
+    )
+    assert audit["task_count"] == 28
+    assert set(audit["domains"]) == {
+        "electrolyte",
+        "lipid",
+        "natural_product",
+        "nfa",
+        "peptide",
+        "sugar",
+        "tadf",
+    }
+    assert audit["max_heavy_atoms"] >= 100
+    assert task_set_sha256(load_tasks(DEFAULT_TEST_TASK_PATH)) == (
+        "07c63b56b36136289e21a8d8b61e69f76455199f695915a70a3d203ccf4d7cc8"
+    )
+
+
+def test_interface_fix_recovers_qwen_failure_mode_on_calibration_replacements(
+    tmp_path: Path,
+) -> None:
+    calibration = (
+        Path(__file__).resolve().parents[1]
+        / "benchmarks"
+        / "molhands_bench"
+        / "data"
+        / "calibration_real_molecules_20261202.jsonl"
+    )
+    tasks = [
+        task
+        for task in load_tasks(calibration)
+        if task.family == "substructure_replace"
+    ]
+    assert len(tasks) == 7
+
+    recovered = 0
+    for index, task in enumerate(tasks):
+        client = QwenStyleReplacementClient(task)
+        result = MolHandsSubmissionAdapter().submit(
+            task,
+            _context(client, tmp_path / f"calibration-{index}"),
+        )
+        evaluation = evaluate_submission(
+            task,
+            result.submission,
+            baseline="qwen-style-calibration",
+        )
+        assert evaluation.semantic_success is True
+        assert result.metadata["semantic_corrections"] == 1
+        assert result.tool_traces[0].status == "error"
+        assert "ordinary unbracketed" in str(result.tool_traces[0].message)
+        recovered += 1
+
+    assert recovered == 7
+
+
+def test_ring_fusion_holdout_is_frozen_and_directly_executable(
+    tmp_path: Path,
+) -> None:
+    audit = verify_ring_fusion_tasks(
+        DEFAULT_RING_FUSION_TASK_PATH,
+        lock_path=DEFAULT_RING_FUSION_LOCK_PATH,
+    )
+    assert audit["task_count"] == 12
+    assert audit["families"] == {"fused_ring": 12}
+    assert audit["edge_kinds"] == {"c-c": 7, "c-n": 3, "n-n": 2}
+
+    tasks = load_tasks(DEFAULT_RING_FUSION_TASK_PATH)
+    direct = run_baseline(tasks, "molhands_direct")
+    assert all(result.semantic_success for result in direct)
+
+    for index, task in enumerate(tasks):
+        client = ModelAuthoredSmilesClient(task.oracle.expected_smiles[0])
+        result = RDKitMCPSubmissionAdapter().submit(
+            task,
+            _context(client, tmp_path / f"generic-fusion-{index}"),
+        )
+        evaluation = evaluate_submission(
+            task,
+            result.submission,
+            baseline="generic-mcp-model-authored-smiles",
+        )
+        assert evaluation.semantic_success is True
+        assert result.tool_traces[0].action == "rdkit_apply_smiles"
+
+
+def test_suite_aggregation_pools_seeds_and_reports_domains(
+    tmp_path: Path,
+) -> None:
+    task = load_tasks(DEFAULT_TEST_TASK_PATH)[0]
+    client = FixedActionClient([])
+    run = run_model_experiment(
+        [task],
+        client=client,
+        arms=["molhands"],
+        output=tmp_path / "run-0",
+        seed=0,
+    )
+    aggregate = aggregate_model_suite(
+        [run],
+        tasks=[task],
+        models=[client.model],
+        seeds=[0],
+        arms=["molhands"],
+        model_costs={client.model: (1.0, 2.0)},
+    )
+    summary = aggregate["aggregates"][client.model]["molhands"]
+    assert summary["total"] == 1
+    assert summary["success"] in {0, 1}
+    assert summary["by_domain"]
+    assert summary["estimated_cost"] is not None
+    assert summary["estimated_cost"] > 0
+    assert aggregate["task_families"] == {"atom_edit": 1}
+
+
+def test_model_client_merges_provider_specific_request_body(
+    monkeypatch,
+) -> None:
+    monkeypatch.setenv("TEST_MODEL_KEY", "not-a-secret")
+    captured: dict[str, Any] = {}
+
+    def fake_urlopen(request, timeout):
+        del timeout
+        captured.update(json.loads(request.data.decode("utf-8")))
+        return _FakeHTTPResponse(
+            {
+                "id": "fake-response",
+                "choices": [
+                    {
+                        "message": {"content": '{"ok":true}'},
+                        "finish_reason": "stop",
+                    }
+                ],
+                "usage": {"prompt_tokens": 2, "completion_tokens": 1},
+            }
+        )
+
+    monkeypatch.setattr(
+        "benchmarks.molhands_bench.model_client.urlopen",
+        fake_urlopen,
+    )
+    client = OpenAICompatibleModelClient(
+        model="test-model",
+        base_url="https://example.invalid/v1",
+        api_key_env="TEST_MODEL_KEY",
+        fallback_api_key_envs=(),
+        extra_body={"enable_thinking": False},
+        send_seed=False,
+    )
+    client.complete(
+        [{"role": "user", "content": "test"}],
+        seed=7,
+    )
+    assert captured["enable_thinking"] is False
+    assert "seed" not in captured
+
+
+def test_model_client_supports_responses_wire_api(monkeypatch) -> None:
+    monkeypatch.setenv("TEST_MODEL_KEY", "not-a-secret")
+    captured: dict[str, Any] = {}
+
+    def fake_urlopen(request, timeout):
+        del timeout
+        captured["url"] = request.full_url
+        captured.update(json.loads(request.data.decode("utf-8")))
+        return _FakeHTTPResponse(
+            {
+                "id": "resp-test",
+                "status": "completed",
+                "output": [
+                    {
+                        "type": "message",
+                        "content": [
+                            {
+                                "type": "output_text",
+                                "text": '{"ok":true}',
+                            }
+                        ],
+                    }
+                ],
+                "usage": {
+                    "input_tokens": 20,
+                    "output_tokens": 7,
+                    "input_tokens_details": {"cached_tokens": 5},
+                },
+            }
+        )
+
+    monkeypatch.setattr(
+        "benchmarks.molhands_bench.model_client.urlopen",
+        fake_urlopen,
+    )
+    client = OpenAICompatibleModelClient(
+        model="test-model",
+        base_url="https://example.invalid/codex",
+        api_key_env="TEST_MODEL_KEY",
+        fallback_api_key_envs=(),
+        send_seed=False,
+        wire_api="responses",
+    )
+    completion = client.complete(
+        [{"role": "user", "content": "test"}],
+        response_format={"type": "json_object"},
+    )
+    assert captured["url"] == "https://example.invalid/codex/responses"
+    assert captured["input"] == [{"role": "user", "content": "test"}]
+    assert captured["text"] == {"format": {"type": "json_object"}}
+    assert "messages" not in captured
+    assert completion.content == '{"ok":true}'
+    assert completion.response_id == "resp-test"
+    assert completion.usage.input_tokens == 20
+    assert completion.usage.cached_tokens == 5
+
+
+def test_local_model_env_supports_secret_files_without_data_in_results(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    secret = tmp_path / "paratera.txt"
+    secret.write_text("local-secret\n", encoding="utf-8")
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "PARATERA_API_KEY_FILE=paratera.txt\n"
+        "PARATERA_BASE_URL=https://llmapi.paratera.com/v1\n",
+        encoding="utf-8",
+    )
+    monkeypatch.delenv("PARATERA_API_KEY", raising=False)
+    monkeypatch.delenv("PARATERA_BASE_URL", raising=False)
+
+    loaded = load_local_model_env(env_file)
+    assert loaded == ["PARATERA_BASE_URL", "PARATERA_API_KEY"]
+    assert os.getenv("PARATERA_API_KEY") == "local-secret"
+    assert "local-secret" not in " ".join(loaded)
+
+
+def test_paratera_base_url_is_a_client_fallback(monkeypatch) -> None:
+    monkeypatch.setenv("TEST_MODEL_KEY", "not-a-secret")
+    monkeypatch.setenv(
+        "PARATERA_BASE_URL",
+        "https://llmapi.paratera.com/v1",
+    )
+    client = OpenAICompatibleModelClient(
+        model="Qwen3.8-Flash",
+        api_key_env="TEST_MODEL_KEY",
+        fallback_api_key_envs=(),
+    )
+    assert client.chat_url == "https://llmapi.paratera.com/v1/chat/completions"
+
+
+def test_paratera_catalog_snapshot_contains_chat_model_families() -> None:
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "benchmarks"
+        / "paratera_models_20261202.json"
+    )
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    model_ids = {model["id"] for model in payload["models"]}
+    assert payload["model_count"] == len(model_ids) == 93
+    assert payload["mode_counts"]["chat"] == 68
+    assert {
+        "Qwen3.8-Flash",
+        "Qwen3.8-Max",
+        "DeepSeek-V4.1-Flash",
+        "Kimi-K3.1-Pro",
+        "MiniMax-M3",
+        "GLM-5.3",
+    } <= model_ids

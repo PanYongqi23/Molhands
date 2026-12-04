@@ -1,0 +1,23 @@
+{
+  "schema_version": "molhands-release-image.v1",
+  "output": "art/molecular-graph-resolution.png",
+  "sha256": "54305518e0a687ec85775ef389bc509817e1be4edc7b4eb5f4d314aafd2e4ca3",
+  "created_at": "2026-12-04T10:01:18+08:00",
+  "generator": {
+    "framework": "ComfyUI",
+    "model": "Qwen-Image-2.1",
+    "unet": "qwen-image-2.1-Q8_0.gguf",
+    "text_encoder": "Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+    "vae": "qwen_image_2.1_vae_bf16.safetensors"
+  },
+  "parameters": {
+    "width": 1536,
+    "height": 1024,
+    "steps": 25,
+    "cfg": 1.0,
+    "seed": 4301
+  },
+  "prompt": "A refined editorial scientific cover illustration, semi-abstract and precise: on the left a cloud of tangled translucent molecular strands and ambiguous graph fragments; on the right the same motif resolves into a clean, connected molecular graph with luminous verification nodes and crisp geometric bonds. A subtle procedural lattice and provenance trail connects both halves. Ivory paper background, deep teal structure lines, muted jade glass, restrained saffron-gold verification accents, soft cyan depth. Wide horizontal composition with generous negative space at the top, premium science-journal aesthetic, clean vector-like 3D depth, no people, no literal hands, no readable text, no letters, no logos, no watermark.",
+  "negative_prompt": "text, letters, numbers, words, logo, watermark, human hands, faces, busy clutter, neon cyberpunk, purple galaxy, distorted chemistry, low quality, blurry, cropped",
+  "role": "Editorial concept artwork; not a data figure, validated structure, or scientific result."
+}

@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.smi text eol=lf
+*.svg text eol=lf -whitespace
+reports/*.html text eol=lf -whitespace

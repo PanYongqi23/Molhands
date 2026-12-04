@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-12-02T08:16:39+00:00",
+  "domains": {
+    "electrolyte": 4,
+    "lipid": 4,
+    "natural_product": 4,
+    "nfa": 4,
+    "peptide": 4,
+    "sugar": 4,
+    "tadf": 4
+  },
+  "families": {
+    "atom_edit": 7,
+    "bond_edit": 7,
+    "reject": 7,
+    "substructure_replace": 7
+  },
+  "max_heavy_atoms": 130,
+  "schema_version": "molhands-heldout-lock.v1",
+  "sha256": "82bb8fb7504b25b6f9822270eec073f7c344c04fae3694673ad6e7f8d166373c",
+  "task_count": 28,
+  "task_file": "test_tasks.jsonl"
+}

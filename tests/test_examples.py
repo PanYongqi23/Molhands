@@ -61,3 +61,16 @@ def test_rejected_example_fails_closed_with_a_chemically_specific_error() -> Non
     assert payload["rejected"] is True
     assert payload["error_type"] == "InvalidStructureError"
     assert "not bonded" in payload["message"]
+
+
+def test_multistep_stereo_example_preserves_lineage_and_stereo_diff() -> None:
+    payload = _run_example("05_multistep_stereo.py")
+    assert payload["step_1"]["before_cip"] == "R"
+    assert payload["step_1"]["after_cip"] == "S"
+    assert payload["step_1"]["candidate_id"] != payload["parent"]["candidate_id"]
+    assert payload["step_2"]["candidate_id"] != payload["step_1"]["candidate_id"]
+    assert payload["final_diff"]["stereo_changed"] is True
+    assert "R" in payload["final_diff"]["stereo_changes"]["parent_atom_centers"].values()
+    assert "S" in payload["final_diff"]["stereo_changes"]["child_atom_centers"].values()
+    assert payload["final_diff"]["added_atoms"] == {"Cl": 1}
+    assert payload["final_diff"]["removed_atoms"] == {"F": 1}

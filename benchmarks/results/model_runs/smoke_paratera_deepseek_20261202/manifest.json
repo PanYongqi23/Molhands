@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "freeform",
+    "checked",
+    "rdkit_code",
+    "rdkit_mcp",
+    "molhands"
+  ],
+  "created_at": "2026-12-02T08:15:11+00:00",
+  "max_semantic_corrections": 2,
+  "max_tokens": 1200,
+  "model": "DeepSeek-V4.1-Flash",
+  "network_retries": 3,
+  "prompt_version": "molhands-edit-model-v1.3",
+  "schema_version": "molhands-model-run-manifest.v1",
+  "seed": 0,
+  "task_count": 1,
+  "task_ids": [
+    "atom-benzene-c-to-n"
+  ],
+  "task_set_sha256": "04858c940473cf4e92cebfd5ca71e72fc5fbd308797a8dc1fd1986d5d8916475",
+  "temperature": 0.0,
+  "workers": 5
+}

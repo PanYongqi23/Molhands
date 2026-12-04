@@ -1,0 +1,896 @@
+{
+  "baselines": [
+    "parent",
+    "oracle",
+    "shuffled",
+    "invalid",
+    "molhands_direct"
+  ],
+  "created_at": "2026-12-03T01:58:47+00:00",
+  "results": [
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-benzene-two-nitrogens"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccccc1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-benzene-three-nitrogens"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "Cc1ccccc1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-toluene-substituent-to-phenol"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCO"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-ethanol-to-fluoroethane"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCN"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-ethylamine-to-chloroethane"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C[C@H](O)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-r-invert-then-chlorinate"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C[C@@H](O)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-s-set-r-then-chlorinate"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C[C@H](O)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-r-clear-then-thio"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C[C@H](O)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-r-set-s-clear-chlorinate"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C[C@H](O)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-r-invert-then-thio"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C[C@H](O)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-r-invert-then-fluorine-to-chlorine"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C[C@@H](N)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-amino-invert-chlorinate"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C[C@@H](N)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-amino-clear-oxygen-chlorinate"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccncc1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-pyridine-two-nitrogens"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccncc1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-pyridine-three-nitrogens"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cnccn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-benzene-two-nitrogens"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cnncn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-benzene-three-nitrogens"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "Oc1ccccc1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-toluene-substituent-to-phenol"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCF"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-ethanol-to-fluoroethane"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCCl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-ethylamine-to-chloroethane"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "C[C@@H](O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-r-invert-then-chlorinate"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "C[C@H](O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-s-set-r-then-chlorinate"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CC(F)S"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-r-clear-then-thio"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CC(O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-r-set-s-clear-chlorinate"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "C[C@H](F)S"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-r-invert-then-thio"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "C[C@@H](O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-r-invert-then-fluorine-to-chlorine"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "C[C@H](N)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-amino-invert-chlorinate"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CC(O)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-amino-clear-oxygen-chlorinate"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1cnncn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-pyridine-two-nitrogens"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1nncnn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-pyridine-three-nitrogens"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cnncn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-benzene-two-nitrogens"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "Oc1ccccc1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-benzene-three-nitrogens"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCF"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-toluene-substituent-to-phenol"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCCl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-ethanol-to-fluoroethane"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C[C@@H](O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-ethylamine-to-chloroethane"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C[C@H](O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-r-invert-then-chlorinate"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CC(F)S"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-s-set-r-then-chlorinate"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CC(O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-r-clear-then-thio"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C[C@H](F)S"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-r-set-s-clear-chlorinate"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C[C@@H](O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-r-invert-then-thio"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C[C@H](N)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-r-invert-then-fluorine-to-chlorine"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CC(O)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-amino-invert-chlorinate"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cnncn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-chiral-amino-clear-oxygen-chlorinate"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1nncnn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-pyridine-two-nitrogens"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1cnccn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "multistep-pyridine-three-nitrogens"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-benzene-two-nitrogens"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-benzene-three-nitrogens"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-toluene-substituent-to-phenol"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-ethanol-to-fluoroethane"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-ethylamine-to-chloroethane"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-chiral-r-invert-then-chlorinate"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-chiral-s-set-r-then-chlorinate"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-chiral-r-clear-then-thio"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-chiral-r-set-s-clear-chlorinate"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-chiral-r-invert-then-thio"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-chiral-r-invert-then-fluorine-to-chlorine"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-chiral-amino-invert-chlorinate"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-chiral-amino-clear-oxygen-chlorinate"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-pyridine-two-nitrogens"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "multistep",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "multistep-pyridine-three-nitrogens"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1cnccn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-benzene-two-nitrogens"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1cnncn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-benzene-three-nitrogens"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "Oc1ccccc1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-toluene-substituent-to-phenol"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCF"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-ethanol-to-fluoroethane"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCCl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-ethylamine-to-chloroethane"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "C[C@@H](O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-r-invert-then-chlorinate"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "C[C@H](O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-s-set-r-then-chlorinate"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CC(F)S"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-r-clear-then-thio"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CC(O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-r-set-s-clear-chlorinate"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "C[C@H](F)S"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-r-invert-then-thio"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "C[C@@H](O)Cl"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-r-invert-then-fluorine-to-chlorine"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "C[C@H](N)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-amino-invert-chlorinate"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CC(O)F"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-chiral-amino-clear-oxygen-chlorinate"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1cnncn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-pyridine-two-nitrogens"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1nncnn1"
+      ],
+      "detail": null,
+      "family": "multistep",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "multistep-pyridine-three-nitrogens"
+    }
+  ],
+  "schema_version": "molhands-edit-results.v1",
+  "summaries": {
+    "invalid": {
+      "by_family": {
+        "multistep": {
+          "status": {
+            "invalid": 15
+          },
+          "success": 0,
+          "total": 15
+        }
+      },
+      "status": {
+        "invalid": 15
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 15
+    },
+    "molhands_direct": {
+      "by_family": {
+        "multistep": {
+          "status": {
+            "success": 15
+          },
+          "success": 15,
+          "total": 15
+        }
+      },
+      "status": {
+        "success": 15
+      },
+      "success": 15,
+      "success_rate": 1.0,
+      "total": 15
+    },
+    "oracle": {
+      "by_family": {
+        "multistep": {
+          "status": {
+            "success": 15
+          },
+          "success": 15,
+          "total": 15
+        }
+      },
+      "status": {
+        "success": 15
+      },
+      "success": 15,
+      "success_rate": 1.0,
+      "total": 15
+    },
+    "parent": {
+      "by_family": {
+        "multistep": {
+          "status": {
+            "valid_but_wrong": 15
+          },
+          "success": 0,
+          "total": 15
+        }
+      },
+      "status": {
+        "valid_but_wrong": 15
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 15
+    },
+    "shuffled": {
+      "by_family": {
+        "multistep": {
+          "status": {
+            "valid_but_wrong": 15
+          },
+          "success": 0,
+          "total": 15
+        }
+      },
+      "status": {
+        "valid_but_wrong": 15
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 15
+    }
+  },
+  "task_count": 15
+}

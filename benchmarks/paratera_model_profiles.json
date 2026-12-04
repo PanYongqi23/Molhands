@@ -1,0 +1,35 @@
+{
+  "schema_version": "molhands-model-profiles.v1",
+  "base_url": "https://llmapi.paratera.com/v1",
+  "api_key_env": "PARATERA_API_KEY",
+  "catalog_file": "paratera_models_20261202.json",
+  "models": [
+    {
+      "model": "DeepSeek-V4.1-Flash",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "input_cost_per_million": 1.0,
+      "output_cost_per_million": 2.0,
+      "send_seed": true
+    },
+    {
+      "model": "Qwen3.8-Flash",
+      "extra_body": {
+        "enable_thinking": false
+      },
+      "input_cost_per_million": 1.0,
+      "output_cost_per_million": 2.0,
+      "send_seed": true
+    },
+    {
+      "model": "GLM-4-FlashX",
+      "extra_body": {},
+      "input_cost_per_million": 0.1,
+      "output_cost_per_million": 0.1,
+      "send_seed": true
+    }
+  ]
+}

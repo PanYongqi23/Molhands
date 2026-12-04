@@ -40,6 +40,10 @@ Agent
    atom-map junction notation.
 10. Combinatorial fused-core search is bounded by ring count, heavy-atom count,
     beam width, expansion count, and result count.
+11. Multistep work is a chain of ordinary typed operations; each later step
+    consumes the candidate ID returned by the preceding step.
+12. Tetrahedral stereochemistry is edited explicitly and appears in candidate
+    identity, inspection, and comparison output.
 
 ## Storage
 
@@ -84,6 +88,11 @@ oracle-isolated context builder
         |
         +-- checked adapter --> final SMILES + generic corrections
         |
+      +-- rdkit_code adapter --> restricted RDKit subprocess
+      |
+      +-- rdkit_mcp adapter --> generic MCP tools
+                                    + model-authored SMILES validation
+      |
         `-- MolHands adapter --> typed operation --> MolHands core
                                       |
                                       v
@@ -105,14 +114,44 @@ Evaluation invariants:
 3. Each model, arm, and task records prompt version, seed, temperature, token
    usage, latency, raw response, and evaluation status.
 4. Replay re-scores saved submissions without calling a model.
-5. Development-split results are evidence for continued work, not a frozen
-   hidden-test claim.
+5. Development-split results are evidence for continued work. The separately
+   frozen local-edit and ring-fusion holdouts each carry their own file hash and
+   lock metadata.
+
+Model transport supports both OpenAI-compatible Chat Completions and Responses
+wire protocols. `--wire-api responses` maps messages to the Responses `input`,
+uses `max_output_tokens`, and reads `output_text` content plus
+`input_tokens_details`/`output_tokens_details`. This keeps the submission
+adapters and oracle independent from whether a provider exposes
+`/chat/completions` or `/responses`.
+
+The application suite is a presentation and evaluation consumer of the same
+core:
+
+```text
+frozen source tasks
+        |
+        v
+12 application-context tasks (4 x P0/P1/P2)
+        |
+        +-- freeform / rdkit_mcp / molhands
+        |
+        v
+paired scores + raw traces
+        |
+        +-- comparison chart
+        +-- static HTML/SVG/PNG showcase
+```
+
+Application wrappers never replace or relax the underlying task oracle.
+Generated material candidates remain drafts until batch commit, and downstream
+property or synthesis claims belong outside MolHands.
 
 See [EVALUATION.md](EVALUATION.md) for the protocol and current results.
 
 ## Distribution
 
-Version 0.2.4 ships as one repository and one Python distribution:
+Version 0.3.0a1 ships as one repository and one Python distribution:
 
 ```text
 molhands package   Python core and backend adapters
@@ -120,6 +159,8 @@ molhands-mcp       console entry point, installed through the `mcp` extra
 molhands           minimal administrative/debug console entry point
 skills/molhands    companion Agent Skill distributed beside the package
 benchmarks         deterministic baselines and model-evaluation assets
+examples/applications  P0-P2 showcase generator
+docs/assets/application_scenarios  generated publishable figures
 ```
 
 This keeps installation and versioning simple. The MCP server remains a thin

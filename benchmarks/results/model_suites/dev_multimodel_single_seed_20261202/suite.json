@@ -1,0 +1,761 @@
+{
+  "aggregates": {
+    "DeepSeek-V4.1-Flash": {
+      "checked": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 5,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 3,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 0,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 1,
+            "total": 6
+          },
+          "reject": {
+            "success": 0,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 10,
+            "total": 10
+          }
+        },
+        "call_count": 61,
+        "correction_runs": 2,
+        "estimated_cost": 0.06534,
+        "input_tokens": 57986,
+        "output_tokens": 3677,
+        "runs": 1,
+        "seed_mean_success_rate": 0.3275862068965517,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 24,
+          "rejection_mismatch": 10,
+          "success": 19,
+          "valid_but_wrong": 5
+        },
+        "success": 19,
+        "success_rate": 0.3275862068965517,
+        "total": 58,
+        "total_tokens": 61663
+      },
+      "freeform": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 5,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 3,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 0,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 2,
+            "total": 6
+          },
+          "reject": {
+            "success": 0,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 10,
+            "total": 10
+          }
+        },
+        "call_count": 58,
+        "correction_runs": 0,
+        "estimated_cost": 0.06008,
+        "input_tokens": 53094,
+        "output_tokens": 3493,
+        "runs": 1,
+        "seed_mean_success_rate": 0.3448275862068966,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 20,
+          "rejection_mismatch": 10,
+          "success": 20,
+          "valid_but_wrong": 8
+        },
+        "success": 20,
+        "success_rate": 0.3448275862068966,
+        "total": 58,
+        "total_tokens": 56587
+      },
+      "molhands": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 12,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 6,
+            "total": 6
+          },
+          "reject": {
+            "success": 10,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 10,
+            "total": 10
+          }
+        },
+        "call_count": 69,
+        "correction_runs": 10,
+        "estimated_cost": 0.107705,
+        "input_tokens": 100465,
+        "output_tokens": 3620,
+        "runs": 1,
+        "seed_mean_success_rate": 1.0,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "success": 58
+        },
+        "success": 58,
+        "success_rate": 1.0,
+        "total": 58,
+        "total_tokens": 104085
+      },
+      "rdkit_code": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 5,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 3,
+            "total": 6
+          },
+          "reject": {
+            "success": 0,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 10,
+            "total": 10
+          }
+        },
+        "call_count": 64,
+        "correction_runs": 3,
+        "estimated_cost": 0.084638,
+        "input_tokens": 56076,
+        "output_tokens": 14281,
+        "runs": 1,
+        "seed_mean_success_rate": 0.6551724137931034,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 1,
+          "rejection_mismatch": 10,
+          "success": 38,
+          "valid_but_wrong": 9
+        },
+        "success": 38,
+        "success_rate": 0.6551724137931034,
+        "total": 58,
+        "total_tokens": 70357
+      },
+      "rdkit_mcp": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 0,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 0,
+            "total": 6
+          },
+          "reject": {
+            "success": 6,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 10,
+            "total": 10
+          }
+        },
+        "call_count": 96,
+        "correction_runs": 28,
+        "estimated_cost": 0.12189,
+        "input_tokens": 109310,
+        "output_tokens": 6290,
+        "runs": 1,
+        "seed_mean_success_rate": 0.6206896551724138,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "failed": 4,
+          "invalid": 6,
+          "success": 36,
+          "valid_but_wrong": 12
+        },
+        "success": 36,
+        "success_rate": 0.6206896551724138,
+        "total": 58,
+        "total_tokens": 115600
+      }
+    },
+    "GLM-4-FlashX": {
+      "checked": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 3,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 3,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 0,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 0,
+            "total": 6
+          },
+          "reject": {
+            "success": 0,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 5,
+            "total": 10
+          }
+        },
+        "call_count": 80,
+        "correction_runs": 22,
+        "estimated_cost": 0.007802300000000001,
+        "input_tokens": 74970,
+        "output_tokens": 3053,
+        "runs": 1,
+        "seed_mean_success_rate": 0.1896551724137931,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 22,
+          "rejection_mismatch": 10,
+          "success": 11,
+          "valid_but_wrong": 15
+        },
+        "success": 11,
+        "success_rate": 0.1896551724137931,
+        "total": 58,
+        "total_tokens": 78023
+      },
+      "freeform": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 4,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 3,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 0,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 0,
+            "total": 6
+          },
+          "reject": {
+            "success": 0,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 5,
+            "total": 10
+          }
+        },
+        "call_count": 58,
+        "correction_runs": 0,
+        "estimated_cost": 0.0053705,
+        "input_tokens": 51565,
+        "output_tokens": 2140,
+        "runs": 1,
+        "seed_mean_success_rate": 0.20689655172413793,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 14,
+          "rejection_mismatch": 10,
+          "success": 12,
+          "valid_but_wrong": 22
+        },
+        "success": 12,
+        "success_rate": 0.20689655172413793,
+        "total": 58,
+        "total_tokens": 53705
+      },
+      "molhands": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 11,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 0,
+            "total": 6
+          },
+          "reject": {
+            "success": 4,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 10,
+            "total": 10
+          }
+        },
+        "call_count": 75,
+        "correction_runs": 17,
+        "estimated_cost": 0.0110638,
+        "input_tokens": 106499,
+        "output_tokens": 4139,
+        "runs": 1,
+        "seed_mean_success_rate": 0.7758620689655172,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 7,
+          "rejection_mismatch": 6,
+          "success": 45
+        },
+        "success": 45,
+        "success_rate": 0.7758620689655172,
+        "total": 58,
+        "total_tokens": 110638
+      },
+      "rdkit_code": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 0,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 5,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 0,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 0,
+            "total": 6
+          },
+          "reject": {
+            "success": 0,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 0,
+            "total": 10
+          }
+        },
+        "call_count": 112,
+        "correction_runs": 44,
+        "estimated_cost": 0.012143300000000001,
+        "input_tokens": 105846,
+        "output_tokens": 15587,
+        "runs": 1,
+        "seed_mean_success_rate": 0.08620689655172414,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "failed": 8,
+          "invalid": 34,
+          "rejection_mismatch": 7,
+          "success": 5,
+          "valid_but_wrong": 2,
+          "wrong_rejection": 2
+        },
+        "success": 5,
+        "success_rate": 0.08620689655172414,
+        "total": 58,
+        "total_tokens": 121433
+      },
+      "rdkit_mcp": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 0,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 0,
+            "total": 6
+          },
+          "reject": {
+            "success": 6,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 10,
+            "total": 10
+          }
+        },
+        "call_count": 92,
+        "correction_runs": 23,
+        "estimated_cost": 0.009659500000000001,
+        "input_tokens": 91948,
+        "output_tokens": 4647,
+        "runs": 1,
+        "seed_mean_success_rate": 0.6206896551724138,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "failed": 2,
+          "invalid": 12,
+          "rejection_mismatch": 1,
+          "success": 36,
+          "valid_but_wrong": 6,
+          "wrong_rejection": 1
+        },
+        "success": 36,
+        "success_rate": 0.6206896551724138,
+        "total": 58,
+        "total_tokens": 96595
+      }
+    },
+    "Qwen3.8-Flash": {
+      "checked": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 5,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 8,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 1,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 2,
+            "total": 6
+          },
+          "reject": {
+            "success": 0,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 10,
+            "total": 10
+          }
+        },
+        "call_count": 69,
+        "correction_runs": 6,
+        "estimated_cost": 0.074044,
+        "input_tokens": 63796,
+        "output_tokens": 5124,
+        "runs": 1,
+        "seed_mean_success_rate": 0.4482758620689655,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 6,
+          "rejection_mismatch": 10,
+          "success": 26,
+          "valid_but_wrong": 16
+        },
+        "success": 26,
+        "success_rate": 0.4482758620689655,
+        "total": 58,
+        "total_tokens": 68920
+      },
+      "freeform": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 5,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 8,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 1,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 3,
+            "total": 6
+          },
+          "reject": {
+            "success": 0,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 10,
+            "total": 10
+          }
+        },
+        "call_count": 58,
+        "correction_runs": 0,
+        "estimated_cost": 0.055163,
+        "input_tokens": 49411,
+        "output_tokens": 2876,
+        "runs": 1,
+        "seed_mean_success_rate": 0.46551724137931033,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "invalid": 5,
+          "rejection_mismatch": 9,
+          "success": 27,
+          "valid_but_wrong": 16,
+          "wrong_rejection": 1
+        },
+        "success": 27,
+        "success_rate": 0.46551724137931033,
+        "total": 58,
+        "total_tokens": 52287
+      },
+      "molhands": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 12,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 6,
+            "total": 6
+          },
+          "reject": {
+            "success": 8,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 10,
+            "total": 10
+          }
+        },
+        "call_count": 72,
+        "correction_runs": 11,
+        "estimated_cost": 0.108391,
+        "input_tokens": 98841,
+        "output_tokens": 4775,
+        "runs": 1,
+        "seed_mean_success_rate": 0.9655172413793104,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "rejection_mismatch": 2,
+          "success": 56
+        },
+        "success": 56,
+        "success_rate": 0.9655172413793104,
+        "total": 58,
+        "total_tokens": 103616
+      },
+      "rdkit_code": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 9,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 4,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 4,
+            "total": 6
+          },
+          "reject": {
+            "success": 0,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 9,
+            "total": 10
+          }
+        },
+        "call_count": 76,
+        "correction_runs": 7,
+        "estimated_cost": 0.168865,
+        "input_tokens": 80275,
+        "output_tokens": 44295,
+        "runs": 1,
+        "seed_mean_success_rate": 0.6206896551724138,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "failed": 6,
+          "rejection_mismatch": 9,
+          "success": 36,
+          "valid_but_wrong": 6,
+          "wrong_rejection": 1
+        },
+        "success": 36,
+        "success_rate": 0.6206896551724138,
+        "total": 58,
+        "total_tokens": 124570
+      },
+      "rdkit_mcp": {
+        "by_domain": {},
+        "by_family": {
+          "atom_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "bond_edit": {
+            "success": 10,
+            "total": 10
+          },
+          "fused_ring": {
+            "success": 0,
+            "total": 12
+          },
+          "fused_search": {
+            "success": 0,
+            "total": 6
+          },
+          "reject": {
+            "success": 6,
+            "total": 10
+          },
+          "substructure_replace": {
+            "success": 10,
+            "total": 10
+          }
+        },
+        "call_count": 94,
+        "correction_runs": 21,
+        "estimated_cost": 0.109156,
+        "input_tokens": 95114,
+        "output_tokens": 7021,
+        "runs": 1,
+        "seed_mean_success_rate": 0.6206896551724138,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "failed": 4,
+          "invalid": 11,
+          "success": 36,
+          "valid_but_wrong": 7
+        },
+        "success": 36,
+        "success_rate": 0.6206896551724138,
+        "total": 58,
+        "total_tokens": 102135
+      }
+    }
+  },
+  "arms": [
+    "freeform",
+    "checked",
+    "rdkit_code",
+    "rdkit_mcp",
+    "molhands"
+  ],
+  "models": [
+    "DeepSeek-V4.1-Flash",
+    "Qwen3.8-Flash",
+    "GLM-4-FlashX"
+  ],
+  "molhands_advantage_over_arm_success_rate": {
+    "DeepSeek-V4.1-Flash": {
+      "checked": 0.6724137931034483,
+      "freeform": 0.6551724137931034,
+      "rdkit_code": 0.3448275862068966,
+      "rdkit_mcp": 0.3793103448275862
+    },
+    "GLM-4-FlashX": {
+      "checked": 0.5862068965517242,
+      "freeform": 0.5689655172413793,
+      "rdkit_code": 0.6896551724137931,
+      "rdkit_mcp": 0.15517241379310343
+    },
+    "Qwen3.8-Flash": {
+      "checked": 0.5172413793103449,
+      "freeform": 0.5,
+      "rdkit_code": 0.3448275862068966,
+      "rdkit_mcp": 0.3448275862068966
+    }
+  },
+  "schema_version": "molhands-model-suite.v1",
+  "seeds": [
+    0
+  ],
+  "task_count": 58,
+  "task_families": {
+    "atom_edit": 10,
+    "bond_edit": 10,
+    "fused_ring": 12,
+    "fused_search": 6,
+    "reject": 10,
+    "substructure_replace": 10
+  },
+  "task_set_sha256": "0fab783b359c2a7a36a17c402b664868ed756dd5fbb3d9598fa2df14ef56c5db"
+}

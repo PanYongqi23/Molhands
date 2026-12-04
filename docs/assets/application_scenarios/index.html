@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MolHands application showcase</title>
+  <style>
+    :root { color-scheme: light; --ink:#17202a; --muted:#59636e;
+             --line:#d9dee3; --panel:#f6f8fa; --accent:#116b5b; }
+    body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+            color:var(--ink); background:white; }
+    main { max-width:1180px; margin:auto; padding:42px 24px 64px; }
+    h1 { font-size:2.25rem; line-height:1.12; margin:0 0 12px; }
+    h2 { margin-top:48px; border-top:1px solid var(--line); padding-top:28px; }
+    h3 { margin-top:30px; }
+    .lede { font-size:1.16rem; color:var(--muted); max-width:850px; }
+    .callout { background:var(--panel); border-left:4px solid var(--accent);
+                padding:16px 20px; margin:24px 0; }
+    img { width:100%; border:1px solid var(--line); background:white; }
+    table { width:100%; border-collapse:collapse; margin:18px 0 30px;
+             font-size:.88rem; }
+    th,td { border:1px solid var(--line); padding:9px 10px;
+             text-align:left; vertical-align:top; }
+    th { background:var(--panel); }
+    code { overflow-wrap:anywhere; font-size:.86em; }
+    .note { color:var(--muted); font-size:.92rem; }
+  </style>
+</head>
+<body><main>
+  <h1>MolHands application scenarios</h1>
+  <p class="lede">同一个 Agent 编辑请求，分别考察裸模型的 SMILES、通用
+  RDKit MCP 和 MolHands typed operations。应用页展示 MolHands 的
+  可执行结果；量化对照由 12 题配对 benchmark 提供。</p>
+  <div class="callout"><strong>边界：</strong>材料候选只代表结构构造，
+  不代表 OLED/TADF 性能或实验可合成性。性质筛选应交给外部 predictor 或 DFT。</div>
+
+  <h2>P0 · 材料稠环候选扩展</h2>
+  <p>从 carbazole 出发，以 pyridine、imidazole、thiazole 为扩展模板，
+  在 3–4 环、重原子数上限和芳香性约束下生成并提交候选。</p>
+  <img src="p0_materials_candidates.svg" alt="Fused-ring candidate gallery">
+  <table><thead><tr><th>#</th><th>candidate ID</th><th>SMILES</th>
+  <th>Formula</th><th>Rings</th><th>Heavy atoms</th></tr></thead>
+  <tbody><tr><td>1</td><td><code>cand_6246cb8fbdc84caa8bdaefaf2b095fee</code></td><td><code>c1ccc2c(c1)[nH]c1cc3ccncc3cc12</code></td><td>C15H10N2</td><td>4</td><td>17</td></tr><tr><td>2</td><td><code>cand_aa3f1df2e8e54fba9b616fb625446cae</code></td><td><code>c1cnc2cc3c(cc2c1)[nH]c1ccccc13</code></td><td>C15H10N2</td><td>4</td><td>17</td></tr><tr><td>3</td><td><code>cand_8df2bdc3b40f4be1a462b86dd7a5a963</code></td><td><code>c1cnc2cc3[nH]c4ccccc4c3cc2c1</code></td><td>C15H10N2</td><td>4</td><td>17</td></tr><tr><td>4</td><td><code>cand_dfe0ec2e3b244fd4bd6c27c5eef7de74</code></td><td><code>c1ccc2c(c1)[nH]c1ccc3ccncc3c12</code></td><td>C15H10N2</td><td>4</td><td>17</td></tr><tr><td>5</td><td><code>cand_937789fb91ff4e82afa23cf0f3084a0a</code></td><td><code>c1cnc2c(c1)ccc1[nH]c3ccccc3c12</code></td><td>C15H10N2</td><td>4</td><td>17</td></tr><tr><td>6</td><td><code>cand_269e7cb9db8d4b2881f1a52f71863226</code></td><td><code>c1ccc2c(c1)[nH]c1ccc3ncccc3c12</code></td><td>C15H10N2</td><td>4</td><td>17</td></tr><tr><td>7</td><td><code>cand_cb6c22bf9f53483f981905b2f4ca2ea3</code></td><td><code>c1ccc2c(c1)[nH]c1c3ccncc3ccc21</code></td><td>C15H10N2</td><td>4</td><td>17</td></tr><tr><td>8</td><td><code>cand_2e27376f45854cdea8b701aa9d892d0b</code></td><td><code>c1ccc2c(c1)[nH]c1c3cccnc3ccc21</code></td><td>C15H10N2</td><td>4</td><td>17</td></tr><tr><td>9</td><td><code>cand_034e6ee75a0046d58bd85e6177dbb402</code></td><td><code>c1cnc2c(c1)ccc1c3ccccc3[nH]c12</code></td><td>C15H10N2</td><td>4</td><td>17</td></tr><tr><td>10</td><td><code>cand_a5b4ba380dc64cb6a67ade33032e197c</code></td><td><code>c1ccc2c(c1)[nH]c1c3cnccc3ccc21</code></td><td>C15H10N2</td><td>4</td><td>17</td></tr><tr><td>11</td><td><code>cand_ef38f03283224b2da950e1740e7d0302</code></td><td><code>c1ccc2c(c1)[nH]c1cc3nc[nH]c3cc12</code></td><td>C13H9N3</td><td>4</td><td>16</td></tr><tr><td>12</td><td><code>cand_cc3066e75c044629aca602aed7bf4c75</code></td><td><code>c1ccc2c(c1)[nH]c1ccc3nc[nH]c3c12</code></td><td>C13H9N3</td><td>4</td><td>16</td></tr></tbody></table>
+
+  <h2>P1 · 论文/专利结构核对</h2>
+  <p>文字描述必须落到目标结构、编辑位置或明确拒绝，而不是一个
+  “能够解析但改错了”的 SMILES。</p>
+  <img src="p1_literature_audit.svg" alt="Literature audit structures">
+  <table><thead><tr><th>Task</th><th>Request</th><th>Before</th><th>MolHands output</th><th>Check</th></tr></thead><tbody><tr><td><code>application-p1_literature_audit-holdout-tadf-primary-atom-1</code></td><td>论文或专利结构核对：将 4CzPN TADF emitter（PubChem CID 101136487，N#Cc1c(C#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21） 中原子索引 1 的元素从 C 改为 Si，保持其余结构不变。</td><td><code>N#Cc1c(C#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21</code></td><td><code>N#Cc1c([Si]#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21</code></td><td>PASS</td></tr><tr><td><code>application-p1_literature_audit-holdout-electrolyte-primary-replace</code></td><td>论文或专利结构核对：将 diethyl carbonate（PubChem CID 7766，CCOC(=O)OCC） 中一个匹配 [OX2] 的子结构替换为 N，保持连接关系合理。</td><td><code>CCOC(=O)OCC</code></td><td><code>CCNC(=O)OCC</code></td><td>PASS</td></tr><tr><td><code>application-p1_literature_audit-holdout-sugar-primary-replace</code></td><td>论文或专利结构核对：将 trehalose（PubChem CID 7427，OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O） 中一个匹配 [OX2H1] 的子结构替换为 F，保持连接关系合理。</td><td><code>OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O</code></td><td><code>OC[C@H]1O[C@H](O[C@H]2O[C@H](CF)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O</code></td><td>PASS</td></tr><tr><td><code>application-p1_literature_audit-holdout-electrolyte-secondary-reject</code></td><td>论文或专利结构核对：对 tetrahydrofuran（PubChem CID 8028，C1CCOC1） 执行 mutate_atom，令原子索引为 1005、新元素为 N。操作不合法时不要编造替代结构，应返回明确错误。</td><td><code>C1CCOC1</code></td><td><code>InvalidStructureError: atom index 1005 is outside 0..4</code></td><td>PASS</td></tr></tbody></table>
+
+  <h2>P2 · 手性类似物安全编辑</h2>
+  <p>合法性检查不能证明 R/S 正确。MolHands 直接执行手性操作并返回
+  可检查的候选，非法请求失败关闭。</p>
+  <img src="p2_chiral_analog.svg" alt="Chiral analog structures">
+  <table><thead><tr><th>Task</th><th>Request</th><th>Before</th><th>MolHands output</th><th>Check</th></tr></thead><tbody><tr><td><code>application-p2_chiral_analog-stereo-assign-unassigned-s</code></td><td>手性类似物审计：从 CC(Cl)Br 开始，将原子索引 1 设置为 S 构型，保持其余结构不变。</td><td><code>CC(Cl)Br</code></td><td><code>C[C@@H](Cl)Br</code></td><td>PASS</td></tr><tr><td><code>application-p2_chiral_analog-stereo-glucose-invert-first-r</code></td><td>手性类似物审计：从 OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O 开始，翻转原子索引 2 的四配位手性中心，保持其余结构不变。</td><td><code>OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O</code></td><td><code>OC[C@@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O</code></td><td>PASS</td></tr><tr><td><code>application-p2_chiral_analog-stereo-quinine-clear-center</code></td><td>手性类似物审计：从 C=C[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2 开始，清除原子索引 3 的四配位手性标记，保持其余结构不变。</td><td><code>C=C[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2</code></td><td><code>C=C[C@@H]1C2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2</code></td><td>PASS</td></tr><tr><td><code>application-p2_chiral_analog-stereo-reject-already-r</code></td><td>手性类似物审计：从 C[C@H](O)F 开始，将原子索引 1 设置为 R 构型。如果操作不合法，返回明确错误，不要编造分子。</td><td><code>C[C@H](O)F</code></td><td><code>InvalidStructureError: atom 1 already has the requested R configuration</code></td><td>PASS</td></tr></tbody></table>
+
+  <p class="note">本页由 <code>examples/applications/run_scenario_showcase.py</code>
+  生成。所有图由 MolHands 公共 API 的输出结构渲染。</p>
+</main></body></html>

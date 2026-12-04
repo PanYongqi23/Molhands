@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-12-02T09:16:30+00:00",
+  "edge_kinds": {
+    "c-c": 7,
+    "c-n": 3,
+    "n-n": 2
+  },
+  "families": {
+    "fused_ring": 12
+  },
+  "schema_version": "molhands-ring-fusion-lock.v1",
+  "sha256": "85c51c4feacc1b3503d346a88183e44aeb602a5092c479249fb5caedb9c0c6df",
+  "task_count": 12,
+  "task_file": "test_ring_fusion_tasks.jsonl",
+  "templates": [
+    "benzene",
+    "furan",
+    "imidazole",
+    "imidazole",
+    "pyrazole",
+    "pyridazine",
+    "pyridine",
+    "pyridine",
+    "pyrrole",
+    "thiophene",
+    "thiophene",
+    "triazine-124"
+  ]
+}

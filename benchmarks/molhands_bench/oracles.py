@@ -44,12 +44,21 @@ def evaluate_submission(
                 detail="the task is infeasible or invalid but a structure was returned",
             )
         error_type = submission.error_type or ""
-        error_matches = error_type in task.oracle.expected_error_types
+        error_matches = (
+            error_type in task.oracle.expected_error_types
+            if task.oracle.require_error_type
+            else bool(error_type or submission.message)
+        )
         message = submission.message or ""
         message_matches = all(
             fragment.casefold() in message.casefold()
             for fragment in task.oracle.expected_error_contains
         )
+        if task.oracle.expected_error_any_contains:
+            message_matches = message_matches and any(
+                fragment.casefold() in message.casefold()
+                for fragment in task.oracle.expected_error_any_contains
+            )
         success = error_matches and message_matches
         return EvaluationResult(
             task_id=task.task_id,

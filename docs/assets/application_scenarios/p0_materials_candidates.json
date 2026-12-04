@@ -1,0 +1,404 @@
+{
+  "seed": "carbazole",
+  "templates": [
+    "pyridine",
+    "imidazole",
+    "thiazole"
+  ],
+  "candidate_count": 12,
+  "batch": {
+    "batch_id": "batch_b4c67e130fca416c8acf302d6535dfa1",
+    "candidate_ids": [
+      "cand_6246cb8fbdc84caa8bdaefaf2b095fee",
+      "cand_aa3f1df2e8e54fba9b616fb625446cae",
+      "cand_8df2bdc3b40f4be1a462b86dd7a5a963",
+      "cand_dfe0ec2e3b244fd4bd6c27c5eef7de74",
+      "cand_937789fb91ff4e82afa23cf0f3084a0a",
+      "cand_269e7cb9db8d4b2881f1a52f71863226",
+      "cand_cb6c22bf9f53483f981905b2f4ca2ea3",
+      "cand_2e27376f45854cdea8b701aa9d892d0b",
+      "cand_034e6ee75a0046d58bd85e6177dbb402",
+      "cand_a5b4ba380dc64cb6a67ade33032e197c",
+      "cand_ef38f03283224b2da950e1740e7d0302",
+      "cand_cc3066e75c044629aca602aed7bf4c75"
+    ],
+    "smiles_sha256": [
+      "DC1051A8D4914176134F64B3802F3AD347FC8414E54A6BF44AF3B892D1CBC0DF",
+      "C5B0FBE88F2DF2FB93BCF429E23CA7A616D1E77A328CD4502A9BE06E2F1A526B",
+      "E87A6F6FE96496FFF8802CA057909B22F89FB4EFAA65046EA50C1CE798D9AF29",
+      "0C2DD5E603182E3230D8F2790D21C3473ACB4BECD565068637988DAB71C83ACC",
+      "8020C63EF961E60744F3F01E87D83615E89C9A97843DEBF020B689A0EBDEA56B",
+      "1CEDECA2136B199DD0BAF3A9C1425512959060BFD21212F4294CA8791F42039F",
+      "2769B4A573DA736BD0F83E1141EE57E39AEC9F8369D6E14A32D4CB40B9B89341",
+      "E30EEE031658482444D584F1B92D6EE4CAB40C1988D2A162EB8DBAEE0E9F19B7",
+      "13CB32252B931A567BD3CF583106A1EF215CEFAD7F2FFBE327CF99C720744049",
+      "6D4C5CA35DC3A8E2A0E1AFF4D43F25F5AFC3CF3F037419AEE4552483ED3452A0",
+      "444E0E457EE31149A52EFFD448A8A8A95FED3BD793ABECD7AEFBE5AD20AD7B5D",
+      "DB5476FBECB2D88B476EF8D6E24E13A896292066BBBC026A7179DEDAF477F8E4"
+    ],
+    "committed_at": "2026-12-03T07:56:36.475632+00:00",
+    "status": "committed"
+  },
+  "candidates": [
+    {
+      "candidate_id": "cand_6246cb8fbdc84caa8bdaefaf2b095fee",
+      "smiles": "c1ccc2c(c1)[nH]c1cc3ccncc3cc12",
+      "molecular_formula": "C15H10N2",
+      "ring_count": 4,
+      "heavy_atoms": 17,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1c[c:1][c:2]cc12",
+          "c1c[c:1][c:2]cn1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_0_1",
+        "extension_template_id": "pyridine",
+        "extension_edge_id": "edge_0_1",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_0_1",
+            "template_id": "pyridine",
+            "template_edge_id": "edge_0_1"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "cand_aa3f1df2e8e54fba9b616fb625446cae",
+      "smiles": "c1cnc2cc3c(cc2c1)[nH]c1ccccc13",
+      "molecular_formula": "C15H10N2",
+      "ring_count": 4,
+      "heavy_atoms": 17,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1c[c:1][c:2]cc12",
+          "c1cn[c:2][c:1]c1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_0_1",
+        "extension_template_id": "pyridine",
+        "extension_edge_id": "edge_1_2",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_0_1",
+            "template_id": "pyridine",
+            "template_edge_id": "edge_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "cand_8df2bdc3b40f4be1a462b86dd7a5a963",
+      "smiles": "c1cnc2cc3[nH]c4ccccc4c3cc2c1",
+      "molecular_formula": "C15H10N2",
+      "ring_count": 4,
+      "heavy_atoms": 17,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1c[c:1][c:2]cc12",
+          "c1cn[c:1][c:2]c1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_0_1",
+        "extension_template_id": "pyridine",
+        "extension_edge_id": "edge_4_5",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_0_1",
+            "template_id": "pyridine",
+            "template_edge_id": "edge_4_5"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "cand_dfe0ec2e3b244fd4bd6c27c5eef7de74",
+      "smiles": "c1ccc2c(c1)[nH]c1ccc3ccncc3c12",
+      "molecular_formula": "C15H10N2",
+      "ring_count": 4,
+      "heavy_atoms": 17,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1cc[c:1][c:2]c12",
+          "c1c[c:1][c:2]cn1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_1_2",
+        "extension_template_id": "pyridine",
+        "extension_edge_id": "edge_0_1",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_1_2",
+            "template_id": "pyridine",
+            "template_edge_id": "edge_0_1"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "cand_937789fb91ff4e82afa23cf0f3084a0a",
+      "smiles": "c1cnc2c(c1)ccc1[nH]c3ccccc3c12",
+      "molecular_formula": "C15H10N2",
+      "ring_count": 4,
+      "heavy_atoms": 17,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1cc[c:1][c:2]c12",
+          "c1cn[c:2][c:1]c1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_1_2",
+        "extension_template_id": "pyridine",
+        "extension_edge_id": "edge_1_2",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_1_2",
+            "template_id": "pyridine",
+            "template_edge_id": "edge_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "cand_269e7cb9db8d4b2881f1a52f71863226",
+      "smiles": "c1ccc2c(c1)[nH]c1ccc3ncccc3c12",
+      "molecular_formula": "C15H10N2",
+      "ring_count": 4,
+      "heavy_atoms": 17,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1cc[c:1][c:2]c12",
+          "c1cn[c:1][c:2]c1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_1_2",
+        "extension_template_id": "pyridine",
+        "extension_edge_id": "edge_4_5",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_1_2",
+            "template_id": "pyridine",
+            "template_edge_id": "edge_4_5"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "cand_cb6c22bf9f53483f981905b2f4ca2ea3",
+      "smiles": "c1ccc2c(c1)[nH]c1c3ccncc3ccc21",
+      "molecular_formula": "C15H10N2",
+      "ring_count": 4,
+      "heavy_atoms": 17,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1c2cc[c:2][c:1]1",
+          "c1c[c:1][c:2]cn1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_8_9",
+        "extension_template_id": "pyridine",
+        "extension_edge_id": "edge_0_1",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_8_9",
+            "template_id": "pyridine",
+            "template_edge_id": "edge_0_1"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "cand_2e27376f45854cdea8b701aa9d892d0b",
+      "smiles": "c1ccc2c(c1)[nH]c1c3cccnc3ccc21",
+      "molecular_formula": "C15H10N2",
+      "ring_count": 4,
+      "heavy_atoms": 17,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1c2cc[c:2][c:1]1",
+          "c1cn[c:2][c:1]c1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_8_9",
+        "extension_template_id": "pyridine",
+        "extension_edge_id": "edge_1_2",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_8_9",
+            "template_id": "pyridine",
+            "template_edge_id": "edge_1_2"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "cand_034e6ee75a0046d58bd85e6177dbb402",
+      "smiles": "c1cnc2c(c1)ccc1c3ccccc3[nH]c12",
+      "molecular_formula": "C15H10N2",
+      "ring_count": 4,
+      "heavy_atoms": 17,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1c2cc[c:2][c:1]1",
+          "c1cn[c:1][c:2]c1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_8_9",
+        "extension_template_id": "pyridine",
+        "extension_edge_id": "edge_4_5",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_8_9",
+            "template_id": "pyridine",
+            "template_edge_id": "edge_4_5"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "cand_a5b4ba380dc64cb6a67ade33032e197c",
+      "smiles": "c1ccc2c(c1)[nH]c1c3cnccc3ccc21",
+      "molecular_formula": "C15H10N2",
+      "ring_count": 4,
+      "heavy_atoms": 17,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1c2cc[c:1][c:2]1",
+          "c1c[c:1][c:2]cn1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_0_5",
+        "extension_template_id": "pyridine",
+        "extension_edge_id": "edge_0_1",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_0_5",
+            "template_id": "pyridine",
+            "template_edge_id": "edge_0_1"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "cand_ef38f03283224b2da950e1740e7d0302",
+      "smiles": "c1ccc2c(c1)[nH]c1cc3nc[nH]c3cc12",
+      "molecular_formula": "C13H9N3",
+      "ring_count": 4,
+      "heavy_atoms": 16,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1c[c:1][c:2]cc12",
+          "c1n[c:1][c:2][nH]1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_0_1",
+        "extension_template_id": "imidazole",
+        "extension_edge_id": "edge_0_1",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_0_1",
+            "template_id": "imidazole",
+            "template_edge_id": "edge_0_1"
+          }
+        ]
+      }
+    },
+    {
+      "candidate_id": "cand_cc3066e75c044629aca602aed7bf4c75",
+      "smiles": "c1ccc2c(c1)[nH]c1ccc3nc[nH]c3c12",
+      "molecular_formula": "C13H9N3",
+      "ring_count": 4,
+      "heavy_atoms": 16,
+      "operation": "search_fused_cores",
+      "backend": "molcano",
+      "provenance": {
+        "fragments": [
+          "c1ccc2c(c1)[nH]c1cc[c:1][c:2]c12",
+          "c1n[c:1][c:2][nH]1"
+        ],
+        "max_attempts": 12,
+        "assembly": "shared_atom_map_overlap",
+        "molcano_version": "1.0.1.dev1+gfb606b549",
+        "template_library_version": "1.0.0",
+        "candidate_edge_id": "edge_1_2",
+        "extension_template_id": "imidazole",
+        "extension_edge_id": "edge_0_1",
+        "template_edge_orientation": "same",
+        "search_path": [
+          {
+            "candidate_edge_id": "edge_1_2",
+            "template_id": "imidazole",
+            "template_edge_id": "edge_0_1"
+          }
+        ]
+      }
+    }
+  ]
+}

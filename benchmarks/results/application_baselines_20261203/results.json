@@ -1,0 +1,881 @@
+{
+  "baselines": [
+    "parent",
+    "oracle",
+    "shuffled",
+    "invalid",
+    "molhands_direct"
+  ],
+  "created_at": "2026-12-03T07:40:42+00:00",
+  "results": [
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccc2c(c1)[nH]c1ccccc12"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p0_materials-ring-fusion-carbazole-benzene-c-c"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccc2c(c1)sc1ccccc12"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p0_materials-ring-fusion-dibenzothiophene-thiophene-c-c"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1ccc2cc3ccccc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p0_materials-ring-fusion-anthracene-pyrrole-c-c"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "c1cnncn1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p0_materials-ring-fusion-triazine124-imidazole-c-n"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "N#Cc1c(C#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p1_literature_audit-holdout-tadf-primary-atom-1"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CCOC(=O)OCC"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-primary-replace"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p1_literature_audit-holdout-sugar-primary-replace"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C1CCOC1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-secondary-reject"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "CC(Cl)Br"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p2_chiral_analog-stereo-assign-unassigned-s"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p2_chiral_analog-stereo-glucose-invert-first-r"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C=C[C@@H]1[C@H]2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p2_chiral_analog-stereo-quinine-clear-center"
+    },
+    {
+      "baseline": "parent",
+      "canonical_structures": [
+        "C[C@H](O)F"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "application-p2_chiral_analog-stereo-reject-already-r"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2cc3c(cc2c1)[nH]c1ccccc13"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p0_materials-ring-fusion-carbazole-benzene-c-c"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2c(c1)sc1cc3cscc3cc12"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p0_materials-ring-fusion-dibenzothiophene-thiophene-c-c"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ccc2cc3cc4c[nH]cc4cc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p0_materials-ring-fusion-anthracene-pyrrole-c-c"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "c1ncn2cnncc12"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p0_materials-ring-fusion-triazine124-imidazole-c-n"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "N#Cc1c([Si]#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p1_literature_audit-holdout-tadf-primary-atom-1"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "CCNC(=O)OCC"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-primary-replace"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CF)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@@H](F)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]2F)[C@H](O)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@H](F)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p1_literature_audit-holdout-sugar-primary-replace"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-secondary-reject"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "C[C@@H](Cl)Br"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p2_chiral_analog-stereo-assign-unassigned-s"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "OC[C@@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p2_chiral_analog-stereo-glucose-invert-first-r"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [
+        "C=C[C@@H]1C2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p2_chiral_analog-stereo-quinine-clear-center"
+    },
+    {
+      "baseline": "oracle",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p2_chiral_analog-stereo-reject-already-r"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2c(c1)sc1cc3cscc3cc12"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p0_materials-ring-fusion-carbazole-benzene-c-c"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2cc3cc4c[nH]cc4cc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p0_materials-ring-fusion-dibenzothiophene-thiophene-c-c"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ncn2cnncc12"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p0_materials-ring-fusion-anthracene-pyrrole-c-c"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "N#Cc1c([Si]#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p0_materials-ring-fusion-triazine124-imidazole-c-n"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "CCNC(=O)OCC"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p1_literature_audit-holdout-tadf-primary-atom-1"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CF)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-primary-replace"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C[C@@H](Cl)Br"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p1_literature_audit-holdout-sugar-primary-replace"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C1CCOC1"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-secondary-reject"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "OC[C@@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p2_chiral_analog-stereo-assign-unassigned-s"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C=C[C@@H]1C2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p2_chiral_analog-stereo-glucose-invert-first-r"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "c1ccc2cc3c(cc2c1)[nH]c1ccccc13"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "valid_but_wrong",
+      "task_id": "application-p2_chiral_analog-stereo-quinine-clear-center"
+    },
+    {
+      "baseline": "shuffled",
+      "canonical_structures": [
+        "C[C@H](O)F"
+      ],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "application-p2_chiral_analog-stereo-reject-already-r"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "application-p0_materials-ring-fusion-carbazole-benzene-c-c"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "application-p0_materials-ring-fusion-dibenzothiophene-thiophene-c-c"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "application-p0_materials-ring-fusion-anthracene-pyrrole-c-c"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "fused_ring",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "application-p0_materials-ring-fusion-triazine124-imidazole-c-n"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "atom_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "application-p1_literature_audit-holdout-tadf-primary-atom-1"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-primary-replace"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "substructure_replace",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "application-p1_literature_audit-holdout-sugar-primary-replace"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "reject",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-secondary-reject"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "application-p2_chiral_analog-stereo-assign-unassigned-s"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "application-p2_chiral_analog-stereo-glucose-invert-first-r"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "none of the submitted structures passed validation",
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "invalid",
+      "task_id": "application-p2_chiral_analog-stereo-quinine-clear-center"
+    },
+    {
+      "baseline": "invalid",
+      "canonical_structures": [],
+      "detail": "the task is infeasible or invalid but a structure was returned",
+      "family": "stereo_edit",
+      "semantic_success": false,
+      "status": "wrong_rejection",
+      "task_id": "application-p2_chiral_analog-stereo-reject-already-r"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cc3c(cc2c1)[nH]c1ccccc13"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p0_materials-ring-fusion-carbazole-benzene-c-c"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2c(c1)sc1cc3cscc3cc12"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p0_materials-ring-fusion-dibenzothiophene-thiophene-c-c"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ccc2cc3cc4c[nH]cc4cc3cc2c1"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p0_materials-ring-fusion-anthracene-pyrrole-c-c"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "c1ncn2cnncc12"
+      ],
+      "detail": null,
+      "family": "fused_ring",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p0_materials-ring-fusion-triazine124-imidazole-c-n"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "N#Cc1c([Si]#N)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c(-n2c3ccccc3c3ccccc32)c1-n1c2ccccc2c2ccccc21"
+      ],
+      "detail": null,
+      "family": "atom_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p1_literature_audit-holdout-tadf-primary-atom-1"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "CCNC(=O)OCC"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-primary-replace"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CF)[C@@H](O)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@H](F)[C@H](O)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@@H](F)[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O",
+        "OC[C@H]1O[C@H](O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]2F)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "substructure_replace",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p1_literature_audit-holdout-sugar-primary-replace"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "reject",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p1_literature_audit-holdout-electrolyte-secondary-reject"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "C[C@@H](Cl)Br"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p2_chiral_analog-stereo-assign-unassigned-s"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "OC[C@@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p2_chiral_analog-stereo-glucose-invert-first-r"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [
+        "C=C[C@@H]1C2CCN1[C@H]([C@H](O)c1ccnc3ccc(OC)cc13)C2"
+      ],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p2_chiral_analog-stereo-quinine-clear-center"
+    },
+    {
+      "baseline": "molhands_direct",
+      "canonical_structures": [],
+      "detail": null,
+      "family": "stereo_edit",
+      "semantic_success": true,
+      "status": "success",
+      "task_id": "application-p2_chiral_analog-stereo-reject-already-r"
+    }
+  ],
+  "schema_version": "molhands-edit-results.v1",
+  "summaries": {
+    "invalid": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "invalid": 1
+          },
+          "success": 0,
+          "total": 1
+        },
+        "fused_ring": {
+          "status": {
+            "invalid": 4
+          },
+          "success": 0,
+          "total": 4
+        },
+        "reject": {
+          "status": {
+            "wrong_rejection": 1
+          },
+          "success": 0,
+          "total": 1
+        },
+        "stereo_edit": {
+          "status": {
+            "invalid": 3,
+            "wrong_rejection": 1
+          },
+          "success": 0,
+          "total": 4
+        },
+        "substructure_replace": {
+          "status": {
+            "invalid": 2
+          },
+          "success": 0,
+          "total": 2
+        }
+      },
+      "status": {
+        "invalid": 10,
+        "wrong_rejection": 2
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 12
+    },
+    "molhands_direct": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "total": 1
+        },
+        "fused_ring": {
+          "status": {
+            "success": 4
+          },
+          "success": 4,
+          "total": 4
+        },
+        "reject": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "total": 1
+        },
+        "stereo_edit": {
+          "status": {
+            "success": 4
+          },
+          "success": 4,
+          "total": 4
+        },
+        "substructure_replace": {
+          "status": {
+            "success": 2
+          },
+          "success": 2,
+          "total": 2
+        }
+      },
+      "status": {
+        "success": 12
+      },
+      "success": 12,
+      "success_rate": 1.0,
+      "total": 12
+    },
+    "oracle": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "total": 1
+        },
+        "fused_ring": {
+          "status": {
+            "success": 4
+          },
+          "success": 4,
+          "total": 4
+        },
+        "reject": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "total": 1
+        },
+        "stereo_edit": {
+          "status": {
+            "success": 4
+          },
+          "success": 4,
+          "total": 4
+        },
+        "substructure_replace": {
+          "status": {
+            "success": 2
+          },
+          "success": 2,
+          "total": 2
+        }
+      },
+      "status": {
+        "success": 12
+      },
+      "success": 12,
+      "success_rate": 1.0,
+      "total": 12
+    },
+    "parent": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "valid_but_wrong": 1
+          },
+          "success": 0,
+          "total": 1
+        },
+        "fused_ring": {
+          "status": {
+            "valid_but_wrong": 4
+          },
+          "success": 0,
+          "total": 4
+        },
+        "reject": {
+          "status": {
+            "wrong_rejection": 1
+          },
+          "success": 0,
+          "total": 1
+        },
+        "stereo_edit": {
+          "status": {
+            "valid_but_wrong": 3,
+            "wrong_rejection": 1
+          },
+          "success": 0,
+          "total": 4
+        },
+        "substructure_replace": {
+          "status": {
+            "valid_but_wrong": 2
+          },
+          "success": 0,
+          "total": 2
+        }
+      },
+      "status": {
+        "valid_but_wrong": 10,
+        "wrong_rejection": 2
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 12
+    },
+    "shuffled": {
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "valid_but_wrong": 1
+          },
+          "success": 0,
+          "total": 1
+        },
+        "fused_ring": {
+          "status": {
+            "valid_but_wrong": 4
+          },
+          "success": 0,
+          "total": 4
+        },
+        "reject": {
+          "status": {
+            "wrong_rejection": 1
+          },
+          "success": 0,
+          "total": 1
+        },
+        "stereo_edit": {
+          "status": {
+            "valid_but_wrong": 3,
+            "wrong_rejection": 1
+          },
+          "success": 0,
+          "total": 4
+        },
+        "substructure_replace": {
+          "status": {
+            "valid_but_wrong": 2
+          },
+          "success": 0,
+          "total": 2
+        }
+      },
+      "status": {
+        "valid_but_wrong": 10,
+        "wrong_rejection": 2
+      },
+      "success": 0,
+      "success_rate": 0.0,
+      "total": 12
+    }
+  },
+  "task_count": 12
+}

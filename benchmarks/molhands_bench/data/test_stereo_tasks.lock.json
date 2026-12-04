@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-12-03T02:15:57+00:00",
+  "operations": [
+    "clear_atom_stereocenter",
+    "invert_atom_stereocenter",
+    "set_atom_stereocenter"
+  ],
+  "rejection_tasks": 5,
+  "schema_version": "molhands-stereo-lock.v1",
+  "sha256": "b1ba5f89af4589bf3f571563d9ef4f82ecc606f00863ac308d9db1110601ab7a",
+  "structure_tasks": 10,
+  "task_file": "test_stereo_tasks.jsonl",
+  "tasks": 15
+}

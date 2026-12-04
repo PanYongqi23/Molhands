@@ -6,7 +6,11 @@ import pytest
 
 from molhands import MolHands
 from molhands.chemistry import molecule_diff, structural_inventory, validate_smiles
-from molhands.errors import CommitRejectedError, InvalidStructureError
+from molhands.errors import (
+    CommitRejectedError,
+    InvalidStructureError,
+    OperationFailedError,
+)
 
 
 def test_validation_returns_canonical_identity() -> None:
@@ -67,6 +71,23 @@ def test_inspect_candidate_exposes_stable_atom_and_bond_indices(tmp_path: Path) 
         atom["atom_index"] for atom in atoms
     }
     assert structural_inventory("CCO")["atoms"][1]["element"] == "C"
+
+
+def test_failed_replacement_explains_fragment_valence_error(tmp_path: Path) -> None:
+    editor = MolHands(state_dir=tmp_path)
+    reference = editor.register_reference("CCO")
+
+    with pytest.raises(OperationFailedError) as caught:
+        editor.replace_substructure(
+            reference.candidate_id,
+            old_smarts="[OX2H1]",
+            new_fragment_smiles="[N]",
+        )
+
+    message = str(caught.value)
+    assert "unpaired electron" in message
+    assert "new_fragment_smiles='[N]'" in message
+    assert "instead of [N]" in message
 
 
 def test_a_committed_candidate_cannot_consume_another_batch_slot(tmp_path: Path) -> None:

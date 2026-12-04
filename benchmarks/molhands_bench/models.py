@@ -12,6 +12,8 @@ TaskFamily = Literal[
     "substructure_replace",
     "fused_ring",
     "fused_search",
+    "stereo_edit",
+    "multistep",
     "reject",
 ]
 Difficulty = Literal["easy", "medium", "hard"]
@@ -32,14 +34,31 @@ class OracleSpec(BaseModel):
     expected_smiles: list[str] = Field(default_factory=list)
     expected_error_types: list[str] = Field(default_factory=list)
     expected_error_contains: list[str] = Field(default_factory=list)
+    expected_error_any_contains: list[str] = Field(default_factory=list)
+    require_error_type: bool = True
 
     @model_validator(mode="after")
     def validate_oracle(self) -> OracleSpec:
         if self.kind in {"exact", "allowed"} and not self.expected_smiles:
             raise ValueError("structure oracles require expected_smiles")
-        if self.kind == "reject" and not self.expected_error_types:
-            raise ValueError("reject oracles require expected_error_types")
+        if self.kind == "reject" and not (
+            self.expected_error_contains or self.expected_error_any_contains
+        ):
+            raise ValueError("reject oracles require an error-message condition")
+        if (
+            self.kind == "reject"
+            and self.require_error_type
+            and not self.expected_error_types
+        ):
+            raise ValueError("strict rejection oracles require expected_error_types")
         return self
+
+
+class TaskStep(BaseModel):
+    instruction: str
+    operation: str
+    operation_arguments: dict[str, Any] = Field(default_factory=dict)
+    expected_smiles: list[str] = Field(default_factory=list)
 
 
 class Task(BaseModel):
@@ -52,6 +71,10 @@ class Task(BaseModel):
     parent_smiles: list[str] = Field(default_factory=list)
     operation: str
     operation_arguments: dict[str, Any] = Field(default_factory=dict)
+    steps: list[TaskStep] = Field(
+        default_factory=list,
+        exclude_if=lambda value: not value,
+    )
     oracle: OracleSpec
     tags: list[str] = Field(default_factory=list)
     source: str = "molhands-dev-generator-v1"
@@ -118,7 +141,7 @@ class ModelRunRecord(BaseModel):
     task_id: str
     family: TaskFamily
     model: str
-    arm: Literal["freeform", "checked", "molhands"]
+    arm: Literal["freeform", "checked", "rdkit_code", "rdkit_mcp", "molhands"]
     seed: int
     submission: Submission
     evaluation: EvaluationResult
