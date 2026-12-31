@@ -2,3 +2,6 @@
 *.smi text eol=lf
 *.svg text eol=lf -whitespace
 reports/*.html text eol=lf -whitespace
+# Keep the byte sequences checked by the published task and catalog locks.
+benchmarks/molhands_bench/data/*.jsonl text eol=crlf
+benchmarks/molhands_bench/data/public_opvdb_v2_0_0_catalog.json text eol=crlf

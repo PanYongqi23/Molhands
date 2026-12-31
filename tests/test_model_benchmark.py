@@ -11,15 +11,25 @@ from benchmarks.molhands_bench.adapters import (
     AdapterContext,
     CheckedSubmissionAdapter,
     FreeformSubmissionAdapter,
+    MolHandsNoLineageSubmissionAdapter,
     MolHandsSubmissionAdapter,
+    MolHandsUnguardedSubmissionAdapter,
     RDKitCodeSubmissionAdapter,
     RDKitMCPSubmissionAdapter,
+    TypedToolsSubmissionAdapter,
     build_task_context,
 )
 from benchmarks.molhands_bench.code_runner import execute as execute_rdkit_code
+from benchmarks.molhands_bench.fusion_generalization import (
+    DEFAULT_FUSION_GENERALIZATION_LOCK_PATH,
+    DEFAULT_FUSION_GENERALIZATION_TASK_PATH,
+    verify_fusion_generalization_tasks,
+)
 from benchmarks.molhands_bench.holdout import verify_test_tasks
 from benchmarks.molhands_bench.local_env import load_local_model_env
 from benchmarks.molhands_bench.model_client import (
+    BudgetExceededError,
+    CostBudget,
     ModelCompletion,
     OpenAICompatibleModelClient,
 )
@@ -290,6 +300,23 @@ class ModelAuthoredSmilesClient(ScriptedClient):
         return super().complete(messages, **kwargs)
 
 
+class UnguardedSmilesClient(ScriptedClient):
+    def __init__(self, smiles: str):
+        super().__init__([])
+        self.smiles = smiles
+
+    def complete(self, messages, **kwargs):
+        self.responses = [
+            json.dumps(
+                {
+                    "action": "submit_smiles",
+                    "arguments": {"smiles": self.smiles},
+                }
+            )
+        ]
+        return super().complete(messages, **kwargs)
+
+
 def _context(client: ScriptedClient, tmp_path: Path) -> AdapterContext:
     return AdapterContext(client=client, state_dir=tmp_path, seed=17)
 
@@ -329,6 +356,11 @@ def test_molhands_operation_contract_teaches_safe_replacement_arguments(
         replacement = context["operations"]["replace_substructure"]
         assert "unbracketed" in replacement["new_fragment_smiles"]
         assert "[N] is a radical" in replacement["new_fragment_smiles"]
+        assert "*OC for methoxy" in replacement["new_fragment_smiles"]
+        assert "fallback" in replacement["new_attachment_atom_index"]
+        assert "unambiguous parent-side bond" in replacement[
+            "old_attachment_atom_index"
+        ]
         assert "default false" in replacement["replace_all"]
     finally:
         temporary.cleanup()
@@ -340,6 +372,7 @@ def test_molhands_operation_contract_teaches_safe_replacement_arguments(
     system_message = result.calls[0].request_messages[0]["content"]
     assert "ordinary unbracketed SMILES symbol" in system_message
     assert "replace_all=false" in system_message
+    assert "*OC for methoxy" in system_message
 
 
 def test_freeform_adapter_returns_a_scored_structure(tmp_path: Path) -> None:
@@ -400,6 +433,90 @@ def test_molhands_adapter_constructs_a_candidate(tmp_path: Path) -> None:
     assert result.submission.structures == ["c1ccncc1"]
     assert result.tool_traces[0].candidate_ids
     assert result.tool_traces[0].status == "candidate"
+
+
+def test_molhands_no_lineage_uses_transient_aliases(tmp_path: Path) -> None:
+    client = FixedActionClient([])
+    result = MolHandsNoLineageSubmissionAdapter().submit(
+        _task(),
+        _context(client, tmp_path),
+    )
+    context_message = next(
+        message
+        for message in client.requests[0]
+        if message.get("role") == "user"
+        and str(message.get("content", "")).startswith("{")
+    )
+    context = json.loads(str(context_message["content"]))
+    assert context["parents"][0]["candidate_id"] == "parent-0"
+    assert result.submission.structures == ["c1ccncc1"]
+    assert "candidate_id" not in result.submission.metadata
+
+
+def test_capability_matched_typed_tools_use_neutral_prompt_and_aliases(
+    tmp_path: Path,
+) -> None:
+    client = FixedActionClient([])
+    result = TypedToolsSubmissionAdapter().submit(
+        _task(),
+        _context(client, tmp_path),
+    )
+    context_message = next(
+        message
+        for message in client.requests[0]
+        if message.get("role") == "user"
+        and str(message.get("content", "")).startswith("{")
+    )
+    context = json.loads(str(context_message["content"]))
+    system_message = client.requests[0][0]["content"]
+    assert context["parents"][0]["candidate_id"] == "parent-0"
+    assert "capability-matched typed chemistry tools" in system_message
+    assert "MolHands" not in system_message
+    assert result.submission.structures == ["c1ccncc1"]
+    assert result.calls[0].prompt_version.endswith("-typed-tools")
+    assert "candidate_id" not in result.submission.metadata
+
+
+def test_molhands_no_lineage_surfaces_unknown_alias_as_tool_error(
+    tmp_path: Path,
+) -> None:
+    client = ScriptedClient(
+        [
+            json.dumps(
+                {
+                    "action": "mutate_atom",
+                    "arguments": {
+                        "candidate_id": "parent-0-1",
+                        "atom_index": 0,
+                        "new_element": "N",
+                    },
+                }
+            )
+        ]
+    )
+    result = MolHandsNoLineageSubmissionAdapter().submit(
+        _task(),
+        AdapterContext(
+            client=client,
+            state_dir=tmp_path,
+            seed=17,
+            max_semantic_corrections=0,
+        ),
+    )
+    assert result.submission.outcome == "rejected"
+    assert result.tool_traces[0].status == "error"
+
+
+def test_molhands_unguarded_ablation_accepts_model_authored_smiles(
+    tmp_path: Path,
+) -> None:
+    result = MolHandsUnguardedSubmissionAdapter().submit(
+        _task(),
+        _context(UnguardedSmilesClient("c1ccccc1"), tmp_path),
+    )
+    assert result.submission.outcome == "structure"
+    assert result.submission.structures == ["c1ccccc1"]
+    assert result.submission.metadata["guard_bypassed"] is True
 
 
 def test_molhands_adapter_records_recovery_after_tool_error(
@@ -610,6 +727,23 @@ def test_ring_fusion_holdout_is_frozen_and_directly_executable(
         assert result.tool_traces[0].action == "rdkit_apply_smiles"
 
 
+def test_fusion_generalization_suite_is_frozen_and_directly_executable() -> (
+    None
+):
+    audit = verify_fusion_generalization_tasks(
+        DEFAULT_FUSION_GENERALIZATION_TASK_PATH,
+        lock_path=DEFAULT_FUSION_GENERALIZATION_LOCK_PATH,
+    )
+    assert audit["task_count"] == 18
+    assert audit["unique_parents"] == 12
+    assert audit["unique_templates"] == 11
+    assert audit["edge_kinds"] == {"c-c": 5, "c-n": 10, "n-n": 3}
+
+    tasks = load_tasks(DEFAULT_FUSION_GENERALIZATION_TASK_PATH)
+    direct = run_baseline(tasks, "molhands_direct")
+    assert all(result.semantic_success for result in direct)
+
+
 def test_suite_aggregation_pools_seeds_and_reports_domains(
     tmp_path: Path,
 ) -> None:
@@ -679,6 +813,54 @@ def test_model_client_merges_provider_specific_request_body(
     )
     assert captured["enable_thinking"] is False
     assert "seed" not in captured
+
+
+def test_model_client_enforces_a_shared_hard_budget(
+    monkeypatch,
+) -> None:
+    monkeypatch.setenv("TEST_MODEL_KEY", "not-a-secret")
+
+    def fake_urlopen(_request, timeout):
+        del timeout
+        return _FakeHTTPResponse(
+            {
+                "id": "budget-response",
+                "choices": [
+                    {
+                        "message": {"content": '{"ok":true}'},
+                        "finish_reason": "stop",
+                    }
+                ],
+                "usage": {
+                    "prompt_tokens": 1_000_000,
+                    "completion_tokens": 1_000_000,
+                },
+            }
+        )
+
+    monkeypatch.setattr(
+        "benchmarks.molhands_bench.model_client.urlopen",
+        fake_urlopen,
+    )
+    budget = CostBudget(2.5)
+    client = OpenAICompatibleModelClient(
+        model="test-model",
+        base_url="https://example.invalid/v1",
+        api_key_env="TEST_MODEL_KEY",
+        fallback_api_key_envs=(),
+        input_cost_per_million=1.0,
+        output_cost_per_million=2.0,
+        budget=budget,
+    )
+    completion = client.complete([{"role": "user", "content": "test"}])
+    assert completion.estimated_cost == 3.0
+    assert budget.spent_cny == 3.0
+    try:
+        client.complete([{"role": "user", "content": "again"}])
+    except BudgetExceededError:
+        pass
+    else:
+        raise AssertionError("budget exhaustion should stop the next call")
 
 
 def test_model_client_supports_responses_wire_api(monkeypatch) -> None:

@@ -1,0 +1,1608 @@
+{
+  "aggregates": {
+    "DeepSeek-V4.1-Flash": {
+      "molhands": {
+        "call_count": 558,
+        "claim_status": {
+          "not_applicable": 270
+        },
+        "claimed_edit_runs": 0,
+        "claimed_parent_unchanged_rate": null,
+        "estimated_cost_cny": 1.297699,
+        "evaluations": 270,
+        "input_tokens": 1238795,
+        "output_tokens": 29452,
+        "parent_clusters": 34,
+        "success": 240,
+        "success_ci95": [
+          0.8072289156626506,
+          0.9662447257383966
+        ],
+        "success_rate": 0.8888888888888888,
+        "total_tokens": 1268247
+      },
+      "typed_tools": {
+        "call_count": 558,
+        "claim_status": {
+          "not_applicable": 270
+        },
+        "claimed_edit_runs": 0,
+        "claimed_parent_unchanged_rate": null,
+        "estimated_cost_cny": 1.231114,
+        "evaluations": 270,
+        "input_tokens": 1193876,
+        "output_tokens": 18619,
+        "parent_clusters": 34,
+        "success": 270,
+        "success_ci95": [
+          1.0,
+          1.0
+        ],
+        "success_rate": 1.0,
+        "total_tokens": 1212495
+      }
+    },
+    "GLM-4-FlashX": {
+      "molhands": {
+        "call_count": 488,
+        "claim_status": {
+          "not_applicable": 270
+        },
+        "claimed_edit_runs": 0,
+        "claimed_parent_unchanged_rate": null,
+        "estimated_cost_cny": 0.10360130000000001,
+        "evaluations": 270,
+        "input_tokens": 1008244,
+        "output_tokens": 27769,
+        "parent_clusters": 34,
+        "success": 165,
+        "success_ci95": [
+          0.45555555555555555,
+          0.7666666666666667
+        ],
+        "success_rate": 0.6111111111111112,
+        "total_tokens": 1036013
+      },
+      "typed_tools": {
+        "call_count": 486,
+        "claim_status": {
+          "not_applicable": 270
+        },
+        "claimed_edit_runs": 0,
+        "claimed_parent_unchanged_rate": null,
+        "estimated_cost_cny": 0.10031670000000001,
+        "evaluations": 270,
+        "input_tokens": 986952,
+        "output_tokens": 16215,
+        "parent_clusters": 34,
+        "success": 195,
+        "success_ci95": [
+          0.5428571428571428,
+          0.896551724137931
+        ],
+        "success_rate": 0.7222222222222222,
+        "total_tokens": 1003167
+      }
+    },
+    "Qwen3.8-Flash": {
+      "molhands": {
+        "call_count": 558,
+        "claim_status": {
+          "not_applicable": 270
+        },
+        "claimed_edit_runs": 0,
+        "claimed_parent_unchanged_rate": null,
+        "estimated_cost_cny": 1.274477,
+        "evaluations": 270,
+        "input_tokens": 1195853,
+        "output_tokens": 39312,
+        "parent_clusters": 34,
+        "success": 270,
+        "success_ci95": [
+          1.0,
+          1.0
+        ],
+        "success_rate": 1.0,
+        "total_tokens": 1235165
+      },
+      "typed_tools": {
+        "call_count": 558,
+        "claim_status": {
+          "not_applicable": 270
+        },
+        "claimed_edit_runs": 0,
+        "claimed_parent_unchanged_rate": null,
+        "estimated_cost_cny": 1.178643,
+        "evaluations": 270,
+        "input_tokens": 1129755,
+        "output_tokens": 24444,
+        "parent_clusters": 34,
+        "success": 270,
+        "success_ci95": [
+          1.0,
+          1.0
+        ],
+        "success_rate": 1.0,
+        "total_tokens": 1154199
+      }
+    }
+  },
+  "arms": [
+    "typed_tools",
+    "molhands"
+  ],
+  "bootstrap_iterations": 4000,
+  "bootstrap_seed": 20261204,
+  "complexity_analysis": {
+    "bins": [
+      {
+        "arms": {
+          "molhands": {
+            "evaluations": 387,
+            "success": 285,
+            "success_rate": 0.7364341085271318
+          },
+          "typed_tools": {
+            "evaluations": 387,
+            "success": 315,
+            "success_rate": 0.813953488372093
+          }
+        },
+        "family_counts": {
+          "atom_edit": 1,
+          "bond_edit": 1,
+          "fused_ring": 16,
+          "multistep": 24,
+          "substructure_replace": 1
+        },
+        "label": "<=6",
+        "maximum_heavy_atoms": 6,
+        "minimum_heavy_atoms": 0,
+        "molhands_minus_arm": {
+          "typed_tools": -0.07751937984496127
+        },
+        "parent_heavy_atom_mean": 4.604651162790698,
+        "task_count": 43
+      },
+      {
+        "arms": {
+          "molhands": {
+            "evaluations": 99,
+            "success": 90,
+            "success_rate": 0.9090909090909091
+          },
+          "typed_tools": {
+            "evaluations": 99,
+            "success": 99,
+            "success_rate": 1.0
+          }
+        },
+        "family_counts": {
+          "atom_edit": 3,
+          "bond_edit": 3,
+          "fused_ring": 2,
+          "substructure_replace": 3
+        },
+        "label": "7--14",
+        "maximum_heavy_atoms": 14,
+        "minimum_heavy_atoms": 7,
+        "molhands_minus_arm": {
+          "typed_tools": -0.09090909090909094
+        },
+        "parent_heavy_atom_mean": 8.181818181818182,
+        "task_count": 11
+      },
+      {
+        "arms": {
+          "molhands": {
+            "evaluations": 171,
+            "success": 161,
+            "success_rate": 0.9415204678362573
+          },
+          "typed_tools": {
+            "evaluations": 171,
+            "success": 168,
+            "success_rate": 0.9824561403508771
+          }
+        },
+        "family_counts": {
+          "atom_edit": 6,
+          "bond_edit": 7,
+          "substructure_replace": 6
+        },
+        "label": "15--54",
+        "maximum_heavy_atoms": 54,
+        "minimum_heavy_atoms": 15,
+        "molhands_minus_arm": {
+          "typed_tools": -0.040935672514619825
+        },
+        "parent_heavy_atom_mean": 34.31578947368421,
+        "task_count": 19
+      },
+      {
+        "arms": {
+          "molhands": {
+            "evaluations": 153,
+            "success": 139,
+            "success_rate": 0.9084967320261438
+          },
+          "typed_tools": {
+            "evaluations": 153,
+            "success": 153,
+            "success_rate": 1.0
+          }
+        },
+        "family_counts": {
+          "atom_edit": 6,
+          "bond_edit": 5,
+          "substructure_replace": 6
+        },
+        "label": ">=55",
+        "maximum_heavy_atoms": null,
+        "minimum_heavy_atoms": 55,
+        "molhands_minus_arm": {
+          "typed_tools": -0.09150326797385622
+        },
+        "parent_heavy_atom_mean": 95.17647058823529,
+        "task_count": 17
+      }
+    ],
+    "caveat": "Post hoc stratification. Atom count is correlated with task family in this frozen matrix and does not identify a causal effect of molecular size.",
+    "local_edit_control": {
+      "bins": [
+        {
+          "arms": {
+            "molhands": {
+              "evaluations": 108,
+              "success": 99,
+              "success_rate": 0.9166666666666666
+            },
+            "typed_tools": {
+              "evaluations": 108,
+              "success": 108,
+              "success_rate": 1.0
+            }
+          },
+          "family_counts": {
+            "atom_edit": 4,
+            "bond_edit": 4,
+            "substructure_replace": 4
+          },
+          "label": "3--10",
+          "maximum_heavy_atoms": 10,
+          "minimum_heavy_atoms": 3,
+          "molhands_minus_arm": {
+            "typed_tools": -0.08333333333333337
+          },
+          "parent_heavy_atom_mean": 6.75,
+          "task_count": 12
+        },
+        {
+          "arms": {
+            "molhands": {
+              "evaluations": 108,
+              "success": 104,
+              "success_rate": 0.9629629629629629
+            },
+            "typed_tools": {
+              "evaluations": 108,
+              "success": 105,
+              "success_rate": 0.9722222222222222
+            }
+          },
+          "family_counts": {
+            "atom_edit": 4,
+            "bond_edit": 4,
+            "substructure_replace": 4
+          },
+          "label": "11--30",
+          "maximum_heavy_atoms": 30,
+          "minimum_heavy_atoms": 11,
+          "molhands_minus_arm": {
+            "typed_tools": -0.0092592592592593
+          },
+          "parent_heavy_atom_mean": 23.416666666666668,
+          "task_count": 12
+        },
+        {
+          "arms": {
+            "molhands": {
+              "evaluations": 108,
+              "success": 96,
+              "success_rate": 0.8888888888888888
+            },
+            "typed_tools": {
+              "evaluations": 108,
+              "success": 108,
+              "success_rate": 1.0
+            }
+          },
+          "family_counts": {
+            "atom_edit": 4,
+            "bond_edit": 4,
+            "substructure_replace": 4
+          },
+          "label": "31--80",
+          "maximum_heavy_atoms": 80,
+          "minimum_heavy_atoms": 31,
+          "molhands_minus_arm": {
+            "typed_tools": -0.11111111111111116
+          },
+          "parent_heavy_atom_mean": 56.25,
+          "task_count": 12
+        },
+        {
+          "arms": {
+            "molhands": {
+              "evaluations": 108,
+              "success": 100,
+              "success_rate": 0.9259259259259259
+            },
+            "typed_tools": {
+              "evaluations": 108,
+              "success": 108,
+              "success_rate": 1.0
+            }
+          },
+          "family_counts": {
+            "atom_edit": 4,
+            "bond_edit": 4,
+            "substructure_replace": 4
+          },
+          "label": "81--140",
+          "maximum_heavy_atoms": 140,
+          "minimum_heavy_atoms": 81,
+          "molhands_minus_arm": {
+            "typed_tools": -0.07407407407407407
+          },
+          "parent_heavy_atom_mean": 109.5,
+          "task_count": 12
+        }
+      ],
+      "families": [
+        "atom_edit",
+        "bond_edit",
+        "substructure_replace"
+      ],
+      "overall": {
+        "arms": {
+          "molhands": {
+            "evaluations": 432,
+            "success": 399,
+            "success_rate": 0.9236111111111112
+          },
+          "typed_tools": {
+            "evaluations": 432,
+            "success": 429,
+            "success_rate": 0.9930555555555556
+          }
+        },
+        "family_counts": {
+          "atom_edit": 16,
+          "bond_edit": 16,
+          "substructure_replace": 16
+        },
+        "label": "all",
+        "maximum_heavy_atoms": null,
+        "minimum_heavy_atoms": null,
+        "molhands_minus_arm": {
+          "typed_tools": -0.06944444444444442
+        },
+        "parent_heavy_atom_mean": 48.979166666666664,
+        "task_count": 48
+      },
+      "tasks": {
+        "size-100-bacitracin-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 100
+        },
+        "size-100-bacitracin-atom-1": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 100
+        },
+        "size-100-bacitracin-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 100
+        },
+        "size-100-bacitracin-bond-1": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 100
+        },
+        "size-100-bacitracin-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 7,
+              "success_rate": 0.7777777777777778
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 100
+        },
+        "size-100-bacitracin-replace-1": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 6,
+              "success_rate": 0.6666666666666666
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 100
+        },
+        "size-108-it-4f-non-fullerene-acceptor-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 108
+        },
+        "size-108-it-4f-non-fullerene-acceptor-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 108
+        },
+        "size-108-it-4f-non-fullerene-acceptor-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 8,
+              "success_rate": 0.8888888888888888
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 108
+        },
+        "size-130-ieico-4f-non-fullerene-acceptor-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 130
+        },
+        "size-130-ieico-4f-non-fullerene-acceptor-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 130
+        },
+        "size-130-ieico-4f-non-fullerene-acceptor-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 7,
+              "success_rate": 0.7777777777777778
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 130
+        },
+        "size-20-linoleic-acid-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 20
+        },
+        "size-20-linoleic-acid-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 20
+        },
+        "size-20-linoleic-acid-bond-1": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 20
+        },
+        "size-20-linoleic-acid-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 20
+        },
+        "size-20-linoleic-acid-replace-1": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 20
+        },
+        "size-23-trehalose-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 23
+        },
+        "size-23-trehalose-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 6,
+              "success_rate": 0.6666666666666666
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 6,
+              "success_rate": 0.6666666666666666
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 23
+        },
+        "size-25-berberine-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 25
+        },
+        "size-25-berberine-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 25
+        },
+        "size-25-berberine-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 8,
+              "success_rate": 0.8888888888888888
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 25
+        },
+        "size-30-leupeptin-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 30
+        },
+        "size-30-leupeptin-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 30
+        },
+        "size-47-dmac-dps-tadf-emitter-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 47
+        },
+        "size-5-tetrahydrofuran-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 5
+        },
+        "size-5-tetrahydrofuran-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 5
+        },
+        "size-5-tetrahydrofuran-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 5
+        },
+        "size-54-dopc-phospholipid-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 54
+        },
+        "size-54-dopc-phospholipid-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 54
+        },
+        "size-54-dopc-phospholipid-bond-1": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 54
+        },
+        "size-54-dopc-phospholipid-bond-2": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 54
+        },
+        "size-54-dopc-phospholipid-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 6,
+              "success_rate": 0.6666666666666666
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 54
+        },
+        "size-54-dopc-phospholipid-replace-1": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 6,
+              "success_rate": 0.6666666666666666
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 54
+        },
+        "size-56-czdba-tadf-emitter-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 56
+        },
+        "size-62-4czpn-tadf-emitter-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 6,
+              "success_rate": 0.6666666666666666
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 62
+        },
+        "size-62-paclitaxel-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 62
+        },
+        "size-62-paclitaxel-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 62
+        },
+        "size-62-paclitaxel-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 6,
+              "success_rate": 0.6666666666666666
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 62
+        },
+        "size-7-fluoroethylene-carbonate-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 7
+        },
+        "size-7-fluoroethylene-carbonate-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 7
+        },
+        "size-7-fluoroethylene-carbonate-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 6,
+              "success_rate": 0.6666666666666666
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 7
+        },
+        "size-7-propylene-carbonate-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 7
+        },
+        "size-7-propylene-carbonate-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 7
+        },
+        "size-7-propylene-carbonate-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 6,
+              "success_rate": 0.6666666666666666
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 7
+        },
+        "size-8-diethyl-carbonate-atom-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "atom_edit",
+          "parent_heavy_atoms": 8
+        },
+        "size-8-diethyl-carbonate-bond-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "bond_edit",
+          "parent_heavy_atoms": 8
+        },
+        "size-8-diethyl-carbonate-replace-0": {
+          "arms": {
+            "molhands": {
+              "evaluations": 9,
+              "success": 6,
+              "success_rate": 0.6666666666666666
+            },
+            "typed_tools": {
+              "evaluations": 9,
+              "success": 9,
+              "success_rate": 1.0
+            }
+          },
+          "family": "substructure_replace",
+          "parent_heavy_atoms": 8
+        }
+      }
+    },
+    "metric": "maximum parent heavy-atom count",
+    "overall": {
+      "arms": {
+        "molhands": {
+          "evaluations": 810,
+          "success": 675,
+          "success_rate": 0.8333333333333334
+        },
+        "typed_tools": {
+          "evaluations": 810,
+          "success": 735,
+          "success_rate": 0.9074074074074074
+        }
+      },
+      "family_counts": {
+        "atom_edit": 16,
+        "bond_edit": 16,
+        "fused_ring": 18,
+        "multistep": 24,
+        "substructure_replace": 16
+      },
+      "label": "all",
+      "maximum_heavy_atoms": null,
+      "minimum_heavy_atoms": null,
+      "molhands_minus_arm": {
+        "typed_tools": -0.07407407407407407
+      },
+      "parent_heavy_atom_mean": 28.42222222222222,
+      "task_count": 90
+    },
+    "tasks": {
+      "fusion-generalization-biphenyl-pyrimidine-c-c": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 12
+      },
+      "fusion-generalization-isothiazole125-imidazole-c-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 5
+      },
+      "fusion-generalization-oxadiazole134-imidazole-c-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 5
+      },
+      "fusion-generalization-oxadiazole134-indole-c-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 5
+      },
+      "fusion-generalization-phenylpyridine-thiophene-c-c": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 12
+      },
+      "fusion-generalization-pyrazine-furan-c-c": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 6
+      },
+      "fusion-generalization-pyrimidine-thiophene-c-c": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 6
+      },
+      "fusion-generalization-tetrazole-imidazole-c-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 5
+      },
+      "fusion-generalization-tetrazole-triazole123-n-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 5
+      },
+      "fusion-generalization-thiadiazole134-imidazole-c-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 5
+      },
+      "fusion-generalization-thiadiazole134-indole-c-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 5
+      },
+      "fusion-generalization-thiophene-pyridine-c-c": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 5
+      },
+      "fusion-generalization-triazine124-pyridazine-n-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 6
+      },
+      "fusion-generalization-triazine124-tetrazole-n-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 6
+      },
+      "fusion-generalization-triazine135-imidazole-c-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 6
+      },
+      "fusion-generalization-triazine135-pyrazole-c-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 6
+      },
+      "fusion-generalization-triazine135-pyrrole-c-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 6
+      },
+      "fusion-generalization-triazole124-pyridine-c-n": {
+        "family": "fused_ring",
+        "parent_heavy_atoms": 5
+      },
+      "mixed-trajectory-methyl-n-cl-steps-2": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-n-cl-steps-4": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-n-cl-steps-6": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-n-cl-steps-8": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-n-f-steps-2": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-n-f-steps-4": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-n-f-steps-6": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-n-f-steps-8": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-br-steps-2": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-br-steps-4": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-br-steps-6": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-br-steps-8": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-cl-steps-2": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-cl-steps-4": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-cl-steps-6": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-cl-steps-8": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-f-steps-2": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-f-steps-4": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-f-steps-6": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-o-f-steps-8": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-s-f-steps-2": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-s-f-steps-4": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-s-f-steps-6": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "mixed-trajectory-methyl-s-f-steps-8": {
+        "family": "multistep",
+        "parent_heavy_atoms": 4
+      },
+      "size-100-bacitracin-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 100
+      },
+      "size-100-bacitracin-atom-1": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 100
+      },
+      "size-100-bacitracin-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 100
+      },
+      "size-100-bacitracin-bond-1": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 100
+      },
+      "size-100-bacitracin-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 100
+      },
+      "size-100-bacitracin-replace-1": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 100
+      },
+      "size-108-it-4f-non-fullerene-acceptor-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 108
+      },
+      "size-108-it-4f-non-fullerene-acceptor-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 108
+      },
+      "size-108-it-4f-non-fullerene-acceptor-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 108
+      },
+      "size-130-ieico-4f-non-fullerene-acceptor-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 130
+      },
+      "size-130-ieico-4f-non-fullerene-acceptor-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 130
+      },
+      "size-130-ieico-4f-non-fullerene-acceptor-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 130
+      },
+      "size-20-linoleic-acid-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 20
+      },
+      "size-20-linoleic-acid-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 20
+      },
+      "size-20-linoleic-acid-bond-1": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 20
+      },
+      "size-20-linoleic-acid-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 20
+      },
+      "size-20-linoleic-acid-replace-1": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 20
+      },
+      "size-23-trehalose-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 23
+      },
+      "size-23-trehalose-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 23
+      },
+      "size-25-berberine-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 25
+      },
+      "size-25-berberine-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 25
+      },
+      "size-25-berberine-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 25
+      },
+      "size-30-leupeptin-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 30
+      },
+      "size-30-leupeptin-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 30
+      },
+      "size-47-dmac-dps-tadf-emitter-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 47
+      },
+      "size-5-tetrahydrofuran-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 5
+      },
+      "size-5-tetrahydrofuran-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 5
+      },
+      "size-5-tetrahydrofuran-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 5
+      },
+      "size-54-dopc-phospholipid-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 54
+      },
+      "size-54-dopc-phospholipid-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 54
+      },
+      "size-54-dopc-phospholipid-bond-1": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 54
+      },
+      "size-54-dopc-phospholipid-bond-2": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 54
+      },
+      "size-54-dopc-phospholipid-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 54
+      },
+      "size-54-dopc-phospholipid-replace-1": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 54
+      },
+      "size-56-czdba-tadf-emitter-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 56
+      },
+      "size-62-4czpn-tadf-emitter-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 62
+      },
+      "size-62-paclitaxel-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 62
+      },
+      "size-62-paclitaxel-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 62
+      },
+      "size-62-paclitaxel-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 62
+      },
+      "size-7-fluoroethylene-carbonate-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 7
+      },
+      "size-7-fluoroethylene-carbonate-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 7
+      },
+      "size-7-fluoroethylene-carbonate-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 7
+      },
+      "size-7-propylene-carbonate-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 7
+      },
+      "size-7-propylene-carbonate-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 7
+      },
+      "size-7-propylene-carbonate-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 7
+      },
+      "size-8-diethyl-carbonate-atom-0": {
+        "family": "atom_edit",
+        "parent_heavy_atoms": 8
+      },
+      "size-8-diethyl-carbonate-bond-0": {
+        "family": "bond_edit",
+        "parent_heavy_atoms": 8
+      },
+      "size-8-diethyl-carbonate-replace-0": {
+        "family": "substructure_replace",
+        "parent_heavy_atoms": 8
+      }
+    },
+    "unit": "evaluation"
+  },
+  "models": [
+    "DeepSeek-V4.1-Flash",
+    "GLM-4-FlashX",
+    "Qwen3.8-Flash"
+  ],
+  "paired_differences": {
+    "DeepSeek-V4.1-Flash": {
+      "typed_tools": {
+        "comparison_only": 30,
+        "difference_ci95": [
+          -0.1935483870967742,
+          -0.03409090909090909
+        ],
+        "full_only": 0,
+        "joined_evaluations": 270,
+        "mean_difference": -0.1111111111111111
+      }
+    },
+    "GLM-4-FlashX": {
+      "typed_tools": {
+        "comparison_only": 30,
+        "difference_ci95": [
+          -0.17204301075268819,
+          -0.051587301587301584
+        ],
+        "full_only": 0,
+        "joined_evaluations": 270,
+        "mean_difference": -0.1111111111111111
+      }
+    },
+    "Qwen3.8-Flash": {
+      "typed_tools": {
+        "comparison_only": 0,
+        "difference_ci95": [
+          0.0,
+          0.0
+        ],
+        "full_only": 0,
+        "joined_evaluations": 270,
+        "mean_difference": 0.0
+      }
+    }
+  },
+  "schema_version": "molhands-publication-analysis.v1",
+  "task_count": 90,
+  "task_set_sha256": [
+    "314750eb01e841d5a43800ea30579c432d504c696cca1522b62d2526b8d452b9"
+  ],
+  "unit_of_inference": "parent-structure cluster"
+}

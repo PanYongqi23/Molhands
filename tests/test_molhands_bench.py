@@ -67,7 +67,7 @@ def test_matching_structure_is_success_and_other_structure_is_semantic_failure()
     assert mismatch.status == "valid_but_wrong"
 
 
-def test_reject_oracle_requires_the_expected_error() -> None:
+def test_reject_oracle_scores_semantic_rejection_without_internal_error_names() -> None:
     task = Task(
         task_id="reject-smoke",
         family="reject",
@@ -97,12 +97,19 @@ def test_reject_oracle_requires_the_expected_error() -> None:
         task,
         Submission(
             outcome="rejected",
-            error_type="InvalidStructureError",
-            message="the specified atom pair is not bonded",
+            error_type="missing_bond",
+            message="the requested atom pair has no bond",
         ),
         baseline="test",
     )
     assert rejected.status == "success"
+
+    unexplained = evaluate_submission(
+        task,
+        Submission(outcome="rejected"),
+        baseline="test",
+    )
+    assert unexplained.status == "rejection_mismatch"
 
 
 def test_all_development_oracles_accept_reference_outputs() -> None:

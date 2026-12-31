@@ -1,0 +1,355 @@
+{
+  "arms": [
+    {
+      "arm": "freeform",
+      "correct_record": 67,
+      "label": "Free-form SMILES",
+      "no_record": 48,
+      "rejected_failed_invalid": 5
+    },
+    {
+      "arm": "checked",
+      "correct_record": 64,
+      "label": "Checked SMILES",
+      "no_record": 11,
+      "rejected_failed_invalid": 45
+    },
+    {
+      "arm": "rdkit_code",
+      "correct_record": 78,
+      "label": "RDKit code",
+      "no_record": 2,
+      "rejected_failed_invalid": 40
+    },
+    {
+      "arm": "rdkit_mcp",
+      "correct_record": 117,
+      "label": "Generic RDKit MCP",
+      "no_record": 3,
+      "rejected_failed_invalid": 0
+    },
+    {
+      "arm": "typed_tools",
+      "correct_record": 120,
+      "label": "MolHands short labels",
+      "no_record": 0,
+      "rejected_failed_invalid": 0
+    },
+    {
+      "arm": "molhands",
+      "correct_record": 120,
+      "label": "MolHands persistent IDs",
+      "no_record": 0,
+      "rejected_failed_invalid": 0
+    }
+  ],
+  "asset_provenance": {
+    "chart_bounds": [
+      0.492,
+      0.6,
+      0.492,
+      0.318
+    ],
+    "chart_renderer": "Matplotlib _panel_b",
+    "figure_size_inches": [
+      5.19,
+      4.15
+    ],
+    "layout_pt": {
+      "labels": [
+        {
+          "align": "left",
+          "bold": true,
+          "color": "#1D2730",
+          "size": 9.0,
+          "text": "a",
+          "x": 4,
+          "y": 9.7
+        },
+        {
+          "align": "left",
+          "bold": true,
+          "color": "#1D2730",
+          "size": 8.2,
+          "text": "Exact structure lookup in OPV-DB",
+          "x": 13,
+          "y": 9.7
+        },
+        {
+          "align": "center",
+          "bold": true,
+          "color": "#1D2730",
+          "size": 7.2,
+          "text": "Parent molecule",
+          "x": 125,
+          "y": 29
+        },
+        {
+          "align": "center",
+          "bold": false,
+          "color": "#1D2730",
+          "size": 7.2,
+          "text": "Replace O with S",
+          "x": 125,
+          "y": 40
+        },
+        {
+          "align": "center",
+          "bold": true,
+          "color": "#1D2730",
+          "size": 7.2,
+          "text": "Unchanged parent",
+          "x": 45,
+          "y": 69
+        },
+        {
+          "align": "center",
+          "bold": true,
+          "color": "#1D2730",
+          "size": 7.2,
+          "text": "Exact target",
+          "x": 131,
+          "y": 69
+        },
+        {
+          "align": "center",
+          "bold": true,
+          "color": "#7A4E00",
+          "size": 7.2,
+          "text": "No record",
+          "x": 50,
+          "y": 119
+        },
+        {
+          "align": "center",
+          "bold": true,
+          "color": "#096176",
+          "size": 7.2,
+          "text": "1.24% PCE",
+          "x": 136,
+          "y": 119
+        },
+        {
+          "align": "left",
+          "bold": true,
+          "color": "#1D2730",
+          "size": 9.0,
+          "text": "c",
+          "x": 4,
+          "y": 146
+        },
+        {
+          "align": "left",
+          "bold": true,
+          "color": "#1D2730",
+          "size": 8.2,
+          "text": "Replace O with S at atom 35",
+          "x": 13,
+          "y": 146
+        },
+        {
+          "align": "right",
+          "bold": false,
+          "color": "#65757E",
+          "size": 7.2,
+          "text": "Qwen3.8-Flash",
+          "x": 368,
+          "y": 146
+        },
+        {
+          "align": "left",
+          "bold": true,
+          "color": "#7A4E00",
+          "size": 8.2,
+          "text": "Free-form SMILES",
+          "x": 7,
+          "y": 162
+        },
+        {
+          "align": "right",
+          "bold": false,
+          "color": "#7A4E00",
+          "size": 7.2,
+          "text": "Parent unchanged",
+          "x": 179,
+          "y": 162
+        },
+        {
+          "align": "left",
+          "bold": true,
+          "color": "#096176",
+          "size": 8.2,
+          "text": "MolHands",
+          "x": 193,
+          "y": 162
+        },
+        {
+          "align": "right",
+          "bold": false,
+          "color": "#096176",
+          "size": 7.2,
+          "text": "Exact target",
+          "x": 365,
+          "y": 162
+        },
+        {
+          "align": "center",
+          "bold": true,
+          "color": "#7A4E00",
+          "size": 7.2,
+          "text": "No OPV-DB record",
+          "x": 98,
+          "y": 287
+        },
+        {
+          "align": "center",
+          "bold": true,
+          "color": "#096176",
+          "size": 7.2,
+          "text": "Reported PCE 10.4%",
+          "x": 284,
+          "y": 287
+        }
+      ],
+      "molecules": [
+        {
+          "box_pt": [
+            10,
+            20,
+            70,
+            28
+          ],
+          "name": "Fig4a_parent",
+          "smiles": "CCCCCCc1ccoc1"
+        },
+        {
+          "box_pt": [
+            10,
+            78,
+            70,
+            28
+          ],
+          "name": "Fig4a_parent",
+          "smiles": "CCCCCCc1ccoc1"
+        },
+        {
+          "box_pt": [
+            96,
+            78,
+            70,
+            28
+          ],
+          "name": "Fig4a_exact_target",
+          "smiles": "CCCCCCc1ccsc1"
+        },
+        {
+          "box_pt": [
+            5,
+            168,
+            176,
+            111
+          ],
+          "name": "Fig4c_parent",
+          "smiles": "CCCCC(CC)COC(=O)c1sc2csc(-c3cc4c(-c5ccc(CC(CC)CCCC)s5)c5occc5c(-c5ccc(CC(CC)CCCC)s5)c4s3)c2c1F"
+        },
+        {
+          "box_pt": [
+            191,
+            168,
+            176,
+            111
+          ],
+          "name": "Fig4c_exact_target",
+          "smiles": "CCCCC(CC)COC(=O)c1sc2csc(-c3cc4c(-c5ccc(CC(CC)CCCC)s5)c5sccc5c(-c5ccc(CC(CC)CCCC)s5)c4s3)c2c1F"
+        }
+      ]
+    },
+    "molecule_source": "recorded canonical SMILES; RDKit CoordGen",
+    "png_dpi": 600,
+    "typography": {
+      "body_pt": 7.2,
+      "heading_pt": 8.2,
+      "panel_letter_pt": 9.0
+    }
+  },
+  "composition_version": 3,
+  "example": {
+    "atom_index": 35,
+    "freeform_smiles": "CCCCC(CC)COC(=O)c1sc2csc(-c3cc4c(-c5ccc(CC(CC)CCCC)s5)c5occc5c(-c5ccc(CC(CC)CCCC)s5)c4s3)c2c1F",
+    "freeform_status": "valid_but_wrong",
+    "model": "Qwen3.8-Flash",
+    "molhands_smiles": "CCCCC(CC)COC(=O)c1sc2csc(-c3cc4c(-c5ccc(CC(CC)CCCC)s5)c5sccc5c(-c5ccc(CC(CC)CCCC)s5)c4s3)c2c1F",
+    "molhands_status": "success",
+    "new_element": "S",
+    "parent_smiles": "CCCCC(CC)COC(=O)c1sc2csc(-c3cc4c(-c5ccc(CC(CC)CCCC)s5)c5occc5c(-c5ccc(CC(CC)CCCC)s5)c4s3)c2c1F",
+    "pce_max_percent": 10.4,
+    "target_smiles": "CCCCC(CC)COC(=O)c1sc2csc(-c3cc4c(-c5ccc(CC(CC)CCCC)s5)c5sccc5c(-c5ccc(CC(CC)CCCC)s5)c4s3)c2c1F",
+    "task": {
+      "difficulty": "medium",
+      "family": "atom_edit",
+      "instruction": "Starting from the parent molecule, change atom index 35 from O to S. Keep every other atom, bond, and stereocenter unchanged.",
+      "operation": "mutate_atom",
+      "operation_arguments": {
+        "atom_index": 35,
+        "new_element": "S"
+      },
+      "oracle": {
+        "expected_error_any_contains": [],
+        "expected_error_contains": [],
+        "expected_error_types": [],
+        "expected_smiles": [
+          "CCCCC(CC)COC(=O)c1sc2csc(-c3cc4c(-c5ccc(CC(CC)CCCC)s5)c5sccc5c(-c5ccc(CC(CC)CCCC)s5)c4s3)c2c1F"
+        ],
+        "kind": "exact",
+        "require_error_type": true
+      },
+      "parent_smiles": [
+        "CCCCC(CC)COC(=O)c1sc2csc(-c3cc4c(-c5ccc(CC(CC)CCCC)s5)c5occc5c(-c5ccc(CC(CC)CCCC)s5)c4s3)c2c1F"
+      ],
+      "schema_version": "molhands-edit-task.v1",
+      "source": "public-opvdb-v2.0.0-derived-v1",
+      "split": "test",
+      "tags": [
+        "public-source=opvdb-v2.0.0",
+        "source-doi=https://doi.org/10.5281/zenodo.23951239",
+        "edit-class=o_to_s",
+        "pce-max-percent=10.4000",
+        "pce-quartile=2",
+        "record-id=2554229ecdb16752",
+        "association-count=9",
+        "downstream=exact-record-query"
+      ],
+      "task_id": "public-opvdb-o_to_s-2554229ecdb16752"
+    }
+  },
+  "figure": "paper_fig6_applications",
+  "models": [
+    "DeepSeek-V4.1-Flash",
+    "GLM-4-FlashX",
+    "Qwen3.8-Flash"
+  ],
+  "overview_example": {
+    "association_count": 4,
+    "atom_index": 9,
+    "dois": [
+      "10.1039/d1tc02641k"
+    ],
+    "instruction": "Starting from the parent molecule, change the highlighted atom from O to S. Keep every other atom and bond unchanged.",
+    "new_element": "S",
+    "parent_smiles": "CCCCCCc1ccoc1",
+    "pce_max_percent": 1.24,
+    "record_id": "66569",
+    "row_ids": [
+      "66569",
+      "66571",
+      "66573",
+      "66575"
+    ],
+    "target_smiles": "CCCCCCc1ccsc1"
+  },
+  "schema_version": "molhands-paper-fig6-downstream.v1",
+  "source": "OPV-DB v2.0.0 binary_strict_performance",
+  "source_doi": "10.5281/zenodo.23951239",
+  "source_license": "CC BY 4.0",
+  "task_count": 40
+}

@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-12-15T04:47:39+00:00",
+  "families": {
+    "atom_edit": 1,
+    "stereo_edit": 1,
+    "substructure_replace": 1
+  },
+  "file_sha256": "17866858db41874ea2bd18a92b8b3c49d187437a80f23c63bca756bdaaa21cf8",
+  "oracles": {
+    "exact": 3
+  },
+  "schema_version": "molhands-sourced-workflow-lock.v1",
+  "task_count": 3,
+  "task_file": "test_sourced_workflow_tasks.jsonl",
+  "task_set_sha256": "50e0904b9eb8e1c98a07417da449d526b0451ae339b87b72f36d4ace50a09418",
+  "workflows": {
+    "chiral": 1,
+    "materials": 1,
+    "patent": 1
+  }
+}

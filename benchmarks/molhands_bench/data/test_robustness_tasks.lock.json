@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-08T07:50:32+00:00",
+  "families": {
+    "atom_edit": 12,
+    "bond_edit": 12,
+    "fused_ring": 6,
+    "multistep": 6,
+    "stereo_edit": 12,
+    "substructure_replace": 6
+  },
+  "file_sha256": "5c9560e4f0321a321f2699ac06cf2f7acf7b1b71ce98a2187f7d92b36d21bccb",
+  "index_perturbation_tasks": 18,
+  "index_source_tasks": 9,
+  "paraphrase_tasks": 36,
+  "schema_version": "molhands-robustness-lock.v1",
+  "source_tasks": 18,
+  "task_count": 54,
+  "task_file": "test_robustness_tasks.jsonl",
+  "task_set_sha256": "e1519ff8fb75b5cc896de4195e3b6042b1f506de010a0ee1b6fbcd5433ebb850"
+}

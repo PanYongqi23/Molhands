@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-18T01:21:40+00:00",
+  "file_sha256": "aa87bff46a46d05e6222b722eb92a7b6af895a7e38419f985caf5ab88ebeeb5f",
+  "schema_version": "molhands-size-balanced-lock.v1",
+  "task_count": 48,
+  "task_file": "test_size_balanced_v2_tasks.jsonl",
+  "task_set_sha256": "581cddeb1724e83514f977d892e43a1c337a4429288f970496e09a705c6d46d8"
+}

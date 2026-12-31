@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-12-17T06:19:53+00:00",
+  "edge_kinds": {
+    "c-c": 5,
+    "c-n": 10,
+    "n-n": 3
+  },
+  "families": {
+    "fused_ring": 18
+  },
+  "schema_version": "molhands-fusion-generalization-lock.v1",
+  "sha256": "8aa2f5d4509fd8a8853a8e8af037b963533a9ca2dfaf961ab45d9a100ccf86d9",
+  "task_count": 18,
+  "task_file": "test_fusion_generalization_tasks.jsonl",
+  "templates": [
+    "furan",
+    "imidazole",
+    "imidazole",
+    "imidazole",
+    "imidazole",
+    "imidazole",
+    "indole",
+    "indole",
+    "pyrazole",
+    "pyridazine",
+    "pyridine",
+    "pyridine",
+    "pyrimidine",
+    "pyrrole",
+    "tetrazole",
+    "thiophene",
+    "thiophene",
+    "triazole-123"
+  ],
+  "unique_parents": 12,
+  "unique_templates": 11
+}

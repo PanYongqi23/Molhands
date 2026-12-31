@@ -5,7 +5,12 @@ from pathlib import Path
 import pytest
 
 from molhands import MolHands
-from molhands.chemistry import molecule_diff, structural_inventory, validate_smiles
+from molhands.chemistry import (
+    molecule_diff,
+    replace_substructure,
+    structural_inventory,
+    validate_smiles,
+)
 from molhands.errors import (
     CommitRejectedError,
     InvalidStructureError,
@@ -88,6 +93,47 @@ def test_failed_replacement_explains_fragment_valence_error(tmp_path: Path) -> N
     assert "unpaired electron" in message
     assert "new_fragment_smiles='[N]'" in message
     assert "instead of [N]" in message
+
+
+def test_replacement_uses_the_actual_parent_and_fragment_attachment_atoms() -> None:
+    inferred = replace_substructure(
+        "CC(C)(C)c1ccccc1",
+        "CC(C)(C)",
+        "OC",
+    )
+    assert len(inferred) == 1
+    assert inferred[0][0] == "COc1ccccc1"
+    assert inferred[0][1]["old_attachment_atom_index"] == 1
+    assert inferred[0][1]["old_attachment_atom_index_inferred"] is True
+
+    explicit = replace_substructure(
+        "CC(C)(C)c1ccccc1",
+        "[C](C)(C)C",
+        "CO",
+        new_attachment_atom_index=1,
+    )
+    assert len(explicit) == 1
+    assert explicit[0][0] == "COc1ccccc1"
+    assert explicit[0][1]["new_attachment_atom_index"] == 1
+
+    marked = replace_substructure(
+        "CC(C)(C)c1ccccc1",
+        "CC(C)(C)",
+        "*OC",
+    )
+    assert len(marked) == 1
+    assert marked[0][0] == "COc1ccccc1"
+    assert marked[0][1]["new_attachment_dummy"] is True
+
+
+def test_replacement_rejects_an_attachment_index_outside_the_fragment() -> None:
+    with pytest.raises(InvalidStructureError, match="new_attachment_atom_index"):
+        replace_substructure(
+            "CC(C)(C)c1ccccc1",
+            "[C](C)(C)C",
+            "CO",
+            new_attachment_atom_index=2,
+        )
 
 
 def test_a_committed_candidate_cannot_consume_another_batch_slot(tmp_path: Path) -> None:

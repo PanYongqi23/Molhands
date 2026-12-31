@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-17T08:55:10+00:00",
+  "file_sha256": "61d4ddd45b5d38423323f43628c4e681d3a42c63504fa74a5ab4649175726883",
+  "schema_version": "molhands-trajectory-gradient-lock.v1",
+  "task_count": 24,
+  "task_file": "test_trajectory_gradient_tasks.jsonl",
+  "task_set_sha256": "7fc413e689c00e28ce9048108f5bb40b57a19f6aec156debf460897e6f651b4f"
+}

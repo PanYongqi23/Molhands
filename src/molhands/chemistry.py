@@ -524,19 +524,141 @@ def replace_substructure(
     new_fragment_smiles: str,
     replace_all: bool = False,
     max_results: int = 20,
+    old_attachment_atom_index: int | None = None,
+    new_attachment_atom_index: int | None = None,
 ) -> list[tuple[str, dict[str, Any]]]:
     parent = parse_molecule(smiles)
     query = Chem.MolFromSmarts(old_smarts)
     if query is None:
         raise InvalidStructureError("old_smarts is not a valid SMARTS expression")
-    replacement = parse_molecule(new_fragment_smiles)
+    parsed_replacement = parse_molecule(new_fragment_smiles)
+    replacement = parsed_replacement
     matches = parent.GetSubstructMatches(query)
     if not matches:
         raise InvalidStructureError("old_smarts does not match the parent structure")
+
+    if old_attachment_atom_index is not None and (
+        isinstance(old_attachment_atom_index, bool)
+        or not isinstance(old_attachment_atom_index, int)
+        or not 0 <= old_attachment_atom_index < query.GetNumAtoms()
+    ):
+        raise InvalidStructureError(
+            "old_attachment_atom_index must be a zero-based atom index in "
+            "old_smarts"
+        )
+    if new_attachment_atom_index is not None and (
+        isinstance(new_attachment_atom_index, bool)
+        or not isinstance(new_attachment_atom_index, int)
+        or not 0 <= new_attachment_atom_index < parsed_replacement.GetNumAtoms()
+    ):
+        raise InvalidStructureError(
+            "new_attachment_atom_index must be a zero-based atom index in "
+            "new_fragment_smiles"
+        )
+
+    inferred_old_attachment: int | None = None
+    if old_attachment_atom_index is None:
+        boundary_sets: list[set[int]] = []
+        for match in matches:
+            matched_parent_atoms = set(match)
+            boundary_atoms = {
+                query_index
+                for query_index, parent_index in enumerate(match)
+                if any(
+                    neighbor.GetIdx() not in matched_parent_atoms
+                    for neighbor in parent.GetAtomWithIdx(parent_index).GetNeighbors()
+                )
+            }
+            boundary_sets.append(boundary_atoms)
+        if any(boundary_sets):
+            if not all(len(boundary) == 1 for boundary in boundary_sets):
+                raise InvalidStructureError(
+                    "old_attachment_atom_index is required when a match has "
+                    "more than one parent-side attachment atom"
+                )
+            candidates = set().union(*boundary_sets)
+            if len(candidates) != 1:
+                raise InvalidStructureError(
+                    "old_attachment_atom_index is required when matches use "
+                    "different parent-side attachment atoms"
+                )
+            inferred_old_attachment = next(iter(candidates))
+            old_attachment_atom_index = inferred_old_attachment
+
+    query_for_replacement = query
+    if old_attachment_atom_index not in {None, 0}:
+        query_for_replacement = Chem.RenumberAtoms(
+            query,
+            [
+                old_attachment_atom_index,
+                *(
+                    index
+                    for index in range(query.GetNumAtoms())
+                    if index != old_attachment_atom_index
+                ),
+            ],
+        )
+
+    dummy_atoms = [
+        atom.GetIdx()
+        for atom in replacement.GetAtoms()
+        if atom.GetAtomicNum() == 0
+    ]
+    used_attachment_dummy = bool(dummy_atoms)
+    if dummy_atoms:
+        if len(dummy_atoms) != 1:
+            raise InvalidStructureError(
+                "new_fragment_smiles must contain at most one attachment dummy "
+                "atom (*)"
+            )
+        dummy_index = dummy_atoms[0]
+        dummy_neighbors = [
+            neighbor.GetIdx()
+            for neighbor in replacement.GetAtomWithIdx(dummy_index).GetNeighbors()
+        ]
+        if len(dummy_neighbors) != 1:
+            raise InvalidStructureError(
+                "the attachment dummy atom (*) must have exactly one neighbor"
+            )
+        original_neighbor = dummy_neighbors[0]
+        if (
+            new_attachment_atom_index is not None
+            and new_attachment_atom_index != original_neighbor
+        ):
+            raise InvalidStructureError(
+                "new_attachment_atom_index conflicts with the attachment dummy "
+                "atom (*)"
+            )
+        replacement_writer = Chem.RWMol(replacement)
+        replacement_writer.RemoveAtom(dummy_index)
+        replacement = replacement_writer.GetMol()
+        Chem.SanitizeMol(replacement)
+        effective_new_attachment = original_neighbor - int(
+            original_neighbor > dummy_index
+        )
+    else:
+        effective_new_attachment = (
+            0 if new_attachment_atom_index is None else new_attachment_atom_index
+        )
+
+    replacement_for_replacement = replacement
+    if effective_new_attachment != 0:
+        replacement_for_replacement = Chem.RenumberAtoms(
+            replacement,
+            [
+                effective_new_attachment,
+                *(
+                    index
+                    for index in range(replacement.GetNumAtoms())
+                    if index != effective_new_attachment
+                ),
+            ],
+        )
+
     products = Chem.ReplaceSubstructs(
         parent,
-        query,
-        replacement,
+        query_for_replacement,
+        replacement_for_replacement,
         replaceAll=replace_all,
     )
     rows: list[tuple[str, dict[str, Any]]] = []
@@ -556,9 +678,15 @@ def replace_substructure(
                 {
                     "parent": canonicalize(parent),
                     "old_smarts": old_smarts,
-                    "new_fragment_smiles": canonicalize(replacement),
+                    "new_fragment_smiles": canonicalize(parsed_replacement),
                     "replace_all": replace_all,
                     "match_count": len(matches),
+                    "old_attachment_atom_index": old_attachment_atom_index,
+                    "new_attachment_atom_index": effective_new_attachment,
+                    "old_attachment_atom_index_inferred": (
+                        inferred_old_attachment is not None
+                    ),
+                    "new_attachment_dummy": used_attachment_dummy,
                     "actual_diff": molecule_diff(canonicalize(parent), output),
                 },
             )

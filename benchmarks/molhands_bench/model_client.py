@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
@@ -17,6 +18,39 @@ from .models import ModelUsage
 
 class ModelClientError(RuntimeError):
     """Raised when a model request cannot produce a usable response."""
+
+
+class BudgetExceededError(ModelClientError):
+    """Raised before another model call would exceed the configured budget."""
+
+
+class CostBudget:
+    """Thread-safe CNY spending ledger shared by a model suite."""
+
+    def __init__(self, limit_cny: float | None = None):
+        if limit_cny is not None and limit_cny <= 0:
+            raise ValueError("budget limit must be positive")
+        self.limit_cny = limit_cny
+        self.spent_cny = 0.0
+        self._lock = threading.Lock()
+
+    def check_available(self) -> None:
+        with self._lock:
+            if (
+                self.limit_cny is not None
+                and self.spent_cny >= self.limit_cny
+            ):
+                raise BudgetExceededError(
+                    f"model budget exhausted: spent CNY {self.spent_cny:.4f} "
+                    f"of CNY {self.limit_cny:.2f}"
+                )
+
+    def add(self, cost_cny: float | None) -> float:
+        if cost_cny is None:
+            return self.spent_cny
+        with self._lock:
+            self.spent_cny += float(cost_cny)
+            return self.spent_cny
 
 
 @dataclass(frozen=True)
@@ -141,6 +175,7 @@ class OpenAICompatibleModelClient:
         extra_body: Mapping[str, Any] | None = None,
         send_seed: bool = True,
         wire_api: str = "chat_completions",
+        budget: CostBudget | None = None,
         sleep=time.sleep,
     ):
         load_local_model_env()
@@ -184,6 +219,18 @@ class OpenAICompatibleModelClient:
         self.max_attempts = max(1, int(max_attempts))
         self.input_cost_per_million = input_cost_per_million
         self.output_cost_per_million = output_cost_per_million
+        if (
+            budget is not None
+            and budget.limit_cny is not None
+            and (
+                input_cost_per_million is None
+                or output_cost_per_million is None
+            )
+        ):
+            raise ModelClientError(
+                "a model budget requires known input and output token prices"
+            )
+        self.budget = budget
         self.extra_body = dict(extra_body or {})
         self.send_seed = send_seed
         self.sleep = sleep
@@ -197,6 +244,8 @@ class OpenAICompatibleModelClient:
         seed: int | None = None,
         response_format: Mapping[str, Any] | None = None,
     ) -> ModelCompletion:
+        if self.budget is not None:
+            self.budget.check_available()
         if self.wire_api == "responses":
             body: dict[str, Any] = {
                 "model": self.model,
@@ -247,7 +296,7 @@ class OpenAICompatibleModelClient:
                     else payload.get("status")
                     or (payload.get("incomplete_details") or {}).get("reason")
                 )
-                return ModelCompletion(
+                completion = ModelCompletion(
                     response_id=(
                         str(payload["id"]) if payload.get("id") is not None else None
                     ),
@@ -261,6 +310,9 @@ class OpenAICompatibleModelClient:
                     attempts=attempt,
                     raw_response=payload,
                 )
+                if self.budget is not None:
+                    self.budget.add(completion.estimated_cost)
+                return completion
             except HTTPError as exc:
                 last_error = exc
                 retryable = exc.code in self.retry_statuses

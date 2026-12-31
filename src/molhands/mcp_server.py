@@ -136,6 +136,8 @@ def molhands_replace_substructure(
     new_fragment_smiles: str,
     replace_all: bool = False,
     limit: int = 10,
+    old_attachment_atom_index: int | None = None,
+    new_attachment_atom_index: int | None = None,
 ) -> list[CandidateRecord]:
     """Replace a SMARTS-matched substructure using a deterministic RDKit edit."""
     return _get_editor().replace_substructure(
@@ -144,6 +146,8 @@ def molhands_replace_substructure(
         new_fragment_smiles=new_fragment_smiles,
         replace_all=replace_all,
         limit=limit,
+        old_attachment_atom_index=old_attachment_atom_index,
+        new_attachment_atom_index=new_attachment_atom_index,
     )
 
 

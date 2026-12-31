@@ -1,0 +1,99 @@
+{
+  "schema_version": "molhands-sourced-workflow-audit.v1",
+  "task_file": "benchmarks\\molhands_bench\\data\\test_sourced_workflow_tasks.jsonl",
+  "task_set_sha256": "50e0904b9eb8e1c98a07417da449d526b0451ae339b87b72f36d4ace50a09418",
+  "additional_task_files": {
+    "ring-fusion-carbazole-benzene-c-c": {
+      "task_file": "benchmarks\\molhands_bench\\data\\test_coverage_tasks.jsonl",
+      "task_set_sha256": "3814afa1d7994f4d1b0a35c8f5463569b140790a7b902161cde3f76cd54915b6"
+    }
+  },
+  "cases": [
+    {
+      "task_id": "sourced-patent-piperidine-to-piperazine",
+      "task_file": "benchmarks\\molhands_bench\\data\\test_sourced_workflow_tasks.jsonl",
+      "instruction": "Drug analog optimization: in Compound 191 of US 2008/0187575 A1, convert the piperidine ring into a piperazine ring by replacing the 4-position carbon bearing the ethoxycarbonyl group with nitrogen, obtaining Compound 192. Preserve the carbamate, amide, pyrimidine, pyridine, and aryl portions.",
+      "parent_smiles": "CCOC(=O)C1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1",
+      "operation": "mutate_atom",
+      "operation_arguments": {
+        "atom_index": 5,
+        "new_element": "N"
+      },
+      "target_smiles": "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1",
+      "reference": {
+        "type": "patent",
+        "identifier": "US 2008/0187575 A1",
+        "title": "Pyrimidine Derivatives",
+        "locator": "Compound List, Compound 191 to Compound 192",
+        "url": "https://patents.google.com/patent/US20080187575A1/en",
+        "verification": "Compound names were transcribed from the patent Compound List and converted independently with OPSIN."
+      },
+      "review_status": "agent pre-audited; case selection approved by user; chemist signature pending"
+    },
+    {
+      "task_id": "sourced-materials-bczb-ppi-to-moczb-ppi",
+      "task_file": "benchmarks\\molhands_bench\\data\\test_sourced_workflow_tasks.jsonl",
+      "instruction": "OLED analog comparison: convert both 3,6-di-tert-butyl substituents of BCzB-PPI to 3,6-dimethoxy groups, producing MoCzB-PPI (Yu and Xiao, 2021). Preserve the phenanthroimidazole acceptor and biphenyl bridge.",
+      "parent_smiles": "CC(C)(C)c1ccc2c(c1)c1cc(C(C)(C)C)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1",
+      "operation": "replace_substructure",
+      "operation_arguments": {
+        "old_smarts": "[C]([CH3])([CH3])[CH3]",
+        "new_fragment_smiles": "OC",
+        "replace_all": true,
+        "limit": 100
+      },
+      "target_smiles": "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1",
+      "reference": {
+        "type": "article",
+        "identifier": "10.3390/ma14092349",
+        "title": "Non-Doped Deep-Blue OLEDs Based on Carbazole-pi-Imidazole Derivatives",
+        "locator": "Scheme 1 and Table 1",
+        "url": "https://doi.org/10.3390/ma14092349",
+        "verification": "BCzB-PPI and MoCzB-PPI names were transcribed from the article and converted independently with OPSIN."
+      },
+      "review_status": "agent pre-audited; case selection approved by user; chemist signature pending"
+    },
+    {
+      "task_id": "sourced-chiral-cortisol-to-11-epicortisol",
+      "task_file": "benchmarks\\molhands_bench\\data\\test_sourced_workflow_tasks.jsonl",
+      "instruction": "Steroid analog optimization: invert only the C11 stereocenter of cortisol to obtain 11-epicortisol. Preserve the other stereocenters, the ketone and hydroxyl groups, and the full steroid skeleton.",
+      "parent_smiles": "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO",
+      "operation": "invert_atom_stereocenter",
+      "operation_arguments": {
+        "atom_index": 12
+      },
+      "target_smiles": "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO",
+      "reference": {
+        "type": "article",
+        "identifier": "10.1016/0039-128x(90)90002-s",
+        "title": "The effects of cortisol, 11-epicortisol, and lysine vasopressin on DNA and RNA synthesis in isolated human adrenocorticotropic hormone-secreting pituitary tumor cells",
+        "locator": "PubMed abstract and steroid comparison",
+        "url": "https://doi.org/10.1016/0039-128x(90)90002-s",
+        "verification": "The source article compares cortisol and 11-epicortisol. Structures were verified against PubChem CIDs 5754 and 229860."
+      },
+      "review_status": "agent pre-audited; case selection approved by user; chemist signature pending"
+    },
+    {
+      "task_id": "ring-fusion-carbazole-benzene-c-c",
+      "task_file": "benchmarks\\molhands_bench\\data\\test_coverage_tasks.jsonl",
+      "instruction": "将 c1ccc2c(c1)[nH]c1ccccc12 的融合边 edge_0_1（C-C） 与 benzene 模板的融合边 edge_0_1（C-C）融合，生成一个单组分融合环产物，保持所有环原子为 sp2。",
+      "parent_smiles": "c1ccc2c(c1)[nH]c1ccccc12",
+      "operation": "fuse_candidate_with_template",
+      "operation_arguments": {
+        "candidate_edge_id": "edge_0_1",
+        "template_id": "benzene",
+        "template_edge_id": "edge_0_1"
+      },
+      "target_smiles": "c1ccc2cc3c(cc2c1)[nH]c1ccccc13",
+      "reference": {
+        "type": "article",
+        "identifier": "10.1039/d3qm00399j",
+        "title": "A review of fused-ring carbazole derivatives as emitter and/or host materials in organic light emitting diode (OLED) applications",
+        "locator": "Review scope: fused-ring carbazole OLED emitters and hosts",
+        "url": "https://doi.org/10.1039/d3qm00399j",
+        "verification": "The review motivates fused-ring extension of carbazole host scaffolds. The carbazole-to-benzocarbazole edit is the frozen coverage task ring-fusion-carbazole-benzene-c-c."
+      },
+      "review_status": "agent pre-audited; case selection approved by user; chemist signature pending"
+    }
+  ]
+}

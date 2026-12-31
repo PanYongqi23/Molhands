@@ -422,6 +422,68 @@ def write_model_outputs(output: Path, payload: dict[str, Any]) -> None:
     )
 
 
+def merge_infrastructure_retries(
+    base_payload: dict[str, Any],
+    retry_payloads: list[dict[str, Any]],
+    *,
+    output: Path,
+) -> dict[str, Any]:
+    """Replace only failed model cells caused by transport infrastructure."""
+
+    retries: dict[tuple[str, str], dict[str, Any]] = {}
+    for payload in retry_payloads:
+        if payload["manifest"]["model"] != base_payload["manifest"]["model"]:
+            raise ValueError("retry model does not match the base run")
+        for run in payload.get("runs", []):
+            retries[(run["task_id"], run["arm"])] = run
+
+    merged = json.loads(json.dumps(base_payload))
+    replaced = []
+    for index, run in enumerate(merged["runs"]):
+        if run["evaluation"]["status"] != "failed":
+            continue
+        error_types = {
+            str(call.get("error_type"))
+            for call in run.get("calls", [])
+            if call.get("error_type")
+        }
+        message = str(run.get("submission", {}).get("message") or "")
+        infrastructure = (
+            "ModelClientError" in error_types
+            or "TimeoutExpired" in error_types
+            or message.startswith("ModelClientError:")
+        )
+        if not infrastructure:
+            continue
+        replacement = retries.get((run["task_id"], run["arm"]))
+        if replacement is None:
+            continue
+        merged["runs"][index] = replacement
+        replaced.append(
+            {
+                "task_id": run["task_id"],
+                "arm": run["arm"],
+                "status": replacement["evaluation"]["status"],
+            }
+        )
+
+    records = [
+        ModelRunRecord.model_validate(run)
+        for run in merged["runs"]
+    ]
+    merged["summaries"] = summarize_model_runs(records)
+    merged["finished_at"] = datetime.now(UTC).isoformat(timespec="seconds")
+    merged["retry_merge"] = {
+        "replaced": replaced,
+        "remaining_failed": sum(
+            run["evaluation"]["status"] == "failed"
+            for run in merged["runs"]
+        ),
+    }
+    write_model_outputs(output, merged)
+    return merged["retry_merge"]
+
+
 def aggregate_model_suite(
     runs: list[dict[str, Any]],
     *,

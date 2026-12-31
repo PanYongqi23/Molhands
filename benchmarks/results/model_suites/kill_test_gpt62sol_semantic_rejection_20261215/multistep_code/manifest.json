@@ -1,0 +1,36 @@
+{
+  "arms": [
+    "rdkit_code"
+  ],
+  "created_at": "2026-12-15T06:30:41+00:00",
+  "extra_body": {},
+  "max_semantic_corrections": 2,
+  "max_tokens": 1200,
+  "model": "gpt-6.2-sol",
+  "network_retries": 3,
+  "prompt_version": "molhands-edit-model-v1.5",
+  "schema_version": "molhands-model-run-manifest.v1",
+  "seed": 0,
+  "task_count": 15,
+  "task_ids": [
+    "multistep-benzene-two-nitrogens",
+    "multistep-benzene-three-nitrogens",
+    "multistep-toluene-substituent-to-phenol",
+    "multistep-ethanol-to-fluoroethane",
+    "multistep-ethylamine-to-chloroethane",
+    "multistep-chiral-r-invert-then-chlorinate",
+    "multistep-chiral-s-set-r-then-chlorinate",
+    "multistep-chiral-r-clear-then-thio",
+    "multistep-chiral-r-set-s-clear-chlorinate",
+    "multistep-chiral-r-invert-then-thio",
+    "multistep-chiral-r-invert-then-fluorine-to-chlorine",
+    "multistep-chiral-amino-invert-chlorinate",
+    "multistep-chiral-amino-clear-oxygen-chlorinate",
+    "multistep-pyridine-two-nitrogens",
+    "multistep-pyridine-three-nitrogens"
+  ],
+  "task_set_sha256": "22b56f4dea3a2e2bf2ca65031f129f1aff7b0645f64dad0946d66177b9d97336",
+  "temperature": 0.0,
+  "wire_api": "chat_completions",
+  "workers": 3
+}

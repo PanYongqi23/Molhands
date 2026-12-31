@@ -525,8 +525,8 @@ def execute_multistep_task(
     editor: MolHands,
     parent: CandidateRecord,
 ) -> CandidateRecord:
-    if not 2 <= len(task.steps) <= 3:
-        raise ValueError("multistep task must contain two or three steps")
+    if not task.steps:
+        raise ValueError("multistep task must contain at least one step")
     current = parent
     for step in task.steps:
         values = dict(step.operation_arguments)

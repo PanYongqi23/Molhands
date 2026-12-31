@@ -141,7 +141,16 @@ class ModelRunRecord(BaseModel):
     task_id: str
     family: TaskFamily
     model: str
-    arm: Literal["freeform", "checked", "rdkit_code", "rdkit_mcp", "molhands"]
+    arm: Literal[
+        "freeform",
+        "checked",
+        "rdkit_code",
+        "rdkit_mcp",
+        "typed_tools",
+        "molhands",
+        "molhands_no_lineage",
+        "molhands_unguarded",
+    ]
     seed: int
     submission: Submission
     evaluation: EvaluationResult

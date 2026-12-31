@@ -12,12 +12,41 @@ Current release: **0.3.0a1 developer preview**.
 [Release notes](docs/RELEASE_NOTES_v0.3.0a1.md) ·
 [illustrated report: HTML](reports/MolHands_v0.3.0a1_release_report.html) ·
 [PDF](reports/MolHands_v0.3.0a1_release_report.pdf) ·
-[short-paper draft](paper/MolHands-short-paper.pdf)
+[benchmark data and replay](docs/PAPER_RESULTS.md)
 
-![MolHands developer-preview cover](docs/assets/release/molhands-cover.png)
+## Can a valid molecule still be the wrong edit?
 
-*Editorial concept artwork generated locally with Qwen-Image; it is not a
-scientific figure or a validated molecular structure.*
+A model can return a perfectly readable structure after leaving the original
+oxygen in place. MolHands lets the model choose a site and an operation,
+then checks the resulting graph and records exactly what changed.
+
+![A parent molecule, a typed edit and the verified child graph](reports/release_assets/paper_fig1_architecture.png)
+
+### Exact edits on 70 tasks
+
+Three models ran each task with three seeds. Each interface received the
+same 630 tests, including ring fusion, stereochemistry and multistep edits.
+
+| Interface | Exact outcomes | Success |
+| --- | ---: | ---: |
+| Free-form SMILES | 250/630 | 39.7% |
+| Generic RDKit MCP | 301/630 | 47.8% |
+| MolHands | 597/630 | 94.8% |
+
+[Figure 2 · How edits fail](reports/release_assets/paper_fig2_failure.png) ·
+[Figure 3 · Effects of molecular size and edit sequence length](reports/release_assets/paper_fig4_effect_boundary.png)
+
+### What changes downstream?
+
+With 40 photovoltaic targets and three models, each MolHands configuration
+retrieved the intended experimental record in **120/120** trials. Free-form
+SMILES retrieved 67/120. In the example below, replacing oxygen with sulfur
+recovers a published efficiency measurement. The value comes from an OPV-DB
+lookup.
+
+![Figure 4. A single-atom change retrieves the intended OPV-DB record](reports/release_assets/paper_fig6_applications.png)
+
+[Explore the results and run the offline checks](docs/PAPER_RESULTS.md)
 
 ## Why
 
@@ -240,7 +269,7 @@ documented in [model access](docs/MODEL_ACCESS.md).
 - [Chinese illustrated release report](reports/MolHands_v0.3.0a1_release_report.pdf)
 - [Standalone HTML release report](reports/MolHands_v0.3.0a1_release_report.html)
 - [Release report source](reports/MolHands_v0.3.0a1_release_report.md)
-- [Short-paper draft](paper/MolHands-short-paper.pdf)
+- [Archived developer-preview draft](paper/MolHands-short-paper.pdf)
 - [Release notes](docs/RELEASE_NOTES_v0.3.0a1.md)
 - [Changelog](CHANGELOG.md)
 - [Citation metadata](CITATION.cff)

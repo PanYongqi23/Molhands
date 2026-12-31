@@ -28,14 +28,27 @@ from .models import (
     Task,
     ToolTrace,
 )
+from .robustness import actualize_index_keys, index_permutation
 
-PROMPT_VERSION = "molhands-edit-model-v1.5"
+PROMPT_VERSION = "molhands-edit-model-v1.6"
 
 REPLACEMENT_FRAGMENT_ARGUMENT = (
     "complete connected SMILES fragment. For a neutral element replacement, "
     "use the ordinary unbracketed element symbol (for example N, O, F, or Cl); "
     "bracket notation changes valence and [N] is a radical. Use [NH2] only for "
-    "an explicitly requested amino fragment."
+    "an explicitly requested amino fragment. For a multi-atom substituent, "
+    "place one * dummy atom at the parent-facing attachment atom, for example "
+    "*OC for methoxy or *CO for hydroxymethyl; the dummy atom is removed "
+    "before construction."
+)
+REPLACEMENT_OLD_ATTACHMENT_ARGUMENT = (
+    "optional zero-based atom index in old_smarts that receives the parent-side "
+    "bond. Omit it when every match has one unambiguous parent-side bond; the "
+    "backend infers that atom."
+)
+REPLACEMENT_NEW_ATTACHMENT_ARGUMENT = (
+    "optional zero-based atom index in new_fragment_smiles that bonds to the "
+    "parent. Use this fallback only when the fragment has no * dummy atom."
 )
 REPLACE_ALL_ARGUMENT = (
     "optional boolean, default false. False replaces one matching site per "
@@ -60,8 +73,13 @@ RDKIT_TOOL_ACTIONS: dict[str, dict[str, Any]] = {
     },
     "rdkit_replace_substructure": {
         "molecule_id": "string",
-        "old_smarts": "SMARTS query copied exactly from the instruction",
+        "old_smarts": (
+            "SMARTS query expressing the requested substructure; copy it "
+            "exactly when the instruction provides one"
+        ),
         "new_fragment_smiles": REPLACEMENT_FRAGMENT_ARGUMENT,
+        "old_attachment_atom_index": REPLACEMENT_OLD_ATTACHMENT_ARGUMENT,
+        "new_attachment_atom_index": REPLACEMENT_NEW_ATTACHMENT_ARGUMENT,
         "replace_all": REPLACE_ALL_ARGUMENT,
         "limit": "optional integer, default 10; caps returned candidates",
     },
@@ -94,8 +112,13 @@ MOLHANDS_ACTIONS: dict[str, dict[str, Any]] = {
     },
     "replace_substructure": {
         "candidate_id": "string",
-        "old_smarts": "SMARTS query copied exactly from the instruction",
+        "old_smarts": (
+            "SMARTS query expressing the requested substructure; copy it "
+            "exactly when the instruction provides one"
+        ),
         "new_fragment_smiles": REPLACEMENT_FRAGMENT_ARGUMENT,
+        "old_attachment_atom_index": REPLACEMENT_OLD_ATTACHMENT_ARGUMENT,
+        "new_attachment_atom_index": REPLACEMENT_NEW_ATTACHMENT_ARGUMENT,
         "replace_all": REPLACE_ALL_ARGUMENT,
         "limit": "optional integer, default 10; caps returned candidates",
     },
@@ -117,6 +140,12 @@ MOLHANDS_ACTIONS: dict[str, dict[str, Any]] = {
         "max_heavy_atoms": "integer",
         "aromatic_only": "boolean",
     },
+}
+
+MOLHANDS_UNGUARDED_ACTION = {
+    "submit_smiles": {
+        "smiles": "complete model-authored SMILES; bypasses candidate lineage",
+    }
 }
 
 
@@ -200,11 +229,18 @@ def _validate_freeform(parsed: dict[str, Any]) -> None:
         raise _AdapterResponseError("rejected outcomes require an explanatory message")
 
 
-def _validate_action(parsed: dict[str, Any]) -> None:
+def _validate_action(
+    parsed: dict[str, Any],
+    *,
+    allow_smiles_fallback: bool = False,
+) -> None:
     action = parsed.get("action")
-    if action not in {*MOLHANDS_ACTIONS, "reject"}:
+    allowed = {*MOLHANDS_ACTIONS, "reject"}
+    if allow_smiles_fallback:
+        allowed.add("submit_smiles")
+    if action not in allowed:
         raise _AdapterResponseError(
-            "action must be one of: " + ", ".join((*MOLHANDS_ACTIONS, "reject"))
+            "action must be one of: " + ", ".join(sorted(allowed))
         )
     arguments = parsed.get("arguments")
     if not isinstance(arguments, dict):
@@ -212,6 +248,13 @@ def _validate_action(parsed: dict[str, Any]) -> None:
     if action == "reject" and not str(arguments.get("message") or "").strip():
         raise _AdapterResponseError(
             "reject actions require an explanatory message"
+        )
+    if (
+        action == "submit_smiles"
+        and not str(arguments.get("smiles") or "").strip()
+    ):
+        raise _AdapterResponseError(
+            "submit_smiles requires a non-empty smiles argument"
         )
 
 
@@ -329,6 +372,7 @@ def _compact_inspection(
     candidate_id: str,
     *,
     instruction: str,
+    task: Task | None = None,
 ) -> dict[str, Any]:
     inspected = editor.inspect_candidate(candidate_id)
     candidate = inspected["candidate"]
@@ -341,31 +385,53 @@ def _compact_inspection(
         "bonds": inspected["structure"]["bonds"],
         "fusion_edges": inspected["fusion_edges"],
     }
-    heavy_atoms = int(candidate["validation"]["heavy_atoms"] or 0)
-    if heavy_atoms <= 40:
-        return output
-
-    referenced_indices = {
-        int(value)
-        for value in re.findall(r"\d+", instruction)
-        if int(value) < heavy_atoms
-    }
-    output["atoms"] = [
-        atom
-        for atom in output["atoms"]
-        if int(atom["atom_index"]) in referenced_indices
-    ]
-    output["bonds"] = [
-        bond
-        for bond in output["bonds"]
-        if int(bond["begin_atom_index"]) in referenced_indices
-        and int(bond["end_atom_index"]) in referenced_indices
-    ]
-    output["fusion_edges"] = []
-    output["context_note"] = (
-        "Large molecule: only atom and bond indices explicitly referenced by "
-        "the instruction are expanded. Use canonical_smiles for the full graph."
+    index_mapping = index_permutation(task) if task is not None else None
+    display_index = (
+        lambda value: (
+            index_mapping.get(int(value), int(value))
+            if index_mapping is not None
+            else int(value)
+        )
     )
+    heavy_atoms = int(candidate["validation"]["heavy_atoms"] or 0)
+    if heavy_atoms > 40:
+        referenced_indices = {
+            int(value)
+            for value in re.findall(r"\d+", instruction)
+            if int(value) < heavy_atoms
+        }
+        output["atoms"] = [
+            atom
+            for atom in output["atoms"]
+            if display_index(atom["atom_index"]) in referenced_indices
+        ]
+        output["bonds"] = [
+            bond
+            for bond in output["bonds"]
+            if display_index(bond["begin_atom_index"]) in referenced_indices
+            and display_index(bond["end_atom_index"]) in referenced_indices
+        ]
+        output["fusion_edges"] = []
+        output["context_note"] = (
+            "Large molecule: only atom and bond indices explicitly referenced "
+            "by the instruction are expanded. Use canonical_smiles for the "
+            "full graph."
+        )
+    if index_mapping is not None:
+        for atom in output["atoms"]:
+            atom["atom_index"] = display_index(atom["atom_index"])
+            atom["neighbor_indices"] = [
+                display_index(value) for value in atom["neighbor_indices"]
+            ]
+        for bond in output["bonds"]:
+            bond["begin_atom_index"] = display_index(bond["begin_atom_index"])
+            bond["end_atom_index"] = display_index(bond["end_atom_index"])
+        output["context_note"] = (
+            output.get("context_note", "")
+            + (" " if output.get("context_note") else "")
+            + "The displayed atom and bond indices are interface aliases; use "
+            "them exactly as supplied."
+        ).strip()
     return output
 
 
@@ -420,6 +486,7 @@ def build_task_context(
                 editor,
                 parent.candidate_id,
                 instruction=task.instruction,
+                task=task,
             )
             for parent in parents
         ],
@@ -456,14 +523,26 @@ def _freeform_messages(context_payload: Mapping[str, Any]) -> list[dict[str, str
     ]
 
 
-def _action_messages(context_payload: Mapping[str, Any]) -> list[dict[str, str]]:
+def _action_messages(
+    context_payload: Mapping[str, Any],
+    *,
+    allow_smiles_fallback: bool = False,
+    interface_name: str = "MolHands",
+) -> list[dict[str, str]]:
+    fallback_instruction = (
+        " The ablation also exposes submit_smiles, which accepts a complete "
+        "model-authored structure without a candidate identity. You may use "
+        "that action when you believe it expresses the request."
+        if allow_smiles_fallback
+        else ""
+    )
     return [
         {
             "role": "system",
             "content": (
-                "You are a computational molecular editor using MolHands. You "
-                "may only choose one operation from the supplied operation "
-                "catalog. MolHands constructs and validates the structure. "
+                f"You are a computational molecular editor using {interface_name}. "
+                "You may only choose one operation from the supplied operation "
+                f"catalog. {interface_name} constructs and validates the structure. "
                 "Return JSON only as "
                 '{"action":"operation_name","arguments":{...}}. '
                 "Use candidate, atom, bond, and fusion-edge IDs from context "
@@ -473,11 +552,18 @@ def _action_messages(context_payload: Mapping[str, Any]) -> list[dict[str, str]]
                 "element replacement, put its ordinary unbracketed SMILES "
                 "symbol in new_fragment_smiles; do not copy SMARTS brackets "
                 "from old_smarts. For a request to replace any one matching "
-                "site, use replace_all=false or omit it. Attempt the requested "
+                "site, use replace_all=false or omit it. For a multi-atom "
+                "substituent, place one * dummy atom at the parent-facing "
+                "attachment atom in new_fragment_smiles, for example *OC for "
+                "methoxy or *CO for hydroxymethyl. "
+                "Omit old_attachment_atom_index when a match has one "
+                "unambiguous parent-side bond; specify it when multiple query "
+                "atoms can connect to the parent. Attempt the requested "
                 "operation first. "
                 "Only after the tool returns an actionable error may you return "
                 '{"action":"reject","arguments":{"message":"..."}} instead of '
                 "inventing a replacement structure."
+                + fallback_instruction
             ),
         },
         {
@@ -650,11 +736,63 @@ def _execute_action(
     parsed: Mapping[str, Any],
     *,
     step: int,
+    task: Task | None = None,
+    candidate_aliases: Mapping[str, str] | None = None,
+    allow_smiles_fallback: bool = False,
 ) -> tuple[Submission, ToolTrace]:
     action = str(parsed["action"])
     arguments = dict(parsed.get("arguments") or {})
     if action == "reject":
         raise ValueError("reject must be handled by the caller after tool errors")
+    if action == "submit_smiles":
+        if not allow_smiles_fallback:
+            raise ValueError("submit_smiles is disabled for this arm")
+        smiles = str(arguments.get("smiles") or "")
+        report = validate_smiles(smiles)
+        if not report.valid or report.canonical_smiles is None:
+            error = ValueError(
+                "submitted SMILES is invalid: " + "; ".join(report.messages)
+            )
+            return (
+                Submission(
+                    outcome="failed",
+                    message=str(error),
+                    metadata={"last_action": parsed},
+                ),
+                ToolTrace(
+                    step=step,
+                    action=action,
+                    arguments=arguments,
+                    status="error",
+                    error_type=type(error).__name__,
+                    message=str(error),
+                ),
+            )
+        return (
+            Submission(
+                outcome="structure",
+                structures=[report.canonical_smiles],
+                claimed_change="model-authored complete SMILES",
+                metadata={"last_action": parsed, "guard_bypassed": True},
+            ),
+            ToolTrace(
+                step=step,
+                action=action,
+                arguments=arguments,
+                status="candidate",
+                structures=[report.canonical_smiles],
+            ),
+        )
+
+    if (
+        candidate_aliases
+        and isinstance(arguments.get("candidate_id"), str)
+    ):
+        alias = str(arguments["candidate_id"])
+        if alias in candidate_aliases:
+            arguments["candidate_id"] = candidate_aliases[alias]
+    if task is not None:
+        arguments = actualize_index_keys(task, arguments)
 
     try:
         result = getattr(editor, action)(**arguments)
@@ -719,6 +857,10 @@ def _execute_action(
 
 class MolHandsSubmissionAdapter:
     arm = "molhands"
+    use_candidate_aliases = False
+    allow_smiles_fallback = False
+    interface_name = "MolHands"
+    prompt_slug = "molhands"
 
     def _submit_multistep(
         self,
@@ -742,29 +884,47 @@ class MolHandsSubmissionAdapter:
                 step_succeeded = False
                 current_response: dict[str, Any] | None = None
                 for correction in range(context.max_semantic_corrections + 1):
+                    current_inspection = _compact_inspection(
+                        editor,
+                        current_id,
+                        instruction=task.instruction,
+                        task=task,
+                    )
+                    if self.use_candidate_aliases:
+                        current_inspection["candidate_id"] = "current"
+                    visible_completed = [
+                        {
+                            **item,
+                            **(
+                                {"candidate_id": "current"}
+                                if self.use_candidate_aliases
+                                else {}
+                            ),
+                        }
+                        for item in completed
+                    ]
                     payload = {
                         **context_payload,
-                        "parents": [
-                            _compact_inspection(
-                                editor,
-                                current_id,
-                                instruction=task.instruction,
-                            )
-                        ],
+                        "parents": [current_inspection],
                         "progress": {
                             "completed_steps": len(completed),
                             "current_step": step_index,
                             "remaining_steps": len(task.steps) - step_index + 1,
-                            "completed_actions": completed,
+                            "completed_actions": visible_completed,
                         },
                     }
-                    messages = _action_messages(payload)
+                    messages = _action_messages(
+                        payload,
+                        interface_name=self.interface_name,
+                    )
                     try:
                         parsed = _request_json(
                             messages=messages,
                             context=context,
                             calls=calls,
-                            prompt_version=f"{PROMPT_VERSION}-molhands-multistep",
+                            prompt_version=(
+                                f"{PROMPT_VERSION}-{self.prompt_slug}-multistep"
+                            ),
                             validator=_validate_action,
                         )
                     except (
@@ -811,6 +971,12 @@ class MolHandsSubmissionAdapter:
                         editor,
                         parsed,
                         step=len(tool_traces) + 1,
+                        task=task,
+                        candidate_aliases=(
+                            {"current": current_id}
+                            if self.use_candidate_aliases
+                            else None
+                        ),
                     )
                     tool_traces.append(trace)
                     if trace.status == "candidate":
@@ -823,7 +989,11 @@ class MolHandsSubmissionAdapter:
                                 "step": step_index,
                                 "action": parsed.get("action"),
                                 "arguments": parsed.get("arguments"),
-                                "candidate_id": current_id,
+                                "candidate_id": (
+                                    "current"
+                                    if self.use_candidate_aliases
+                                    else current_id
+                                ),
                                 "canonical_smiles": submission.structures[0],
                             }
                         )
@@ -864,7 +1034,11 @@ class MolHandsSubmissionAdapter:
                     outcome="structure",
                     structures=[candidate.canonical_smiles],
                     metadata={
-                        "candidate_id": current_id,
+                        **(
+                            {}
+                            if self.use_candidate_aliases
+                            else {"candidate_id": current_id}
+                        ),
                         "step_count": len(completed),
                         "completed_steps": completed,
                     },
@@ -895,9 +1069,26 @@ class MolHandsSubmissionAdapter:
             include_templates=include_templates,
             include_operations=True,
         )
+        candidate_aliases: dict[str, str] | None = None
+        if self.use_candidate_aliases:
+            candidate_aliases = {}
+            for index, parent in enumerate(context_payload["parents"]):
+                actual_id = str(parent["candidate_id"])
+                alias = f"parent-{index}"
+                parent["candidate_id"] = alias
+                candidate_aliases[alias] = actual_id
+        if self.allow_smiles_fallback:
+            context_payload["operations"] = {
+                **context_payload["operations"],
+                **MOLHANDS_UNGUARDED_ACTION,
+            }
         calls: list[ModelCallTrace] = []
         tool_traces: list[ToolTrace] = []
-        messages = _action_messages(context_payload)
+        messages = _action_messages(
+            context_payload,
+            allow_smiles_fallback=self.allow_smiles_fallback,
+            interface_name=self.interface_name,
+        )
         feedback: list[str] = []
         submission = Submission(
             outcome="failed",
@@ -911,8 +1102,11 @@ class MolHandsSubmissionAdapter:
                         messages=messages,
                         context=context,
                         calls=calls,
-                        prompt_version=f"{PROMPT_VERSION}-molhands",
-                        validator=_validate_action,
+                        prompt_version=f"{PROMPT_VERSION}-{self.prompt_slug}",
+                        validator=lambda value: _validate_action(
+                            value,
+                            allow_smiles_fallback=self.allow_smiles_fallback,
+                        ),
                     )
                 except (
                     ModelClientError,
@@ -1007,6 +1201,9 @@ class MolHandsSubmissionAdapter:
                     editor,
                     parsed,
                     step=len(tool_traces) + 1,
+                    task=task,
+                    candidate_aliases=candidate_aliases,
+                    allow_smiles_fallback=self.allow_smiles_fallback,
                 )
                 tool_traces.append(tool_trace)
                 if tool_trace.status != "error":
@@ -1406,7 +1603,10 @@ class RDKitMCPSubmissionAdapter:
                     )
 
                 action = str(parsed["action"])
-                arguments = dict(parsed.get("arguments") or {})
+                arguments = actualize_index_keys(
+                    task,
+                    dict(parsed.get("arguments") or {}),
+                )
                 if action == "reject":
                     previous_errors = [
                         trace for trace in tool_traces if trace.status == "error"
@@ -1547,10 +1747,36 @@ class RDKitMCPSubmissionAdapter:
             temporary.cleanup()
 
 
+class MolHandsNoLineageSubmissionAdapter(MolHandsSubmissionAdapter):
+    """Use scoped model handles while retaining the same internal records."""
+
+    arm = "molhands_no_lineage"
+    use_candidate_aliases = True
+
+
+class TypedToolsSubmissionAdapter(MolHandsSubmissionAdapter):
+    """Use scoped model handles and a neutral interface name."""
+
+    arm = "typed_tools"
+    use_candidate_aliases = True
+    interface_name = "capability-matched typed chemistry tools"
+    prompt_slug = "typed-tools"
+
+
+class MolHandsUnguardedSubmissionAdapter(MolHandsSubmissionAdapter):
+    """Expose the integrated tools while allowing unverified model-authored SMILES."""
+
+    arm = "molhands_unguarded"
+    allow_smiles_fallback = True
+
+
 ADAPTERS: dict[str, Callable[[], ModelSubmissionAdapter]] = {
     "freeform": FreeformSubmissionAdapter,
     "checked": CheckedSubmissionAdapter,
     "rdkit_code": RDKitCodeSubmissionAdapter,
     "rdkit_mcp": RDKitMCPSubmissionAdapter,
+    "typed_tools": TypedToolsSubmissionAdapter,
     "molhands": MolHandsSubmissionAdapter,
+    "molhands_no_lineage": MolHandsNoLineageSubmissionAdapter,
+    "molhands_unguarded": MolHandsUnguardedSubmissionAdapter,
 }

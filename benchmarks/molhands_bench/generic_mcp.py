@@ -142,6 +142,8 @@ class GenericChemistryMCP:
             new_fragment_smiles: str,
             replace_all: bool = False,
             limit: int = 10,
+            old_attachment_atom_index: int | None = None,
+            new_attachment_atom_index: int | None = None,
         ) -> list[dict[str, Any]]:
             """Replace SMARTS matches and return one or more valid SMILES."""
 
@@ -151,6 +153,8 @@ class GenericChemistryMCP:
                 new_fragment_smiles,
                 replace_all=replace_all,
                 max_results=limit,
+                old_attachment_atom_index=old_attachment_atom_index,
+                new_attachment_atom_index=new_attachment_atom_index,
             )
             return [
                 self._result(output, "rdkit_replace_substructure")

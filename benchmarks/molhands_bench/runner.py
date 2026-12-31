@@ -23,14 +23,21 @@ from .coverage import (
     write_coverage_matrix,
     write_coverage_tasks,
 )
+from .fusion_generalization import (
+    DEFAULT_FUSION_GENERALIZATION_LOCK_PATH,
+    DEFAULT_FUSION_GENERALIZATION_TASK_PATH,
+    verify_fusion_generalization_tasks,
+    write_fusion_generalization_tasks,
+)
 from .holdout import (
     verify_test_tasks,
     write_test_tasks,
 )
 from .local_env import load_local_model_env
-from .model_client import OpenAICompatibleModelClient
+from .model_client import CostBudget, OpenAICompatibleModelClient
 from .model_experiment import (
     aggregate_model_suite,
+    merge_infrastructure_retries,
     replay_results,
     run_model_experiment,
     select_stratified_tasks,
@@ -51,6 +58,12 @@ from .ring_fusion import (
     DEFAULT_RING_FUSION_TASK_PATH,
     verify_ring_fusion_tasks,
     write_ring_fusion_tasks,
+)
+from .robustness import (
+    DEFAULT_ROBUSTNESS_LOCK_PATH,
+    DEFAULT_ROBUSTNESS_TASK_PATH,
+    verify_robustness_tasks,
+    write_robustness_tasks,
 )
 from .stereochemistry import (
     DEFAULT_STEREO_LOCK_PATH,
@@ -370,6 +383,40 @@ def _parser() -> argparse.ArgumentParser:
         default=DEFAULT_RING_FUSION_LOCK_PATH,
     )
 
+    generate_fusion_generalization = subparsers.add_parser(
+        "generate-fusion-generalization",
+        help="generate and freeze the fused-ring generalization suite",
+    )
+    generate_fusion_generalization.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_FUSION_GENERALIZATION_TASK_PATH,
+    )
+    generate_fusion_generalization.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_FUSION_GENERALIZATION_LOCK_PATH,
+    )
+    generate_fusion_generalization.add_argument(
+        "--force",
+        action="store_true",
+    )
+
+    audit_fusion_generalization = subparsers.add_parser(
+        "audit-fusion-generalization",
+        help="audit the frozen fused-ring generalization suite",
+    )
+    audit_fusion_generalization.add_argument(
+        "--tasks",
+        type=Path,
+        default=DEFAULT_FUSION_GENERALIZATION_TASK_PATH,
+    )
+    audit_fusion_generalization.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_FUSION_GENERALIZATION_LOCK_PATH,
+    )
+
     generate_multistep = subparsers.add_parser(
         "generate-multistep",
         help="generate and freeze the core multistep edit set",
@@ -463,6 +510,37 @@ def _parser() -> argparse.ArgumentParser:
         default=DEFAULT_COVERAGE_LOCK_PATH,
     )
 
+    generate_robustness = subparsers.add_parser(
+        "generate-robustness",
+        help="build frozen paraphrase and atom-index perturbation variants",
+    )
+    generate_robustness.add_argument(
+        "--output",
+        type=Path,
+        default=DEFAULT_ROBUSTNESS_TASK_PATH,
+    )
+    generate_robustness.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_ROBUSTNESS_LOCK_PATH,
+    )
+    generate_robustness.add_argument("--force", action="store_true")
+
+    audit_robustness = subparsers.add_parser(
+        "audit-robustness",
+        help="audit the frozen paraphrase and atom-index perturbation variants",
+    )
+    audit_robustness.add_argument(
+        "--tasks",
+        type=Path,
+        default=DEFAULT_ROBUSTNESS_TASK_PATH,
+    )
+    audit_robustness.add_argument(
+        "--lock",
+        type=Path,
+        default=DEFAULT_ROBUSTNESS_LOCK_PATH,
+    )
+
     coverage_report = subparsers.add_parser(
         "write-coverage-report",
         help="verify completed model runs and write the all-feature matrix",
@@ -501,6 +579,12 @@ def _parser() -> argparse.ArgumentParser:
     )
     model_run.add_argument("--tasks", type=Path, default=DEFAULT_TASK_PATH)
     model_run.add_argument(
+        "--task-id",
+        action="append",
+        default=[],
+        help="run only the named task; repeat for multiple tasks",
+    )
+    model_run.add_argument(
         "--model",
         default=os.getenv("MOLHANDS_MODEL", "gpt-5.6-luna"),
     )
@@ -533,6 +617,11 @@ def _parser() -> argparse.ArgumentParser:
     model_run.add_argument("--workers", type=int, default=1)
     model_run.add_argument("--input-cost-per-million", type=float)
     model_run.add_argument("--output-cost-per-million", type=float)
+    model_run.add_argument(
+        "--budget-cny",
+        type=float,
+        help="hard model-spend ceiling in CNY; requires known token prices",
+    )
     model_run.add_argument("--output", type=Path)
 
     model_suite = subparsers.add_parser(
@@ -571,6 +660,11 @@ def _parser() -> argparse.ArgumentParser:
     model_suite.add_argument("--workers", type=int, default=4)
     model_suite.add_argument("--input-cost-per-million", type=float)
     model_suite.add_argument("--output-cost-per-million", type=float)
+    model_suite.add_argument(
+        "--budget-cny",
+        type=float,
+        help="hard model-spend ceiling in CNY shared by the entire suite",
+    )
     model_suite.add_argument("--output", type=Path)
     model_suite.add_argument(
         "--reuse-existing",
@@ -585,6 +679,19 @@ def _parser() -> argparse.ArgumentParser:
     replay.add_argument("--input", type=Path, required=True)
     replay.add_argument("--tasks", type=Path, default=DEFAULT_TASK_PATH)
     replay.add_argument("--output", type=Path, required=True)
+
+    merge_retries = subparsers.add_parser(
+        "merge-model-retries",
+        help="replace infrastructure-failed cells with targeted retries",
+    )
+    merge_retries.add_argument("--base", type=Path, required=True)
+    merge_retries.add_argument(
+        "--retry",
+        type=Path,
+        action="append",
+        required=True,
+    )
+    merge_retries.add_argument("--output", type=Path, required=True)
     return parser
 
 
@@ -621,6 +728,23 @@ def main() -> None:
 
     if args.command == "audit-fusion":
         audit = verify_ring_fusion_tasks(args.tasks, lock_path=args.lock)
+        print(json.dumps(audit, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "generate-fusion-generalization":
+        lock = write_fusion_generalization_tasks(
+            args.output,
+            lock_path=args.lock,
+            force=args.force,
+        )
+        print(json.dumps(lock, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "audit-fusion-generalization":
+        audit = verify_fusion_generalization_tasks(
+            args.tasks,
+            lock_path=args.lock,
+        )
         print(json.dumps(audit, ensure_ascii=False, indent=2))
         return
 
@@ -666,6 +790,20 @@ def main() -> None:
         print(json.dumps(audit, ensure_ascii=False, indent=2))
         return
 
+    if args.command == "generate-robustness":
+        lock = write_robustness_tasks(
+            args.output,
+            lock_path=args.lock,
+            force=args.force,
+        )
+        print(json.dumps(lock, ensure_ascii=False, indent=2))
+        return
+
+    if args.command == "audit-robustness":
+        audit = verify_robustness_tasks(args.tasks, lock_path=args.lock)
+        print(json.dumps(audit, ensure_ascii=False, indent=2))
+        return
+
     if args.command == "write-coverage-report":
         report = write_coverage_matrix(
             args.run,
@@ -678,8 +816,17 @@ def main() -> None:
 
     if args.command == "model-run":
         tasks = load_tasks(args.tasks)
+        if args.task_id:
+            selected_ids = set(args.task_id)
+            tasks = [task for task in tasks if task.task_id in selected_ids]
+            missing = selected_ids - {task.task_id for task in tasks}
+            if missing:
+                raise ValueError(
+                    "unknown task IDs: " + ", ".join(sorted(missing))
+                )
         selected_tasks = select_stratified_tasks(tasks, args.limit)
         arms = [value.strip() for value in args.arms.split(",") if value.strip()]
+        budget = CostBudget(args.budget_cny)
         client = OpenAICompatibleModelClient(
             model=args.model,
             base_url=args.base_url,
@@ -693,6 +840,7 @@ def main() -> None:
             ),
             send_seed=not args.no_seed,
             wire_api=args.wire_api,
+            budget=budget,
         )
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
         safe_model = "".join(
@@ -722,6 +870,7 @@ def main() -> None:
             progress=progress,
         )
         print(json.dumps(payload["summaries"], ensure_ascii=False, indent=2))
+        print(f"MODEL_SPEND_CNY={budget.spent_cny:.6f}")
         print(output)
         return
 
@@ -779,6 +928,7 @@ def main() -> None:
             / f"{stamp}-holdout"
         )
         run_payloads = []
+        budget = CostBudget(args.budget_cny)
         for profile in profiles:
             model = str(profile["model"])
             client = OpenAICompatibleModelClient(
@@ -798,6 +948,7 @@ def main() -> None:
                 extra_body=profile["extra_body"],
                 send_seed=bool(profile["send_seed"]),
                 wire_api=args.wire_api,
+                budget=budget,
             )
             safe_model = "".join(
                 character if character.isalnum() or character in {"-", "_"} else "_"
@@ -877,6 +1028,7 @@ def main() -> None:
             },
         )
         write_model_suite(output, aggregate)
+        print(f"MODEL_SPEND_CNY={budget.spent_cny:.6f}")
         print(json.dumps(aggregate, ensure_ascii=False, indent=2))
         print(output)
         return
@@ -894,6 +1046,21 @@ def main() -> None:
             model_name=model_name,
         )
         print(json.dumps(payload["summaries"], ensure_ascii=False, indent=2))
+        print(args.output)
+        return
+
+    if args.command == "merge-model-retries":
+        base_payload = json.loads(args.base.read_text(encoding="utf-8"))
+        retry_payloads = [
+            json.loads(path.read_text(encoding="utf-8"))
+            for path in args.retry
+        ]
+        result = merge_infrastructure_retries(
+            base_payload,
+            retry_payloads,
+            output=args.output,
+        )
+        print(json.dumps(result, ensure_ascii=False, indent=2))
         print(args.output)
         return
 

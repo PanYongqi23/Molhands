@@ -1,0 +1,1411 @@
+{
+  "external_workflow_check": {
+    "arms": {
+      "freeform": {
+        "success": 9,
+        "total": 9
+      },
+      "molhands": {
+        "success": 9,
+        "total": 9
+      },
+      "rdkit_mcp": {
+        "success": 9,
+        "total": 9
+      }
+    },
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "tasks": 3
+  },
+  "model": "gpt-6.2-sol",
+  "schema_version": "molhands-frontier-evidence.v1",
+  "scope": "Single-seed capability-frontier diagnostic on the frozen hard holdouts; not a replacement for the three-model, three-seed matrix.",
+  "seed": 0,
+  "sources": {
+    "external_workflow_root": "benchmarks/results/model_suites/sourced_workflows_gpt62sol_chat_20261215/gpt-6_2-sol",
+    "root": "benchmarks/results/model_suites/kill_test_gpt62sol_semantic_rejection_20261215",
+    "semantic_rejection_scoring": "Tasks whose oracle requires rejection are scored by whether the interface returned an explained rejection."
+  },
+  "tiers": [
+    {
+      "arms": {
+        "checked": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-secondary-bond-0-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-primary-atom-18"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-secondary-bond-8-9"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-primary-atom-2"
+            },
+            {
+              "status": "valid_but_wrong",
+              "success": false,
+              "task_id": "holdout-natural_product-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-secondary-bond-14-15"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-primary-atom-42"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-secondary-bond-34-35"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-secondary-bond-6-7"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-primary-atom-0"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-secondary-bond-0-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-primary-atom-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-primary-replace"
+            },
+            {
+              "status": "invalid",
+              "success": false,
+              "task_id": "holdout-tadf-secondary-bond-1-2"
+            }
+          ],
+          "success": 19,
+          "success_rate": 0.9047619047619048,
+          "total": 21
+        },
+        "freeform": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-secondary-bond-0-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-primary-atom-18"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-secondary-bond-8-9"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-primary-atom-2"
+            },
+            {
+              "status": "valid_but_wrong",
+              "success": false,
+              "task_id": "holdout-natural_product-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-secondary-bond-14-15"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-primary-atom-42"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-secondary-bond-34-35"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-secondary-bond-6-7"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-primary-atom-0"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-secondary-bond-0-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-primary-atom-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-primary-replace"
+            },
+            {
+              "status": "invalid",
+              "success": false,
+              "task_id": "holdout-tadf-secondary-bond-1-2"
+            }
+          ],
+          "success": 19,
+          "success_rate": 0.9047619047619048,
+          "total": 21
+        },
+        "molhands": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-secondary-bond-0-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-primary-atom-18"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-secondary-bond-8-9"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-secondary-bond-14-15"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-primary-atom-42"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-secondary-bond-34-35"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-secondary-bond-6-7"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-primary-atom-0"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-secondary-bond-0-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-primary-atom-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-secondary-bond-1-2"
+            }
+          ],
+          "success": 21,
+          "success_rate": 1.0,
+          "total": 21
+        },
+        "rdkit_code": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-secondary-bond-0-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-primary-atom-18"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-secondary-bond-8-9"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-secondary-bond-14-15"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-primary-atom-42"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-secondary-bond-34-35"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-secondary-bond-6-7"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-primary-atom-0"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-secondary-bond-0-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-primary-atom-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-primary-replace"
+            },
+            {
+              "status": "invalid",
+              "success": false,
+              "task_id": "holdout-tadf-secondary-bond-1-2"
+            }
+          ],
+          "success": 20,
+          "success_rate": 0.9523809523809523,
+          "total": 21
+        },
+        "rdkit_mcp": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-electrolyte-secondary-bond-0-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-primary-atom-18"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-lipid-secondary-bond-8-9"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-primary-atom-2"
+            },
+            {
+              "status": "valid_but_wrong",
+              "success": false,
+              "task_id": "holdout-natural_product-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-natural_product-secondary-bond-14-15"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-primary-atom-42"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-nfa-secondary-bond-34-35"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-primary-atom-2"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-peptide-secondary-bond-6-7"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-primary-atom-0"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-sugar-secondary-bond-0-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-primary-atom-1"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-primary-replace"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "holdout-tadf-secondary-bond-1-2"
+            }
+          ],
+          "success": 20,
+          "success_rate": 0.9523809523809523,
+          "total": 21
+        }
+      },
+      "excluded_reject_tasks": 7,
+      "label": "Local structural edits",
+      "task_count": 21,
+      "tier": "local_structure"
+    },
+    {
+      "arms": {
+        "checked": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-anthracene-pyrrole-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-benzofuran-pyridine-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-carbazole-benzene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-dibenzothiophene-thiophene-c-c"
+            },
+            {
+              "status": "valid_but_wrong",
+              "success": false,
+              "task_id": "ring-fusion-isoquinoline-thiophene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-phenanthrene-furan-c-c"
+            },
+            {
+              "status": "invalid",
+              "success": false,
+              "task_id": "ring-fusion-pyridazine-pyridazine-n-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridazine-triazine124-n-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridine-imidazole-c-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridine-pyrazole-c-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-quinoline-pyridine-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-triazine124-imidazole-c-n"
+            }
+          ],
+          "success": 10,
+          "success_rate": 0.8333333333333334,
+          "total": 12
+        },
+        "freeform": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-anthracene-pyrrole-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-benzofuran-pyridine-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-carbazole-benzene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-dibenzothiophene-thiophene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-isoquinoline-thiophene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-phenanthrene-furan-c-c"
+            },
+            {
+              "status": "invalid",
+              "success": false,
+              "task_id": "ring-fusion-pyridazine-pyridazine-n-n"
+            },
+            {
+              "status": "valid_but_wrong",
+              "success": false,
+              "task_id": "ring-fusion-pyridazine-triazine124-n-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridine-imidazole-c-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridine-pyrazole-c-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-quinoline-pyridine-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-triazine124-imidazole-c-n"
+            }
+          ],
+          "success": 10,
+          "success_rate": 0.8333333333333334,
+          "total": 12
+        },
+        "molhands": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-anthracene-pyrrole-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-benzofuran-pyridine-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-carbazole-benzene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-dibenzothiophene-thiophene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-isoquinoline-thiophene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-phenanthrene-furan-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridazine-pyridazine-n-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridazine-triazine124-n-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridine-imidazole-c-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridine-pyrazole-c-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-quinoline-pyridine-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-triazine124-imidazole-c-n"
+            }
+          ],
+          "success": 12,
+          "success_rate": 1.0,
+          "total": 12
+        },
+        "rdkit_code": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-anthracene-pyrrole-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-benzofuran-pyridine-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-carbazole-benzene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-dibenzothiophene-thiophene-c-c"
+            },
+            {
+              "status": "valid_but_wrong",
+              "success": false,
+              "task_id": "ring-fusion-isoquinoline-thiophene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-phenanthrene-furan-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridazine-pyridazine-n-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridazine-triazine124-n-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridine-imidazole-c-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridine-pyrazole-c-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-quinoline-pyridine-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-triazine124-imidazole-c-n"
+            }
+          ],
+          "success": 11,
+          "success_rate": 0.9166666666666666,
+          "total": 12
+        },
+        "rdkit_mcp": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-anthracene-pyrrole-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-benzofuran-pyridine-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-carbazole-benzene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-dibenzothiophene-thiophene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-isoquinoline-thiophene-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-phenanthrene-furan-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridazine-pyridazine-n-n"
+            },
+            {
+              "status": "valid_but_wrong",
+              "success": false,
+              "task_id": "ring-fusion-pyridazine-triazine124-n-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridine-imidazole-c-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-pyridine-pyrazole-c-n"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-quinoline-pyridine-c-c"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "ring-fusion-triazine124-imidazole-c-n"
+            }
+          ],
+          "success": 11,
+          "success_rate": 0.9166666666666666,
+          "total": 12
+        }
+      },
+      "excluded_reject_tasks": 0,
+      "label": "Fused-ring construction",
+      "task_count": 12,
+      "tier": "fused_ring"
+    },
+    {
+      "arms": {
+        "checked": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-amino-s-to-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-assign-unassigned-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-assign-unassigned-s"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-clear-simple-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-glucose-invert-first-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-glucose-invert-second-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-invert-simple-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-invert-simple-s"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-quinine-clear-center"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-taxifolin-invert-center"
+            }
+          ],
+          "success": 10,
+          "success_rate": 1.0,
+          "total": 10
+        },
+        "freeform": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-amino-s-to-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-assign-unassigned-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-assign-unassigned-s"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-clear-simple-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-glucose-invert-first-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-glucose-invert-second-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-invert-simple-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-invert-simple-s"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-quinine-clear-center"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-taxifolin-invert-center"
+            }
+          ],
+          "success": 10,
+          "success_rate": 1.0,
+          "total": 10
+        },
+        "molhands": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-amino-s-to-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-assign-unassigned-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-assign-unassigned-s"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-clear-simple-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-glucose-invert-first-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-glucose-invert-second-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-invert-simple-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-invert-simple-s"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-quinine-clear-center"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-taxifolin-invert-center"
+            }
+          ],
+          "success": 10,
+          "success_rate": 1.0,
+          "total": 10
+        },
+        "rdkit_code": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-amino-s-to-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-assign-unassigned-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-assign-unassigned-s"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-clear-simple-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-glucose-invert-first-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-glucose-invert-second-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-invert-simple-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-invert-simple-s"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-quinine-clear-center"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-taxifolin-invert-center"
+            }
+          ],
+          "success": 10,
+          "success_rate": 1.0,
+          "total": 10
+        },
+        "rdkit_mcp": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-amino-s-to-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-assign-unassigned-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-assign-unassigned-s"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-clear-simple-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-glucose-invert-first-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-glucose-invert-second-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-invert-simple-r"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-invert-simple-s"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-quinine-clear-center"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "stereo-taxifolin-invert-center"
+            }
+          ],
+          "success": 10,
+          "success_rate": 1.0,
+          "total": 10
+        }
+      },
+      "excluded_reject_tasks": 5,
+      "label": "Exact stereochemical edits",
+      "task_count": 10,
+      "tier": "stereo_exact"
+    },
+    {
+      "arms": {
+        "molhands": {
+          "outcomes": [
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-benzene-three-nitrogens"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-benzene-two-nitrogens"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-amino-clear-oxygen-chlorinate"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-amino-invert-chlorinate"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-r-clear-then-thio"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-r-invert-then-chlorinate"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-r-invert-then-fluorine-to-chlorine"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-r-invert-then-thio"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-r-set-s-clear-chlorinate"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-s-set-r-then-chlorinate"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-ethanol-to-fluoroethane"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-ethylamine-to-chloroethane"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-pyridine-three-nitrogens"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-pyridine-two-nitrogens"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-toluene-substituent-to-phenol"
+            }
+          ],
+          "success": 15,
+          "success_rate": 1.0,
+          "total": 15
+        },
+        "rdkit_code": {
+          "outcomes": [
+            {
+              "status": "valid_but_wrong",
+              "success": false,
+              "task_id": "multistep-benzene-three-nitrogens"
+            },
+            {
+              "status": "invalid",
+              "success": false,
+              "task_id": "multistep-benzene-two-nitrogens"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-amino-clear-oxygen-chlorinate"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-amino-invert-chlorinate"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-r-clear-then-thio"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-r-invert-then-chlorinate"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-r-invert-then-fluorine-to-chlorine"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-r-invert-then-thio"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-r-set-s-clear-chlorinate"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-chiral-s-set-r-then-chlorinate"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-ethanol-to-fluoroethane"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-ethylamine-to-chloroethane"
+            },
+            {
+              "status": "valid_but_wrong",
+              "success": false,
+              "task_id": "multistep-pyridine-three-nitrogens"
+            },
+            {
+              "status": "invalid",
+              "success": false,
+              "task_id": "multistep-pyridine-two-nitrogens"
+            },
+            {
+              "status": "success",
+              "success": true,
+              "task_id": "multistep-toluene-substituent-to-phenol"
+            }
+          ],
+          "success": 11,
+          "success_rate": 0.7333333333333333,
+          "total": 15
+        }
+      },
+      "excluded_reject_tasks": 0,
+      "label": "Two- and three-step construction",
+      "task_count": 15,
+      "tier": "multistep"
+    }
+  ]
+}

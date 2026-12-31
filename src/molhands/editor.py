@@ -375,6 +375,8 @@ class MolHands:
         new_fragment_smiles: str,
         replace_all: bool = False,
         limit: int = 10,
+        old_attachment_atom_index: int | None = None,
+        new_attachment_atom_index: int | None = None,
     ) -> list[CandidateRecord]:
         _bounded_int(limit, name="limit", minimum=1, maximum=100)
         parent = self.store.get(candidate_id)
@@ -384,6 +386,8 @@ class MolHands:
             new_fragment_smiles,
             replace_all=replace_all,
             max_results=limit,
+            old_attachment_atom_index=old_attachment_atom_index,
+            new_attachment_atom_index=new_attachment_atom_index,
         )
         return self._add_generated(
             generated=generated,
@@ -395,6 +399,8 @@ class MolHands:
                 "old_smarts": old_smarts,
                 "new_fragment_smiles": new_fragment_smiles,
                 "replace_all": replace_all,
+                "old_attachment_atom_index": old_attachment_atom_index,
+                "new_attachment_atom_index": new_attachment_atom_index,
             },
         )
 

@@ -1,0 +1,1111 @@
+{
+  "domains": {
+    "arms": [
+      "freeform",
+      "rdkit_mcp",
+      "molhands"
+    ],
+    "cells": {
+      "freeform": {
+        "electrolyte": {
+          "success": 24,
+          "total": 36
+        },
+        "lipid": {
+          "success": 21,
+          "total": 36
+        },
+        "natural_product": {
+          "success": 15,
+          "total": 36
+        },
+        "nfa": {
+          "success": 18,
+          "total": 36
+        },
+        "peptide": {
+          "success": 19,
+          "total": 36
+        },
+        "sugar": {
+          "success": 22,
+          "total": 36
+        },
+        "tadf": {
+          "success": 14,
+          "total": 36
+        }
+      },
+      "molhands": {
+        "electrolyte": {
+          "success": 36,
+          "total": 36
+        },
+        "lipid": {
+          "success": 36,
+          "total": 36
+        },
+        "natural_product": {
+          "success": 36,
+          "total": 36
+        },
+        "nfa": {
+          "success": 36,
+          "total": 36
+        },
+        "peptide": {
+          "success": 36,
+          "total": 36
+        },
+        "sugar": {
+          "success": 36,
+          "total": 36
+        },
+        "tadf": {
+          "success": 36,
+          "total": 36
+        }
+      },
+      "rdkit_mcp": {
+        "electrolyte": {
+          "success": 35,
+          "total": 36
+        },
+        "lipid": {
+          "success": 34,
+          "total": 36
+        },
+        "natural_product": {
+          "success": 33,
+          "total": 36
+        },
+        "nfa": {
+          "success": 27,
+          "total": 36
+        },
+        "peptide": {
+          "success": 30,
+          "total": 36
+        },
+        "sugar": {
+          "success": 31,
+          "total": 36
+        },
+        "tadf": {
+          "success": 29,
+          "total": 36
+        }
+      }
+    },
+    "domains": [
+      "electrolyte",
+      "lipid",
+      "natural_product",
+      "nfa",
+      "peptide",
+      "sugar",
+      "tadf"
+    ],
+    "schema_version": "molhands-domain-evidence.v1"
+  },
+  "failure": {
+    "outcome_order": [
+      "semantic success",
+      "valid but wrong",
+      "invalid or failed",
+      "rejection error"
+    ],
+    "schema_version": "molhands-failure-evidence.v1",
+    "taxonomy_order": [
+      "unchanged parent",
+      "partial multistep",
+      "stereochemistry mismatch",
+      "same formula, wrong site/topology",
+      "same parent formula, changed graph",
+      "wrong composition/topology"
+    ],
+    "transition_by_model": {
+      "DeepSeek-V4.1-Flash": [
+        {
+          "count": 63,
+          "from": "semantic success",
+          "to": "semantic success"
+        },
+        {
+          "count": 4,
+          "from": "semantic success",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 0,
+          "from": "semantic success",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 13,
+          "from": "semantic success",
+          "to": "rejection error"
+        },
+        {
+          "count": 7,
+          "from": "valid but wrong",
+          "to": "semantic success"
+        },
+        {
+          "count": 15,
+          "from": "valid but wrong",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 0,
+          "from": "valid but wrong",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 0,
+          "from": "valid but wrong",
+          "to": "rejection error"
+        },
+        {
+          "count": 36,
+          "from": "invalid or failed",
+          "to": "semantic success"
+        },
+        {
+          "count": 69,
+          "from": "invalid or failed",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 2,
+          "from": "invalid or failed",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 0,
+          "from": "invalid or failed",
+          "to": "rejection error"
+        },
+        {
+          "count": 0,
+          "from": "rejection error",
+          "to": "semantic success"
+        },
+        {
+          "count": 0,
+          "from": "rejection error",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 0,
+          "from": "rejection error",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 1,
+          "from": "rejection error",
+          "to": "rejection error"
+        }
+      ],
+      "GLM-4-FlashX": [
+        {
+          "count": 30,
+          "from": "semantic success",
+          "to": "semantic success"
+        },
+        {
+          "count": 9,
+          "from": "semantic success",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 6,
+          "from": "semantic success",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 9,
+          "from": "semantic success",
+          "to": "rejection error"
+        },
+        {
+          "count": 37,
+          "from": "valid but wrong",
+          "to": "semantic success"
+        },
+        {
+          "count": 61,
+          "from": "valid but wrong",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 13,
+          "from": "valid but wrong",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 0,
+          "from": "valid but wrong",
+          "to": "rejection error"
+        },
+        {
+          "count": 9,
+          "from": "invalid or failed",
+          "to": "semantic success"
+        },
+        {
+          "count": 30,
+          "from": "invalid or failed",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 3,
+          "from": "invalid or failed",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 0,
+          "from": "invalid or failed",
+          "to": "rejection error"
+        },
+        {
+          "count": 0,
+          "from": "rejection error",
+          "to": "semantic success"
+        },
+        {
+          "count": 0,
+          "from": "rejection error",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 0,
+          "from": "rejection error",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 3,
+          "from": "rejection error",
+          "to": "rejection error"
+        }
+      ],
+      "Qwen3.8-Flash": [
+        {
+          "count": 96,
+          "from": "semantic success",
+          "to": "semantic success"
+        },
+        {
+          "count": 19,
+          "from": "semantic success",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 0,
+          "from": "semantic success",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 1,
+          "from": "semantic success",
+          "to": "rejection error"
+        },
+        {
+          "count": 14,
+          "from": "valid but wrong",
+          "to": "semantic success"
+        },
+        {
+          "count": 37,
+          "from": "valid but wrong",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 6,
+          "from": "valid but wrong",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 0,
+          "from": "valid but wrong",
+          "to": "rejection error"
+        },
+        {
+          "count": 9,
+          "from": "invalid or failed",
+          "to": "semantic success"
+        },
+        {
+          "count": 16,
+          "from": "invalid or failed",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 7,
+          "from": "invalid or failed",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 0,
+          "from": "invalid or failed",
+          "to": "rejection error"
+        },
+        {
+          "count": 0,
+          "from": "rejection error",
+          "to": "semantic success"
+        },
+        {
+          "count": 0,
+          "from": "rejection error",
+          "to": "valid but wrong"
+        },
+        {
+          "count": 0,
+          "from": "rejection error",
+          "to": "invalid or failed"
+        },
+        {
+          "count": 5,
+          "from": "rejection error",
+          "to": "rejection error"
+        }
+      ]
+    },
+    "transition_counts": [
+      {
+        "count": 189,
+        "from": "semantic success",
+        "to": "semantic success"
+      },
+      {
+        "count": 32,
+        "from": "semantic success",
+        "to": "valid but wrong"
+      },
+      {
+        "count": 6,
+        "from": "semantic success",
+        "to": "invalid or failed"
+      },
+      {
+        "count": 23,
+        "from": "semantic success",
+        "to": "rejection error"
+      },
+      {
+        "count": 58,
+        "from": "valid but wrong",
+        "to": "semantic success"
+      },
+      {
+        "count": 113,
+        "from": "valid but wrong",
+        "to": "valid but wrong"
+      },
+      {
+        "count": 19,
+        "from": "valid but wrong",
+        "to": "invalid or failed"
+      },
+      {
+        "count": 0,
+        "from": "valid but wrong",
+        "to": "rejection error"
+      },
+      {
+        "count": 54,
+        "from": "invalid or failed",
+        "to": "semantic success"
+      },
+      {
+        "count": 115,
+        "from": "invalid or failed",
+        "to": "valid but wrong"
+      },
+      {
+        "count": 12,
+        "from": "invalid or failed",
+        "to": "invalid or failed"
+      },
+      {
+        "count": 0,
+        "from": "invalid or failed",
+        "to": "rejection error"
+      },
+      {
+        "count": 0,
+        "from": "rejection error",
+        "to": "semantic success"
+      },
+      {
+        "count": 0,
+        "from": "rejection error",
+        "to": "valid but wrong"
+      },
+      {
+        "count": 0,
+        "from": "rejection error",
+        "to": "invalid or failed"
+      },
+      {
+        "count": 9,
+        "from": "rejection error",
+        "to": "rejection error"
+      }
+    ],
+    "valid_wrong_taxonomy": {
+      "checked": {
+        "partial multistep": 14,
+        "same formula, wrong site/topology": 12,
+        "same parent formula, changed graph": 8,
+        "stereochemistry mismatch": 27,
+        "unchanged parent": 3,
+        "wrong composition/topology": 52
+      },
+      "freeform": {
+        "partial multistep": 10,
+        "same formula, wrong site/topology": 12,
+        "same parent formula, changed graph": 7,
+        "stereochemistry mismatch": 29,
+        "unchanged parent": 84,
+        "wrong composition/topology": 48
+      },
+      "molhands": {
+        "partial multistep": 0,
+        "same formula, wrong site/topology": 0,
+        "same parent formula, changed graph": 0,
+        "stereochemistry mismatch": 2,
+        "unchanged parent": 0,
+        "wrong composition/topology": 0
+      },
+      "rdkit_code": {
+        "partial multistep": 18,
+        "same formula, wrong site/topology": 15,
+        "same parent formula, changed graph": 1,
+        "stereochemistry mismatch": 5,
+        "unchanged parent": 10,
+        "wrong composition/topology": 13
+      },
+      "rdkit_mcp": {
+        "partial multistep": 88,
+        "same formula, wrong site/topology": 23,
+        "same parent formula, changed graph": 6,
+        "stereochemistry mismatch": 12,
+        "unchanged parent": 98,
+        "wrong composition/topology": 33
+      }
+    }
+  },
+  "multistep": {
+    "models": [
+      "DeepSeek-V4.1-Flash",
+      "Qwen3.8-Flash",
+      "GLM-4-FlashX"
+    ],
+    "schema_version": "molhands-multistep-evidence.v1",
+    "tasks": [
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 2,
+        "task_id": "multistep-benzene-two-nitrogens"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {
+              "valid_but_wrong": 1
+            },
+            "success": 2,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {
+              "model did not complete step 2 of 2": 3
+            },
+            "success": 0,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 2,
+        "task_id": "multistep-chiral-amino-invert-chlorinate"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {
+              "model did not complete step 2 of 2": 3
+            },
+            "success": 0,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 2,
+        "task_id": "multistep-chiral-r-clear-then-thio"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {
+              "valid_but_wrong": 1
+            },
+            "success": 2,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {
+              "model did not complete step 2 of 2": 3
+            },
+            "success": 0,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 2,
+        "task_id": "multistep-chiral-r-invert-then-chlorinate"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {
+              "model did not complete step 2 of 2": 3
+            },
+            "success": 0,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 2,
+        "task_id": "multistep-chiral-r-invert-then-fluorine-to-chlorine"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {
+              "model did not complete step 2 of 2": 3
+            },
+            "success": 0,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 2,
+        "task_id": "multistep-chiral-r-invert-then-thio"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {
+              "model did not complete step 2 of 2": 3
+            },
+            "success": 0,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 2,
+        "task_id": "multistep-chiral-s-set-r-then-chlorinate"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {
+              "model did not complete step 2 of 2": 3
+            },
+            "success": 0,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 2,
+        "task_id": "multistep-ethanol-to-fluoroethane"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {
+              "model did not complete step 2 of 2": 3
+            },
+            "success": 0,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 2,
+        "task_id": "multistep-ethylamine-to-chloroethane"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 2,
+        "task_id": "multistep-pyridine-two-nitrogens"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 2,
+        "task_id": "multistep-toluene-substituent-to-phenol"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {
+              "model did not complete step 2 of 3": 1
+            },
+            "success": 2,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 3,
+        "task_id": "multistep-benzene-three-nitrogens"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {
+              "model did not complete step 2 of 3": 3
+            },
+            "success": 0,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 3,
+        "task_id": "multistep-chiral-amino-clear-oxygen-chlorinate"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {
+              "model did not complete step 2 of 3": 3
+            },
+            "success": 0,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 3,
+        "task_id": "multistep-chiral-r-set-s-clear-chlorinate"
+      },
+      {
+        "family": "multistep",
+        "models": {
+          "DeepSeek-V4.1-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "GLM-4-FlashX": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          },
+          "Qwen3.8-Flash": {
+            "failure_stages": {},
+            "success": 3,
+            "total": 3
+          }
+        },
+        "steps": 3,
+        "task_id": "multistep-pyridine-three-nitrogens"
+      }
+    ]
+  },
+  "robustness": {
+    "arms": [
+      "freeform",
+      "rdkit_mcp",
+      "molhands"
+    ],
+    "base_source_tasks": 18,
+    "conditions": [
+      "original",
+      "paraphrase",
+      "index"
+    ],
+    "index_tasks": 18,
+    "models": [
+      "DeepSeek-V4.1-Flash",
+      "Qwen3.8-Flash",
+      "GLM-4-FlashX",
+      "gpt-5.5",
+      "gpt-5.6-luna"
+    ],
+    "paraphrase_tasks": 36,
+    "results": {
+      "DeepSeek-V4.1-Flash": {
+        "freeform": {
+          "index": {
+            "success": 7,
+            "total": 18
+          },
+          "original": {
+            "success": 6,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 11,
+            "total": 36
+          }
+        },
+        "molhands": {
+          "index": {
+            "success": 18,
+            "total": 18
+          },
+          "original": {
+            "success": 17,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 35,
+            "total": 36
+          }
+        },
+        "rdkit_mcp": {
+          "index": {
+            "success": 16,
+            "total": 18
+          },
+          "original": {
+            "success": 9,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 22,
+            "total": 36
+          }
+        }
+      },
+      "GLM-4-FlashX": {
+        "freeform": {
+          "index": {
+            "success": 0,
+            "total": 18
+          },
+          "original": {
+            "success": 2,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 2,
+            "total": 36
+          }
+        },
+        "molhands": {
+          "index": {
+            "success": 18,
+            "total": 18
+          },
+          "original": {
+            "success": 17,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 33,
+            "total": 36
+          }
+        },
+        "rdkit_mcp": {
+          "index": {
+            "success": 12,
+            "total": 18
+          },
+          "original": {
+            "success": 8,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 18,
+            "total": 36
+          }
+        }
+      },
+      "Qwen3.8-Flash": {
+        "freeform": {
+          "index": {
+            "success": 12,
+            "total": 18
+          },
+          "original": {
+            "success": 10,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 20,
+            "total": 36
+          }
+        },
+        "molhands": {
+          "index": {
+            "success": 18,
+            "total": 18
+          },
+          "original": {
+            "success": 18,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 36,
+            "total": 36
+          }
+        },
+        "rdkit_mcp": {
+          "index": {
+            "success": 17,
+            "total": 18
+          },
+          "original": {
+            "success": 12,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 23,
+            "total": 36
+          }
+        }
+      },
+      "gpt-5.5": {
+        "freeform": {
+          "index": {
+            "success": 14,
+            "total": 18
+          },
+          "original": {
+            "success": 13,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 23,
+            "total": 36
+          }
+        },
+        "molhands": {
+          "index": {
+            "success": 18,
+            "total": 18
+          },
+          "original": {
+            "success": 17,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 36,
+            "total": 36
+          }
+        },
+        "rdkit_mcp": {
+          "index": {
+            "success": 18,
+            "total": 18
+          },
+          "original": {
+            "success": 12,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 29,
+            "total": 36
+          }
+        }
+      },
+      "gpt-5.6-luna": {
+        "freeform": {
+          "index": {
+            "success": 14,
+            "total": 18
+          },
+          "original": {
+            "success": 12,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 22,
+            "total": 36
+          }
+        },
+        "molhands": {
+          "index": {
+            "success": 18,
+            "total": 18
+          },
+          "original": {
+            "success": 18,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 35,
+            "total": 36
+          }
+        },
+        "rdkit_mcp": {
+          "index": {
+            "success": 18,
+            "total": 18
+          },
+          "original": {
+            "success": 14,
+            "total": 18
+          },
+          "paraphrase": {
+            "success": 30,
+            "total": 36
+          }
+        }
+      }
+    },
+    "schema_version": "molhands-robustness-evidence.v1"
+  }
+}

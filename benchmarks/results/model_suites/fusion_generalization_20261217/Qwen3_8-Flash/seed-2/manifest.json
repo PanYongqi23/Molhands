@@ -1,0 +1,44 @@
+{
+  "arms": [
+    "freeform",
+    "rdkit_code",
+    "rdkit_mcp",
+    "molhands"
+  ],
+  "created_at": "2026-12-17T06:26:33+00:00",
+  "extra_body": {
+    "enable_thinking": false
+  },
+  "max_semantic_corrections": 2,
+  "max_tokens": 1200,
+  "model": "Qwen3.8-Flash",
+  "network_retries": 3,
+  "prompt_version": "molhands-edit-model-v1.5",
+  "schema_version": "molhands-model-run-manifest.v1",
+  "seed": 2,
+  "task_count": 18,
+  "task_ids": [
+    "fusion-generalization-triazine135-pyrrole-c-n",
+    "fusion-generalization-triazine135-imidazole-c-n",
+    "fusion-generalization-triazine135-pyrazole-c-n",
+    "fusion-generalization-triazine124-pyridazine-n-n",
+    "fusion-generalization-triazine124-tetrazole-n-n",
+    "fusion-generalization-tetrazole-triazole123-n-n",
+    "fusion-generalization-tetrazole-imidazole-c-n",
+    "fusion-generalization-triazole124-pyridine-c-n",
+    "fusion-generalization-phenylpyridine-thiophene-c-c",
+    "fusion-generalization-oxadiazole134-imidazole-c-n",
+    "fusion-generalization-oxadiazole134-indole-c-n",
+    "fusion-generalization-thiadiazole134-imidazole-c-n",
+    "fusion-generalization-thiadiazole134-indole-c-n",
+    "fusion-generalization-isothiazole125-imidazole-c-n",
+    "fusion-generalization-pyrimidine-thiophene-c-c",
+    "fusion-generalization-pyrazine-furan-c-c",
+    "fusion-generalization-thiophene-pyridine-c-c",
+    "fusion-generalization-biphenyl-pyrimidine-c-c"
+  ],
+  "task_set_sha256": "0b6565ed1d008b27b4205955df4f492d27af6906af90ce8ae624074415778132",
+  "temperature": 0.0,
+  "wire_api": "chat_completions",
+  "workers": 6
+}

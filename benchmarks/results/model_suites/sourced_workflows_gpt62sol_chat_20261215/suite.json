@@ -1,0 +1,116 @@
+{
+  "aggregates": {
+    "gpt-6.2-sol": {
+      "freeform": {
+        "by_domain": {},
+        "by_family": {
+          "stereo_edit": {
+            "success": 3,
+            "total": 3
+          },
+          "substructure_replace": {
+            "success": 6,
+            "total": 6
+          }
+        },
+        "call_count": 9,
+        "correction_runs": 0,
+        "estimated_cost": null,
+        "input_tokens": 30046,
+        "output_tokens": 889,
+        "runs": 3,
+        "seed_mean_success_rate": 1.0,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "success": 9
+        },
+        "success": 9,
+        "success_rate": 1.0,
+        "total": 9,
+        "total_tokens": 30935
+      },
+      "molhands": {
+        "by_domain": {},
+        "by_family": {
+          "stereo_edit": {
+            "success": 3,
+            "total": 3
+          },
+          "substructure_replace": {
+            "success": 6,
+            "total": 6
+          }
+        },
+        "call_count": 9,
+        "correction_runs": 0,
+        "estimated_cost": null,
+        "input_tokens": 35192,
+        "output_tokens": 592,
+        "runs": 3,
+        "seed_mean_success_rate": 1.0,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "success": 9
+        },
+        "success": 9,
+        "success_rate": 1.0,
+        "total": 9,
+        "total_tokens": 35784
+      },
+      "rdkit_mcp": {
+        "by_domain": {},
+        "by_family": {
+          "stereo_edit": {
+            "success": 3,
+            "total": 3
+          },
+          "substructure_replace": {
+            "success": 6,
+            "total": 6
+          }
+        },
+        "call_count": 9,
+        "correction_runs": 0,
+        "estimated_cost": null,
+        "input_tokens": 32598,
+        "output_tokens": 525,
+        "runs": 3,
+        "seed_mean_success_rate": 1.0,
+        "seed_stdev_success_rate": 0.0,
+        "status": {
+          "success": 9
+        },
+        "success": 9,
+        "success_rate": 1.0,
+        "total": 9,
+        "total_tokens": 33123
+      }
+    }
+  },
+  "arms": [
+    "freeform",
+    "rdkit_mcp",
+    "molhands"
+  ],
+  "models": [
+    "gpt-6.2-sol"
+  ],
+  "molhands_advantage_over_arm_success_rate": {
+    "gpt-6.2-sol": {
+      "freeform": 0.0,
+      "rdkit_mcp": 0.0
+    }
+  },
+  "schema_version": "molhands-model-suite.v1",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "task_count": 3,
+  "task_families": {
+    "stereo_edit": 1,
+    "substructure_replace": 2
+  },
+  "task_set_sha256": "7dfc962013c719ec04ba0411cfc02645033747aaf9153df3bfdbf3b651eb775c"
+}

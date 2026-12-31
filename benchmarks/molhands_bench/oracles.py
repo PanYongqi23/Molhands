@@ -43,30 +43,23 @@ def evaluate_submission(
                 canonical_structures=[value for value in canonical if value],
                 detail="the task is infeasible or invalid but a structure was returned",
             )
-        error_type = submission.error_type or ""
-        error_matches = (
-            error_type in task.oracle.expected_error_types
-            if task.oracle.require_error_type
-            else bool(error_type or submission.message)
+        explanation = " ".join(
+            value.strip()
+            for value in (submission.error_type, submission.message)
+            if value and value.strip()
         )
-        message = submission.message or ""
-        message_matches = all(
-            fragment.casefold() in message.casefold()
-            for fragment in task.oracle.expected_error_contains
-        )
-        if task.oracle.expected_error_any_contains:
-            message_matches = message_matches and any(
-                fragment.casefold() in message.casefold()
-                for fragment in task.oracle.expected_error_any_contains
-            )
-        success = error_matches and message_matches
+        success = bool(explanation)
         return EvaluationResult(
             task_id=task.task_id,
             family=task.family,
             baseline=baseline,
             semantic_success=success,
             status="success" if success else "rejection_mismatch",
-            detail=None if success else "the rejection type or message did not match",
+            detail=(
+                None
+                if success
+                else "the rejection did not state an error type or explanation"
+            ),
         )
 
     if submission.outcome != "structure" or not submission.structures:

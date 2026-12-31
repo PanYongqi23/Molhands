@@ -1,0 +1,48 @@
+{
+  "arms": [
+    "rdkit_code",
+    "molhands"
+  ],
+  "created_at": "2026-12-17T09:09:07+00:00",
+  "extra_body": {
+    "enable_thinking": false
+  },
+  "max_semantic_corrections": 2,
+  "max_tokens": 1200,
+  "model": "Qwen3.8-Flash",
+  "network_retries": 3,
+  "prompt_version": "molhands-edit-model-v1.6",
+  "schema_version": "molhands-model-run-manifest.v1",
+  "seed": 0,
+  "task_count": 24,
+  "task_ids": [
+    "mixed-trajectory-methyl-o-f-steps-2",
+    "mixed-trajectory-methyl-o-f-steps-4",
+    "mixed-trajectory-methyl-o-f-steps-6",
+    "mixed-trajectory-methyl-o-f-steps-8",
+    "mixed-trajectory-methyl-n-f-steps-2",
+    "mixed-trajectory-methyl-n-f-steps-4",
+    "mixed-trajectory-methyl-n-f-steps-6",
+    "mixed-trajectory-methyl-n-f-steps-8",
+    "mixed-trajectory-methyl-o-cl-steps-2",
+    "mixed-trajectory-methyl-o-cl-steps-4",
+    "mixed-trajectory-methyl-o-cl-steps-6",
+    "mixed-trajectory-methyl-o-cl-steps-8",
+    "mixed-trajectory-methyl-s-f-steps-2",
+    "mixed-trajectory-methyl-s-f-steps-4",
+    "mixed-trajectory-methyl-s-f-steps-6",
+    "mixed-trajectory-methyl-s-f-steps-8",
+    "mixed-trajectory-methyl-n-cl-steps-2",
+    "mixed-trajectory-methyl-n-cl-steps-4",
+    "mixed-trajectory-methyl-n-cl-steps-6",
+    "mixed-trajectory-methyl-n-cl-steps-8",
+    "mixed-trajectory-methyl-o-br-steps-2",
+    "mixed-trajectory-methyl-o-br-steps-4",
+    "mixed-trajectory-methyl-o-br-steps-6",
+    "mixed-trajectory-methyl-o-br-steps-8"
+  ],
+  "task_set_sha256": "8824e8bf04d8e761cbb5deb64e980e43e511957821219771be213ced10323271",
+  "temperature": 0.0,
+  "wire_api": "chat_completions",
+  "workers": 8
+}

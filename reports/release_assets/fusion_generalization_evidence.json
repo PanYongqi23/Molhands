@@ -1,0 +1,304 @@
+{
+  "arms": [
+    "freeform",
+    "rdkit_code",
+    "rdkit_mcp",
+    "molhands"
+  ],
+  "by_arm": {
+    "freeform": {
+      "DeepSeek-V4.1-Flash": {
+        "rate": 0.0,
+        "status": {
+          "invalid": 54
+        },
+        "success": 0,
+        "total": 54
+      },
+      "GLM-4-FlashX": {
+        "rate": 0.0,
+        "status": {
+          "failed": 4,
+          "invalid": 20,
+          "valid_but_wrong": 30
+        },
+        "success": 0,
+        "total": 54
+      },
+      "Qwen3.8-Flash": {
+        "rate": 0.0,
+        "status": {
+          "invalid": 45,
+          "valid_but_wrong": 9
+        },
+        "success": 0,
+        "total": 54
+      }
+    },
+    "molhands": {
+      "DeepSeek-V4.1-Flash": {
+        "rate": 1.0,
+        "status": {
+          "success": 54
+        },
+        "success": 54,
+        "total": 54
+      },
+      "GLM-4-FlashX": {
+        "rate": 1.0,
+        "status": {
+          "success": 54
+        },
+        "success": 54,
+        "total": 54
+      },
+      "Qwen3.8-Flash": {
+        "rate": 1.0,
+        "status": {
+          "success": 54
+        },
+        "success": 54,
+        "total": 54
+      }
+    },
+    "rdkit_code": {
+      "DeepSeek-V4.1-Flash": {
+        "rate": 0.2037037037037037,
+        "status": {
+          "invalid": 24,
+          "success": 11,
+          "valid_but_wrong": 19
+        },
+        "success": 11,
+        "total": 54
+      },
+      "GLM-4-FlashX": {
+        "rate": 0.0,
+        "status": {
+          "failed": 2,
+          "invalid": 52
+        },
+        "success": 0,
+        "total": 54
+      },
+      "Qwen3.8-Flash": {
+        "rate": 0.018518518518518517,
+        "status": {
+          "failed": 37,
+          "invalid": 12,
+          "success": 1,
+          "valid_but_wrong": 4
+        },
+        "success": 1,
+        "total": 54
+      }
+    },
+    "rdkit_mcp": {
+      "DeepSeek-V4.1-Flash": {
+        "rate": 0.0,
+        "status": {
+          "invalid": 13,
+          "valid_but_wrong": 41
+        },
+        "success": 0,
+        "total": 54
+      },
+      "GLM-4-FlashX": {
+        "rate": 0.0,
+        "status": {
+          "invalid": 3,
+          "valid_but_wrong": 51
+        },
+        "success": 0,
+        "total": 54
+      },
+      "Qwen3.8-Flash": {
+        "rate": 0.0,
+        "status": {
+          "invalid": 33,
+          "valid_but_wrong": 21
+        },
+        "success": 0,
+        "total": 54
+      }
+    }
+  },
+  "by_edge_kind": {
+    "freeform": {
+      "c-c": {
+        "rate": 0.0,
+        "status": {
+          "invalid": 36,
+          "valid_but_wrong": 9
+        },
+        "success": 0,
+        "total": 45
+      },
+      "c-n": {
+        "rate": 0.0,
+        "status": {
+          "failed": 1,
+          "invalid": 64,
+          "valid_but_wrong": 25
+        },
+        "success": 0,
+        "total": 90
+      },
+      "n-n": {
+        "rate": 0.0,
+        "status": {
+          "failed": 3,
+          "invalid": 19,
+          "valid_but_wrong": 5
+        },
+        "success": 0,
+        "total": 27
+      }
+    },
+    "molhands": {
+      "c-c": {
+        "rate": 1.0,
+        "status": {
+          "success": 45
+        },
+        "success": 45,
+        "total": 45
+      },
+      "c-n": {
+        "rate": 1.0,
+        "status": {
+          "success": 90
+        },
+        "success": 90,
+        "total": 90
+      },
+      "n-n": {
+        "rate": 1.0,
+        "status": {
+          "success": 27
+        },
+        "success": 27,
+        "total": 27
+      }
+    },
+    "rdkit_code": {
+      "c-c": {
+        "rate": 0.06666666666666667,
+        "status": {
+          "failed": 9,
+          "invalid": 24,
+          "success": 3,
+          "valid_but_wrong": 9
+        },
+        "success": 3,
+        "total": 45
+      },
+      "c-n": {
+        "rate": 0.07777777777777778,
+        "status": {
+          "failed": 22,
+          "invalid": 49,
+          "success": 7,
+          "valid_but_wrong": 12
+        },
+        "success": 7,
+        "total": 90
+      },
+      "n-n": {
+        "rate": 0.07407407407407407,
+        "status": {
+          "failed": 8,
+          "invalid": 15,
+          "success": 2,
+          "valid_but_wrong": 2
+        },
+        "success": 2,
+        "total": 27
+      }
+    },
+    "rdkit_mcp": {
+      "c-c": {
+        "rate": 0.0,
+        "status": {
+          "invalid": 8,
+          "valid_but_wrong": 37
+        },
+        "success": 0,
+        "total": 45
+      },
+      "c-n": {
+        "rate": 0.0,
+        "status": {
+          "invalid": 38,
+          "valid_but_wrong": 52
+        },
+        "success": 0,
+        "total": 90
+      },
+      "n-n": {
+        "rate": 0.0,
+        "status": {
+          "invalid": 3,
+          "valid_but_wrong": 24
+        },
+        "success": 0,
+        "total": 27
+      }
+    }
+  },
+  "evaluation_count": 648,
+  "models": [
+    "DeepSeek-V4.1-Flash",
+    "Qwen3.8-Flash",
+    "GLM-4-FlashX"
+  ],
+  "pooled": {
+    "freeform": {
+      "rate": 0.0,
+      "status": {
+        "failed": 4,
+        "invalid": 119,
+        "valid_but_wrong": 39
+      },
+      "success": 0,
+      "total": 162
+    },
+    "molhands": {
+      "rate": 1.0,
+      "status": {
+        "success": 162
+      },
+      "success": 162,
+      "total": 162
+    },
+    "rdkit_code": {
+      "rate": 0.07407407407407407,
+      "status": {
+        "failed": 39,
+        "invalid": 88,
+        "success": 12,
+        "valid_but_wrong": 23
+      },
+      "success": 12,
+      "total": 162
+    },
+    "rdkit_mcp": {
+      "rate": 0.0,
+      "status": {
+        "invalid": 49,
+        "valid_but_wrong": 113
+      },
+      "success": 0,
+      "total": 162
+    }
+  },
+  "run_root": "benchmarks\\results\\model_suites\\fusion_generalization_20261217",
+  "schema_version": "molhands-fusion-generalization-evidence.v1",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "task_file": "benchmarks\\molhands_bench\\data\\test_fusion_generalization_tasks.jsonl",
+  "task_set_sha256": "8aa2f5d4509fd8a8853a8e8af037b963533a9ca2dfaf961ab45d9a100ccf86d9"
+}

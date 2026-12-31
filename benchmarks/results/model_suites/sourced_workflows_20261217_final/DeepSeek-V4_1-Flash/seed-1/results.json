@@ -1,0 +1,1037 @@
+{
+  "finished_at": "2026-12-15T04:48:03+00:00",
+  "manifest": {
+    "arms": [
+      "freeform",
+      "rdkit_mcp",
+      "molhands"
+    ],
+    "created_at": "2026-12-15T04:48:03+00:00",
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "max_semantic_corrections": 2,
+    "max_tokens": 1200,
+    "model": "DeepSeek-V4.1-Flash",
+    "network_retries": 3,
+    "prompt_version": "molhands-edit-model-v1.5",
+    "schema_version": "molhands-model-run-manifest.v1",
+    "seed": 1,
+    "task_count": 3,
+    "task_ids": [
+      "sourced-patent-piperidine-to-piperazine",
+      "sourced-materials-bczb-ppi-to-moczb-ppi",
+      "sourced-chiral-cortisol-to-11-epicortisol"
+    ],
+    "task_set_sha256": "50e0904b9eb8e1c98a07417da449d526b0451ae339b87b72f36d4ace50a09418",
+    "temperature": 0.0,
+    "wire_api": "chat_completions",
+    "workers": 6
+  },
+  "replay": false,
+  "run_id": "MH-20261215T044803Z-model",
+  "runs": [
+    {
+      "arm": "freeform",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": 0.006897,
+          "finish_reason": "stop",
+          "latency_seconds": 1.5099954998586327,
+          "parsed_response": {
+            "claimed_change": "Replaced the piperidine 4-position carbon (bearing the ethoxycarbonyl group) with nitrogen, converting the piperidine ring to a piperazine ring while preserving the carbamate, amide, pyrimidine, pyridine, and aryl portions.",
+            "outcome": "structure",
+            "smiles": "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+          },
+          "prompt_version": "molhands-edit-model-v1.5-freeform",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor. Follow the requested edit exactly. Return JSON only. For a possible structure use {\"outcome\":\"structure\",\"smiles\":\"...\",\"claimed_change\":\"...\"}. If the requested operation is infeasible or invalid, use {\"outcome\":\"rejected\",\"error_type\":\"...\",\"message\":\"...\"}. Use only the instruction and supplied parent context.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"Drug analog optimization: in Compound 191 of US 2008/0187575 A1, convert the piperidine ring into a piperazine ring by replacing the 4-position carbon bearing the ethoxycarbonyl group with nitrogen, obtaining Compound 192. Preserve the carbamate, amide, pyrimidine, pyridine, and aryl portions.\", \"parents\": [{\"atoms\": [{\"aromatic\": false, \"atom_index\": 0, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": false, \"atom_index\": 1, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [0, 2], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 2, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1, 3], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [2, 4, 5], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 4, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [3], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 5, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [3, 6, 34], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 6, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [5, 7], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 7, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [6, 8], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 8, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [7, 9, 33], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 9, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [8, 10], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 10, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [9, 11, 12], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 11, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [10], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 12, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [10, 13], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 13, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [12, 14, 32], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 14, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [13, 15], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 15, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [14, 16], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 16, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [15, 17, 18], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 17, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [16], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": true, \"atom_index\": 18, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [16, 19, 32], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 19, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [18, 20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 20, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [19, 21, 31], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 21, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [20, 22], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 22, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [21, 23], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 23, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [22, 24], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 24, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [23, 25, 31], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 25, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [24, 26, 30], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 26, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [25, 27], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 27, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [26, 28], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 28, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [27, 29], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 29, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [28, 30], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 30, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [29, 25], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 31, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [24, 20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 32, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [18, 13], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 33, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [8, 34], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 34, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [33, 5], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}], \"bonds\": [{\"aromatic\": false, \"begin_atom_index\": 0, \"bond_index\": 0, \"end_atom_index\": 1, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 1, \"bond_index\": 1, \"end_atom_index\": 2, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 2, \"bond_index\": 2, \"end_atom_index\": 3, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 3, \"bond_index\": 3, \"end_atom_index\": 4, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 3, \"bond_index\": 4, \"end_atom_index\": 5, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 5, \"bond_index\": 5, \"end_atom_index\": 6, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 6, \"bond_index\": 6, \"end_atom_index\": 7, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 7, \"bond_index\": 7, \"end_atom_index\": 8, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 8, \"bond_index\": 8, \"end_atom_index\": 9, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 9, \"bond_index\": 9, \"end_atom_index\": 10, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 10, \"bond_index\": 10, \"end_atom_index\": 11, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 10, \"bond_index\": 11, \"end_atom_index\": 12, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 12, \"bond_index\": 12, \"end_atom_index\": 13, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 13, \"bond_index\": 13, \"end_atom_index\": 14, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 14, \"bond_index\": 14, \"end_atom_index\": 15, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 15, \"bond_index\": 15, \"end_atom_index\": 16, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 16, \"bond_index\": 16, \"end_atom_index\": 17, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 16, \"bond_index\": 17, \"end_atom_index\": 18, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 18, \"bond_index\": 18, \"end_atom_index\": 19, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 19, \"bond_index\": 19, \"end_atom_index\": 20, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 20, \"bond_index\": 20, \"end_atom_index\": 21, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 21, \"bond_index\": 21, \"end_atom_index\": 22, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 22, \"bond_index\": 22, \"end_atom_index\": 23, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 23, \"bond_index\": 23, \"end_atom_index\": 24, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 24, \"bond_index\": 24, \"end_atom_index\": 25, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 25, \"bond_index\": 25, \"end_atom_index\": 26, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 26, \"bond_index\": 26, \"end_atom_index\": 27, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 27, \"bond_index\": 27, \"end_atom_index\": 28, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 28, \"bond_index\": 28, \"end_atom_index\": 29, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 29, \"bond_index\": 29, \"end_atom_index\": 30, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 24, \"bond_index\": 30, \"end_atom_index\": 31, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 18, \"bond_index\": 31, \"end_atom_index\": 32, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 8, \"bond_index\": 32, \"end_atom_index\": 33, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 33, \"bond_index\": 33, \"end_atom_index\": 34, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 34, \"bond_index\": 34, \"end_atom_index\": 5, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 32, \"bond_index\": 35, \"end_atom_index\": 13, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 31, \"bond_index\": 36, \"end_atom_index\": 20, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 30, \"bond_index\": 37, \"end_atom_index\": 25, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}], \"candidate_id\": \"cand_48823efb63224a35873abae5be6c65d5\", \"canonical_smiles\": \"CCOC(=O)C1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1\", \"fusion_edges\": [{\"anchor_hydrogens\": [0, 1], \"atom_indices\": [13, 14], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_13_14\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [14, 15], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_14_15\"}, {\"anchor_hydrogens\": [1, 0], \"atom_indices\": [15, 16], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_15_16\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [16, 18], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_16_18\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [20, 21], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_20_21\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [21, 22], \"atoms\": [\"N\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_21_22\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [22, 23], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_22_23\"}, {\"anchor_hydrogens\": [1, 0], \"atom_indices\": [23, 24], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_23_24\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [25, 26], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_25_26\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [26, 27], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_26_27\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [27, 28], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_27_28\"}, {\"anchor_hydrogens\": [1, 0], \"atom_indices\": [28, 29], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_28_29\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [29, 30], \"atoms\": [\"N\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_29_30\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [24, 31], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_24_31\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [18, 32], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_18_32\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [13, 32], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_13_32\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [20, 31], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_20_31\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [25, 30], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_25_30\"}], \"heavy_atoms\": 35, \"molecular_formula\": \"C26H30N6O3\"}]}",
+              "role": "user"
+            }
+          ],
+          "response_id": "549a750a-82d9-41f8-94d2-13da81e49b20",
+          "response_text": "{\"outcome\":\"structure\",\"smiles\":\"CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1\",\"claimed_change\":\"Replaced the piperidine 4-position carbon (bearing the ethoxycarbonyl group) with nitrogen, converting the piperidine ring to a piperazine ring while preserving the carbamate, amide, pyrimidine, pyridine, and aryl portions.\"}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 0,
+            "input_tokens": 6685,
+            "output_tokens": 106,
+            "reasoning_tokens": 0
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "DeepSeek-V4.1-Flash:freeform",
+        "canonical_structures": [
+          "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+        ],
+        "detail": null,
+        "family": "atom_edit",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "sourced-patent-piperidine-to-piperazine"
+      },
+      "family": "atom_edit",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": 0.006897,
+        "input_tokens": 6685,
+        "output_tokens": 106,
+        "prompt_version": "molhands-edit-model-v1.5",
+        "semantic_corrections": 0,
+        "total_tokens": 6791
+      },
+      "model": "DeepSeek-V4.1-Flash",
+      "seed": 1,
+      "submission": {
+        "claimed_change": "Replaced the piperidine 4-position carbon (bearing the ethoxycarbonyl group) with nitrogen, converting the piperidine ring to a piperazine ring while preserving the carbamate, amide, pyrimidine, pyridine, and aryl portions.",
+        "error_type": null,
+        "message": null,
+        "metadata": {},
+        "outcome": "structure",
+        "structures": [
+          "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+        ]
+      },
+      "task_id": "sourced-patent-piperidine-to-piperazine",
+      "tool_traces": []
+    },
+    {
+      "arm": "rdkit_mcp",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": 0.007087,
+          "finish_reason": "stop",
+          "latency_seconds": 1.1846447999123484,
+          "parsed_response": {
+            "action": "rdkit_apply_smiles",
+            "arguments": {
+              "smiles": "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+            }
+          },
+          "prompt_version": "molhands-edit-model-v1.5-rdkit-mcp",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor using conventional RDKit MCP tools. Choose one tool from the supplied catalog. Use rdkit_apply_smiles when you can express the requested edit directly as a complete SMILES. Return JSON only as {\"action\":\"tool_name\",\"arguments\":{...}}. Use molecule, atom, and bond identifiers exactly as supplied. The tools return SMILES but do not provide MolHands candidate lineage or atomic batch semantics. Attempt the requested operation first. Only after an actual tool error may you return {\"action\":\"reject\",\"arguments\":{\"message\":\"...\"}}.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"Drug analog optimization: in Compound 191 of US 2008/0187575 A1, convert the piperidine ring into a piperazine ring by replacing the 4-position carbon bearing the ethoxycarbonyl group with nitrogen, obtaining Compound 192. Preserve the carbamate, amide, pyrimidine, pyridine, and aryl portions.\", \"parents\": [{\"atoms\": [{\"aromatic\": false, \"atom_index\": 0, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": false, \"atom_index\": 1, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [0, 2], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 2, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1, 3], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [2, 4, 5], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 4, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [3], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 5, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [3, 6, 34], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 6, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [5, 7], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 7, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [6, 8], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 8, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [7, 9, 33], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 9, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [8, 10], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 10, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [9, 11, 12], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 11, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [10], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 12, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [10, 13], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 13, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [12, 14, 32], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 14, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [13, 15], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 15, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [14, 16], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 16, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [15, 17, 18], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 17, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [16], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": true, \"atom_index\": 18, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [16, 19, 32], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 19, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [18, 20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 20, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [19, 21, 31], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 21, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [20, 22], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 22, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [21, 23], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 23, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [22, 24], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 24, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [23, 25, 31], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 25, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [24, 26, 30], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 26, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [25, 27], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 27, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [26, 28], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 28, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [27, 29], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 29, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [28, 30], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 30, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [29, 25], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 31, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [24, 20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 32, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [18, 13], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 33, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [8, 34], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 34, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [33, 5], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}], \"bonds\": [{\"aromatic\": false, \"begin_atom_index\": 0, \"bond_index\": 0, \"end_atom_index\": 1, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 1, \"bond_index\": 1, \"end_atom_index\": 2, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 2, \"bond_index\": 2, \"end_atom_index\": 3, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 3, \"bond_index\": 3, \"end_atom_index\": 4, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 3, \"bond_index\": 4, \"end_atom_index\": 5, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 5, \"bond_index\": 5, \"end_atom_index\": 6, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 6, \"bond_index\": 6, \"end_atom_index\": 7, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 7, \"bond_index\": 7, \"end_atom_index\": 8, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 8, \"bond_index\": 8, \"end_atom_index\": 9, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 9, \"bond_index\": 9, \"end_atom_index\": 10, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 10, \"bond_index\": 10, \"end_atom_index\": 11, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 10, \"bond_index\": 11, \"end_atom_index\": 12, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 12, \"bond_index\": 12, \"end_atom_index\": 13, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 13, \"bond_index\": 13, \"end_atom_index\": 14, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 14, \"bond_index\": 14, \"end_atom_index\": 15, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 15, \"bond_index\": 15, \"end_atom_index\": 16, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 16, \"bond_index\": 16, \"end_atom_index\": 17, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 16, \"bond_index\": 17, \"end_atom_index\": 18, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 18, \"bond_index\": 18, \"end_atom_index\": 19, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 19, \"bond_index\": 19, \"end_atom_index\": 20, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 20, \"bond_index\": 20, \"end_atom_index\": 21, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 21, \"bond_index\": 21, \"end_atom_index\": 22, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 22, \"bond_index\": 22, \"end_atom_index\": 23, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 23, \"bond_index\": 23, \"end_atom_index\": 24, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 24, \"bond_index\": 24, \"end_atom_index\": 25, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 25, \"bond_index\": 25, \"end_atom_index\": 26, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 26, \"bond_index\": 26, \"end_atom_index\": 27, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 27, \"bond_index\": 27, \"end_atom_index\": 28, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 28, \"bond_index\": 28, \"end_atom_index\": 29, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 29, \"bond_index\": 29, \"end_atom_index\": 30, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 24, \"bond_index\": 30, \"end_atom_index\": 31, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 18, \"bond_index\": 31, \"end_atom_index\": 32, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 8, \"bond_index\": 32, \"end_atom_index\": 33, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 33, \"bond_index\": 33, \"end_atom_index\": 34, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 34, \"bond_index\": 34, \"end_atom_index\": 5, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 32, \"bond_index\": 35, \"end_atom_index\": 13, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 31, \"bond_index\": 36, \"end_atom_index\": 20, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 30, \"bond_index\": 37, \"end_atom_index\": 25, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}], \"canonical_smiles\": \"CCOC(=O)C1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1\", \"fusion_edges\": [{\"anchor_hydrogens\": [0, 1], \"atom_indices\": [13, 14], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_13_14\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [14, 15], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_14_15\"}, {\"anchor_hydrogens\": [1, 0], \"atom_indices\": [15, 16], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_15_16\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [16, 18], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_16_18\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [20, 21], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_20_21\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [21, 22], \"atoms\": [\"N\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_21_22\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [22, 23], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_22_23\"}, {\"anchor_hydrogens\": [1, 0], \"atom_indices\": [23, 24], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_23_24\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [25, 26], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_25_26\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [26, 27], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_26_27\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [27, 28], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_27_28\"}, {\"anchor_hydrogens\": [1, 0], \"atom_indices\": [28, 29], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_28_29\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [29, 30], \"atoms\": [\"N\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_29_30\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [24, 31], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_24_31\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [18, 32], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_18_32\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [13, 32], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_13_32\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [20, 31], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_20_31\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [25, 30], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_25_30\"}], \"heavy_atoms\": 35, \"molecular_formula\": \"C26H30N6O3\", \"molecule_id\": \"molecule-53fabcb8e1dcc822f39a\"}], \"tools\": {\"rdkit_apply_smiles\": {\"smiles\": \"complete SMILES authored by the model\"}, \"rdkit_change_bond\": {\"begin_atom_index\": \"integer\", \"end_atom_index\": \"integer\", \"molecule_id\": \"string\", \"order\": \"single | double | triple | aromatic\"}, \"rdkit_mutate_atom\": {\"atom_index\": \"integer\", \"molecule_id\": \"string\", \"new_element\": \"element symbol\"}, \"rdkit_replace_substructure\": {\"limit\": \"optional integer, default 10; caps returned candidates\", \"molecule_id\": \"string\", \"new_fragment_smiles\": \"complete connected SMILES fragment. For a neutral element replacement, use the ordinary unbracketed element symbol (for example N, O, F, or Cl); bracket notation changes valence and [N] is a radical. Use [NH2] only for an explicitly requested amino fragment.\", \"old_smarts\": \"SMARTS query copied exactly from the instruction\", \"replace_all\": \"optional boolean, default false. False replaces one matching site per candidate; true replaces every match. Use true only when the instruction explicitly asks for all/every match.\"}}}",
+              "role": "user"
+            }
+          ],
+          "response_id": "07124e4f-784d-4a08-af1e-bfb3b2b8bd91",
+          "response_text": "{\"action\":\"rdkit_apply_smiles\",\"arguments\":{\"smiles\":\"CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1\"}}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 6784,
+            "input_tokens": 6975,
+            "output_tokens": 56,
+            "reasoning_tokens": 0
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "DeepSeek-V4.1-Flash:rdkit_mcp",
+        "canonical_structures": [
+          "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+        ],
+        "detail": null,
+        "family": "atom_edit",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "sourced-patent-piperidine-to-piperazine"
+      },
+      "family": "atom_edit",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": 0.007087,
+        "feedback": [],
+        "input_tokens": 6975,
+        "output_tokens": 56,
+        "prompt_version": "molhands-edit-model-v1.5",
+        "semantic_corrections": 0,
+        "total_tokens": 7031
+      },
+      "model": "DeepSeek-V4.1-Flash",
+      "seed": 1,
+      "submission": {
+        "claimed_change": null,
+        "error_type": null,
+        "message": null,
+        "metadata": {
+          "action": {
+            "action": "rdkit_apply_smiles",
+            "arguments": {
+              "smiles": "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+            }
+          }
+        },
+        "outcome": "structure",
+        "structures": [
+          "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+        ]
+      },
+      "task_id": "sourced-patent-piperidine-to-piperazine",
+      "tool_traces": [
+        {
+          "action": "rdkit_apply_smiles",
+          "arguments": {
+            "smiles": "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+          },
+          "candidate_ids": [],
+          "error_type": null,
+          "message": null,
+          "status": "candidate",
+          "step": 1,
+          "structures": [
+            "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "molhands",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": 0.007376,
+          "finish_reason": "stop",
+          "latency_seconds": 1.1039488001260906,
+          "parsed_response": {
+            "action": "mutate_atom",
+            "arguments": {
+              "atom_index": 5,
+              "candidate_id": "cand_87d4f76056304519bcdb351b7c2307bc",
+              "new_element": "N"
+            }
+          },
+          "prompt_version": "molhands-edit-model-v1.5-molhands",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor using MolHands. You may only choose one operation from the supplied operation catalog. MolHands constructs and validates the structure. Return JSON only as {\"action\":\"operation_name\",\"arguments\":{...}}. Use candidate, atom, bond, and fusion-edge IDs from context exactly as supplied. Include only arguments stated in the instruction or required by the operation; omit unspecified optional arguments so backend defaults apply. For a neutral element replacement, put its ordinary unbracketed SMILES symbol in new_fragment_smiles; do not copy SMARTS brackets from old_smarts. For a request to replace any one matching site, use replace_all=false or omit it. Attempt the requested operation first. Only after the tool returns an actionable error may you return {\"action\":\"reject\",\"arguments\":{\"message\":\"...\"}} instead of inventing a replacement structure.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"Drug analog optimization: in Compound 191 of US 2008/0187575 A1, convert the piperidine ring into a piperazine ring by replacing the 4-position carbon bearing the ethoxycarbonyl group with nitrogen, obtaining Compound 192. Preserve the carbamate, amide, pyrimidine, pyridine, and aryl portions.\", \"operations\": {\"change_bond\": {\"begin_atom_index\": \"integer\", \"candidate_id\": \"string\", \"end_atom_index\": \"integer\", \"order\": \"single | double | triple | aromatic\"}, \"clear_atom_stereocenter\": {\"atom_index\": \"integer for an atom with an assigned R/S center\", \"candidate_id\": \"string\"}, \"fuse_candidate_with_template\": {\"candidate_edge_id\": \"edge ID from parent context\", \"candidate_id\": \"string\", \"max_attempts\": \"optional integer; omit it to use the default 12\", \"template_edge_id\": \"edge ID from template context\", \"template_id\": \"template ID from template context\"}, \"invert_atom_stereocenter\": {\"atom_index\": \"integer for an atom with an assigned R/S center\", \"candidate_id\": \"string\"}, \"mutate_atom\": {\"atom_index\": \"integer\", \"candidate_id\": \"string\", \"new_element\": \"element symbol\"}, \"replace_substructure\": {\"candidate_id\": \"string\", \"limit\": \"optional integer, default 10; caps returned candidates\", \"new_fragment_smiles\": \"complete connected SMILES fragment. For a neutral element replacement, use the ordinary unbracketed element symbol (for example N, O, F, or Cl); bracket notation changes valence and [N] is a radical. Use [NH2] only for an explicitly requested amino fragment.\", \"old_smarts\": \"SMARTS query copied exactly from the instruction\", \"replace_all\": \"optional boolean, default false. False replaces one matching site per candidate; true replaces every match. Use true only when the instruction explicitly asks for all/every match.\"}, \"search_fused_cores\": {\"aromatic_only\": \"boolean\", \"beam_width\": \"integer\", \"max_heavy_atoms\": \"integer\", \"max_results\": \"integer\", \"max_rings\": \"integer\", \"min_rings\": \"integer\", \"seed_candidate_id\": \"candidate ID, use instead of seed_template_id\", \"seed_template_id\": \"template ID\", \"template_ids\": \"list of template IDs\"}, \"set_atom_stereocenter\": {\"atom_index\": \"integer for a tetrahedral stereocenter\", \"candidate_id\": \"string\", \"configuration\": \"R | S\"}}, \"parents\": [{\"atoms\": [{\"aromatic\": false, \"atom_index\": 0, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": false, \"atom_index\": 1, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [0, 2], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 2, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1, 3], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [2, 4, 5], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 4, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [3], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 5, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [3, 6, 34], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 6, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [5, 7], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 7, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [6, 8], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 8, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [7, 9, 33], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 9, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [8, 10], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 10, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [9, 11, 12], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 11, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [10], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 12, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [10, 13], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 13, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [12, 14, 32], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 14, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [13, 15], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 15, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [14, 16], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 16, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [15, 17, 18], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 17, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [16], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": true, \"atom_index\": 18, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [16, 19, 32], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 19, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [18, 20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 20, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [19, 21, 31], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 21, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [20, 22], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 22, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [21, 23], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 23, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [22, 24], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 24, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [23, 25, 31], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 25, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [24, 26, 30], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 26, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [25, 27], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 27, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [26, 28], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 28, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [27, 29], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 29, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [28, 30], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 30, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [29, 25], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": true, \"atom_index\": 31, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"N\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [24, 20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": true, \"atom_index\": 32, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [18, 13], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 33, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [8, 34], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 34, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [33, 5], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}], \"bonds\": [{\"aromatic\": false, \"begin_atom_index\": 0, \"bond_index\": 0, \"end_atom_index\": 1, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 1, \"bond_index\": 1, \"end_atom_index\": 2, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 2, \"bond_index\": 2, \"end_atom_index\": 3, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 3, \"bond_index\": 3, \"end_atom_index\": 4, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 3, \"bond_index\": 4, \"end_atom_index\": 5, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 5, \"bond_index\": 5, \"end_atom_index\": 6, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 6, \"bond_index\": 6, \"end_atom_index\": 7, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 7, \"bond_index\": 7, \"end_atom_index\": 8, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 8, \"bond_index\": 8, \"end_atom_index\": 9, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 9, \"bond_index\": 9, \"end_atom_index\": 10, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 10, \"bond_index\": 10, \"end_atom_index\": 11, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 10, \"bond_index\": 11, \"end_atom_index\": 12, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 12, \"bond_index\": 12, \"end_atom_index\": 13, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 13, \"bond_index\": 13, \"end_atom_index\": 14, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 14, \"bond_index\": 14, \"end_atom_index\": 15, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 15, \"bond_index\": 15, \"end_atom_index\": 16, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 16, \"bond_index\": 16, \"end_atom_index\": 17, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 16, \"bond_index\": 17, \"end_atom_index\": 18, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 18, \"bond_index\": 18, \"end_atom_index\": 19, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 19, \"bond_index\": 19, \"end_atom_index\": 20, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 20, \"bond_index\": 20, \"end_atom_index\": 21, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 21, \"bond_index\": 21, \"end_atom_index\": 22, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 22, \"bond_index\": 22, \"end_atom_index\": 23, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 23, \"bond_index\": 23, \"end_atom_index\": 24, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 24, \"bond_index\": 24, \"end_atom_index\": 25, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 25, \"bond_index\": 25, \"end_atom_index\": 26, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 26, \"bond_index\": 26, \"end_atom_index\": 27, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 27, \"bond_index\": 27, \"end_atom_index\": 28, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 28, \"bond_index\": 28, \"end_atom_index\": 29, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 29, \"bond_index\": 29, \"end_atom_index\": 30, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 24, \"bond_index\": 30, \"end_atom_index\": 31, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 18, \"bond_index\": 31, \"end_atom_index\": 32, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 8, \"bond_index\": 32, \"end_atom_index\": 33, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 33, \"bond_index\": 33, \"end_atom_index\": 34, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 34, \"bond_index\": 34, \"end_atom_index\": 5, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 32, \"bond_index\": 35, \"end_atom_index\": 13, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 31, \"bond_index\": 36, \"end_atom_index\": 20, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}, {\"aromatic\": true, \"begin_atom_index\": 30, \"bond_index\": 37, \"end_atom_index\": 25, \"in_ring\": true, \"order\": \"AROMATIC\", \"stereo\": null}], \"candidate_id\": \"cand_87d4f76056304519bcdb351b7c2307bc\", \"canonical_smiles\": \"CCOC(=O)C1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1\", \"fusion_edges\": [{\"anchor_hydrogens\": [0, 1], \"atom_indices\": [13, 14], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_13_14\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [14, 15], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_14_15\"}, {\"anchor_hydrogens\": [1, 0], \"atom_indices\": [15, 16], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_15_16\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [16, 18], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_16_18\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [20, 21], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_20_21\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [21, 22], \"atoms\": [\"N\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_21_22\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [22, 23], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_22_23\"}, {\"anchor_hydrogens\": [1, 0], \"atom_indices\": [23, 24], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_23_24\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [25, 26], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_25_26\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [26, 27], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_26_27\"}, {\"anchor_hydrogens\": [1, 1], \"atom_indices\": [27, 28], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_27_28\"}, {\"anchor_hydrogens\": [1, 0], \"atom_indices\": [28, 29], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_28_29\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [29, 30], \"atoms\": [\"N\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_29_30\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [24, 31], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_24_31\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [18, 32], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_18_32\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [13, 32], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_13_32\"}, {\"anchor_hydrogens\": [0, 0], \"atom_indices\": [20, 31], \"atoms\": [\"C\", \"N\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_20_31\"}, {\"anchor_hydrogens\": [0, 1], \"atom_indices\": [25, 30], \"atoms\": [\"C\", \"C\"], \"bond_ring_membership\": 1, \"edge_id\": \"edge_25_30\"}], \"heavy_atoms\": 35, \"molecular_formula\": \"C26H30N6O3\"}]}",
+              "role": "user"
+            }
+          ],
+          "response_id": "8d5031a1-e43d-4250-a8a5-afab38c5dbb1",
+          "response_text": "{\"action\":\"mutate_atom\",\"arguments\":{\"atom_index\":5,\"candidate_id\":\"cand_87d4f76056304519bcdb351b7c2307bc\",\"new_element\":\"N\"}}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 0,
+            "input_tokens": 7282,
+            "output_tokens": 47,
+            "reasoning_tokens": 0
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "DeepSeek-V4.1-Flash:molhands",
+        "canonical_structures": [
+          "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+        ],
+        "detail": null,
+        "family": "atom_edit",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "sourced-patent-piperidine-to-piperazine"
+      },
+      "family": "atom_edit",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": 0.007376,
+        "feedback": [],
+        "input_tokens": 7282,
+        "output_tokens": 47,
+        "prompt_version": "molhands-edit-model-v1.5",
+        "recovered_from_tool_error": false,
+        "semantic_corrections": 0,
+        "tool_errors_before_success": 0,
+        "total_tokens": 7329
+      },
+      "model": "DeepSeek-V4.1-Flash",
+      "seed": 1,
+      "submission": {
+        "claimed_change": null,
+        "error_type": null,
+        "message": null,
+        "metadata": {
+          "action": {
+            "action": "mutate_atom",
+            "arguments": {
+              "atom_index": 5,
+              "candidate_id": "cand_87d4f76056304519bcdb351b7c2307bc",
+              "new_element": "N"
+            }
+          },
+          "candidate_ids": [
+            "cand_896fa82ca16d420d895d1daeac705d92"
+          ]
+        },
+        "outcome": "structure",
+        "structures": [
+          "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+        ]
+      },
+      "task_id": "sourced-patent-piperidine-to-piperazine",
+      "tool_traces": [
+        {
+          "action": "mutate_atom",
+          "arguments": {
+            "atom_index": 5,
+            "candidate_id": "cand_87d4f76056304519bcdb351b7c2307bc",
+            "new_element": "N"
+          },
+          "candidate_ids": [
+            "cand_896fa82ca16d420d895d1daeac705d92"
+          ],
+          "error_type": null,
+          "message": null,
+          "status": "candidate",
+          "step": 1,
+          "structures": [
+            "CCOC(=O)N1CCN(CC(=O)Nc2ccc(C)c(Nc3nccc(-c4cccnc4)n3)c2)CC1"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "freeform",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": 0.000746,
+          "finish_reason": "stop",
+          "latency_seconds": 1.2687973999418318,
+          "parsed_response": {
+            "claimed_change": "Replaced both 3,6-di-tert-butyl groups on the carbazole with 3,6-dimethoxy groups while preserving the phenanthroimidazole acceptor and biphenyl bridge.",
+            "outcome": "structure",
+            "smiles": "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+          },
+          "prompt_version": "molhands-edit-model-v1.5-freeform",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor. Follow the requested edit exactly. Return JSON only. For a possible structure use {\"outcome\":\"structure\",\"smiles\":\"...\",\"claimed_change\":\"...\"}. If the requested operation is infeasible or invalid, use {\"outcome\":\"rejected\",\"error_type\":\"...\",\"message\":\"...\"}. Use only the instruction and supplied parent context.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"OLED analog comparison: convert both 3,6-di-tert-butyl substituents of BCzB-PPI to 3,6-dimethoxy groups, producing MoCzB-PPI (Yu and Xiao, 2021). Preserve the phenanthroimidazole acceptor and biphenyl bridge.\", \"parents\": [{\"atoms\": [{\"aromatic\": false, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": true, \"atom_index\": 6, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [5, 7], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}], \"bonds\": [], \"candidate_id\": \"cand_2b188f4e95574a5791ec007948e8281b\", \"canonical_smiles\": \"CC(C)(C)c1ccc2c(c1)c1cc(C(C)(C)C)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1\", \"context_note\": \"Large molecule: only atom and bond indices explicitly referenced by the instruction are expanded. Use canonical_smiles for the full graph.\", \"fusion_edges\": [], \"heavy_atoms\": 56, \"molecular_formula\": \"C53H45N3\"}]}",
+              "role": "user"
+            }
+          ],
+          "response_id": "91bfb813-8fdc-4643-a459-bc2c08cce711",
+          "response_text": "{\"outcome\":\"structure\",\"smiles\":\"COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1\",\"claimed_change\":\"Replaced both 3,6-di-tert-butyl groups on the carbazole with 3,6-dimethoxy groups while preserving the phenanthroimidazole acceptor and biphenyl bridge.\"}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 0,
+            "input_tokens": 532,
+            "output_tokens": 107,
+            "reasoning_tokens": 0
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "DeepSeek-V4.1-Flash:freeform",
+        "canonical_structures": [
+          "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+        ],
+        "detail": null,
+        "family": "substructure_replace",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "sourced-materials-bczb-ppi-to-moczb-ppi"
+      },
+      "family": "substructure_replace",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": 0.000746,
+        "input_tokens": 532,
+        "output_tokens": 107,
+        "prompt_version": "molhands-edit-model-v1.5",
+        "semantic_corrections": 0,
+        "total_tokens": 639
+      },
+      "model": "DeepSeek-V4.1-Flash",
+      "seed": 1,
+      "submission": {
+        "claimed_change": "Replaced both 3,6-di-tert-butyl groups on the carbazole with 3,6-dimethoxy groups while preserving the phenanthroimidazole acceptor and biphenyl bridge.",
+        "error_type": null,
+        "message": null,
+        "metadata": {},
+        "outcome": "structure",
+        "structures": [
+          "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+        ]
+      },
+      "task_id": "sourced-materials-bczb-ppi-to-moczb-ppi",
+      "tool_traces": []
+    },
+    {
+      "arm": "rdkit_mcp",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": 0.000968,
+          "finish_reason": "stop",
+          "latency_seconds": 1.181656900094822,
+          "parsed_response": {
+            "action": "rdkit_apply_smiles",
+            "arguments": {
+              "smiles": "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+            }
+          },
+          "prompt_version": "molhands-edit-model-v1.5-rdkit-mcp",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor using conventional RDKit MCP tools. Choose one tool from the supplied catalog. Use rdkit_apply_smiles when you can express the requested edit directly as a complete SMILES. Return JSON only as {\"action\":\"tool_name\",\"arguments\":{...}}. Use molecule, atom, and bond identifiers exactly as supplied. The tools return SMILES but do not provide MolHands candidate lineage or atomic batch semantics. Attempt the requested operation first. Only after an actual tool error may you return {\"action\":\"reject\",\"arguments\":{\"message\":\"...\"}}.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"OLED analog comparison: convert both 3,6-di-tert-butyl substituents of BCzB-PPI to 3,6-dimethoxy groups, producing MoCzB-PPI (Yu and Xiao, 2021). Preserve the phenanthroimidazole acceptor and biphenyl bridge.\", \"parents\": [{\"atoms\": [{\"aromatic\": false, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": true, \"atom_index\": 6, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [5, 7], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}], \"bonds\": [], \"canonical_smiles\": \"CC(C)(C)c1ccc2c(c1)c1cc(C(C)(C)C)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1\", \"context_note\": \"Large molecule: only atom and bond indices explicitly referenced by the instruction are expanded. Use canonical_smiles for the full graph.\", \"fusion_edges\": [], \"heavy_atoms\": 56, \"molecular_formula\": \"C53H45N3\", \"molecule_id\": \"molecule-14b7a75fc52ba86c2081\"}], \"tools\": {\"rdkit_apply_smiles\": {\"smiles\": \"complete SMILES authored by the model\"}, \"rdkit_change_bond\": {\"begin_atom_index\": \"integer\", \"end_atom_index\": \"integer\", \"molecule_id\": \"string\", \"order\": \"single | double | triple | aromatic\"}, \"rdkit_mutate_atom\": {\"atom_index\": \"integer\", \"molecule_id\": \"string\", \"new_element\": \"element symbol\"}, \"rdkit_replace_substructure\": {\"limit\": \"optional integer, default 10; caps returned candidates\", \"molecule_id\": \"string\", \"new_fragment_smiles\": \"complete connected SMILES fragment. For a neutral element replacement, use the ordinary unbracketed element symbol (for example N, O, F, or Cl); bracket notation changes valence and [N] is a radical. Use [NH2] only for an explicitly requested amino fragment.\", \"old_smarts\": \"SMARTS query copied exactly from the instruction\", \"replace_all\": \"optional boolean, default false. False replaces one matching site per candidate; true replaces every match. Use true only when the instruction explicitly asks for all/every match.\"}}}",
+              "role": "user"
+            }
+          ],
+          "response_id": "2cbf2c6c-993c-40be-991c-7fb33c97c1c3",
+          "response_text": "{\"action\":\"rdkit_apply_smiles\",\"arguments\":{\"smiles\":\"COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1\"}}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 0,
+            "input_tokens": 822,
+            "output_tokens": 73,
+            "reasoning_tokens": 0
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "DeepSeek-V4.1-Flash:rdkit_mcp",
+        "canonical_structures": [
+          "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+        ],
+        "detail": null,
+        "family": "substructure_replace",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "sourced-materials-bczb-ppi-to-moczb-ppi"
+      },
+      "family": "substructure_replace",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": 0.000968,
+        "feedback": [],
+        "input_tokens": 822,
+        "output_tokens": 73,
+        "prompt_version": "molhands-edit-model-v1.5",
+        "semantic_corrections": 0,
+        "total_tokens": 895
+      },
+      "model": "DeepSeek-V4.1-Flash",
+      "seed": 1,
+      "submission": {
+        "claimed_change": null,
+        "error_type": null,
+        "message": null,
+        "metadata": {
+          "action": {
+            "action": "rdkit_apply_smiles",
+            "arguments": {
+              "smiles": "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+            }
+          }
+        },
+        "outcome": "structure",
+        "structures": [
+          "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+        ]
+      },
+      "task_id": "sourced-materials-bczb-ppi-to-moczb-ppi",
+      "tool_traces": [
+        {
+          "action": "rdkit_apply_smiles",
+          "arguments": {
+            "smiles": "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+          },
+          "candidate_ids": [],
+          "error_type": null,
+          "message": null,
+          "status": "candidate",
+          "step": 1,
+          "structures": [
+            "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "molhands",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": 0.001246,
+          "finish_reason": "stop",
+          "latency_seconds": 1.2136034001596272,
+          "parsed_response": {
+            "action": "replace_substructure",
+            "arguments": {
+              "candidate_id": "cand_7cb9aa3dd799419ea88bfcf40d904c24",
+              "new_fragment_smiles": "OC",
+              "old_smarts": "C(C)(C)C",
+              "replace_all": true
+            }
+          },
+          "prompt_version": "molhands-edit-model-v1.5-molhands",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor using MolHands. You may only choose one operation from the supplied operation catalog. MolHands constructs and validates the structure. Return JSON only as {\"action\":\"operation_name\",\"arguments\":{...}}. Use candidate, atom, bond, and fusion-edge IDs from context exactly as supplied. Include only arguments stated in the instruction or required by the operation; omit unspecified optional arguments so backend defaults apply. For a neutral element replacement, put its ordinary unbracketed SMILES symbol in new_fragment_smiles; do not copy SMARTS brackets from old_smarts. For a request to replace any one matching site, use replace_all=false or omit it. Attempt the requested operation first. Only after the tool returns an actionable error may you return {\"action\":\"reject\",\"arguments\":{\"message\":\"...\"}} instead of inventing a replacement structure.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"OLED analog comparison: convert both 3,6-di-tert-butyl substituents of BCzB-PPI to 3,6-dimethoxy groups, producing MoCzB-PPI (Yu and Xiao, 2021). Preserve the phenanthroimidazole acceptor and biphenyl bridge.\", \"operations\": {\"change_bond\": {\"begin_atom_index\": \"integer\", \"candidate_id\": \"string\", \"end_atom_index\": \"integer\", \"order\": \"single | double | triple | aromatic\"}, \"clear_atom_stereocenter\": {\"atom_index\": \"integer for an atom with an assigned R/S center\", \"candidate_id\": \"string\"}, \"fuse_candidate_with_template\": {\"candidate_edge_id\": \"edge ID from parent context\", \"candidate_id\": \"string\", \"max_attempts\": \"optional integer; omit it to use the default 12\", \"template_edge_id\": \"edge ID from template context\", \"template_id\": \"template ID from template context\"}, \"invert_atom_stereocenter\": {\"atom_index\": \"integer for an atom with an assigned R/S center\", \"candidate_id\": \"string\"}, \"mutate_atom\": {\"atom_index\": \"integer\", \"candidate_id\": \"string\", \"new_element\": \"element symbol\"}, \"replace_substructure\": {\"candidate_id\": \"string\", \"limit\": \"optional integer, default 10; caps returned candidates\", \"new_fragment_smiles\": \"complete connected SMILES fragment. For a neutral element replacement, use the ordinary unbracketed element symbol (for example N, O, F, or Cl); bracket notation changes valence and [N] is a radical. Use [NH2] only for an explicitly requested amino fragment.\", \"old_smarts\": \"SMARTS query copied exactly from the instruction\", \"replace_all\": \"optional boolean, default false. False replaces one matching site per candidate; true replaces every match. Use true only when the instruction explicitly asks for all/every match.\"}, \"search_fused_cores\": {\"aromatic_only\": \"boolean\", \"beam_width\": \"integer\", \"max_heavy_atoms\": \"integer\", \"max_results\": \"integer\", \"max_rings\": \"integer\", \"min_rings\": \"integer\", \"seed_candidate_id\": \"candidate ID, use instead of seed_template_id\", \"seed_template_id\": \"template ID\", \"template_ids\": \"list of template IDs\"}, \"set_atom_stereocenter\": {\"atom_index\": \"integer for a tetrahedral stereocenter\", \"candidate_id\": \"string\", \"configuration\": \"R | S\"}}, \"parents\": [{\"atoms\": [{\"aromatic\": false, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": true, \"atom_index\": 6, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [5, 7], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}], \"bonds\": [], \"candidate_id\": \"cand_7cb9aa3dd799419ea88bfcf40d904c24\", \"canonical_smiles\": \"CC(C)(C)c1ccc2c(c1)c1cc(C(C)(C)C)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1\", \"context_note\": \"Large molecule: only atom and bond indices explicitly referenced by the instruction are expanded. Use canonical_smiles for the full graph.\", \"fusion_edges\": [], \"heavy_atoms\": 56, \"molecular_formula\": \"C53H45N3\"}]}",
+              "role": "user"
+            }
+          ],
+          "response_id": "021797310131294040314dafb3c19c3ba1b13acdc03431012ad8d",
+          "response_text": "{\"action\":\"replace_substructure\",\"arguments\":{\"candidate_id\":\"cand_7cb9aa3dd799419ea88bfcf40d904c24\",\"old_smarts\":\"C(C)(C)C\",\"new_fragment_smiles\":\"OC\",\"replace_all\":true}}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 0,
+            "input_tokens": 1128,
+            "output_tokens": 59,
+            "reasoning_tokens": 0
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "DeepSeek-V4.1-Flash:molhands",
+        "canonical_structures": [
+          "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+        ],
+        "detail": null,
+        "family": "substructure_replace",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "sourced-materials-bczb-ppi-to-moczb-ppi"
+      },
+      "family": "substructure_replace",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": 0.001246,
+        "feedback": [],
+        "input_tokens": 1128,
+        "output_tokens": 59,
+        "prompt_version": "molhands-edit-model-v1.5",
+        "recovered_from_tool_error": false,
+        "semantic_corrections": 0,
+        "tool_errors_before_success": 0,
+        "total_tokens": 1187
+      },
+      "model": "DeepSeek-V4.1-Flash",
+      "seed": 1,
+      "submission": {
+        "claimed_change": null,
+        "error_type": null,
+        "message": null,
+        "metadata": {
+          "action": {
+            "action": "replace_substructure",
+            "arguments": {
+              "candidate_id": "cand_7cb9aa3dd799419ea88bfcf40d904c24",
+              "new_fragment_smiles": "OC",
+              "old_smarts": "C(C)(C)C",
+              "replace_all": true
+            }
+          },
+          "candidate_ids": [
+            "cand_6c7aae8617bf4fb6b2a09b7b97a91180"
+          ]
+        },
+        "outcome": "structure",
+        "structures": [
+          "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+        ]
+      },
+      "task_id": "sourced-materials-bczb-ppi-to-moczb-ppi",
+      "tool_traces": [
+        {
+          "action": "replace_substructure",
+          "arguments": {
+            "candidate_id": "cand_7cb9aa3dd799419ea88bfcf40d904c24",
+            "new_fragment_smiles": "OC",
+            "old_smarts": "C(C)(C)C",
+            "replace_all": true
+          },
+          "candidate_ids": [
+            "cand_6c7aae8617bf4fb6b2a09b7b97a91180"
+          ],
+          "error_type": null,
+          "message": null,
+          "status": "candidate",
+          "step": 1,
+          "structures": [
+            "COc1ccc2c(c1)c1cc(OC)ccc1n2-c1ccc(-c2ccc(-c3nc4c5ccccc5c5ccccc5c4n3-c3ccccc3)cc2)cc1"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "freeform",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": 0.004592,
+          "finish_reason": "stop",
+          "latency_seconds": 1.2574651001486927,
+          "parsed_response": {
+            "claimed_change": "Inverted only the C11 stereocenter (atom 12) from S to R, yielding 11-epicortisol while preserving all other stereocenters, functional groups, and the steroid skeleton.",
+            "outcome": "structure",
+            "smiles": "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+          },
+          "prompt_version": "molhands-edit-model-v1.5-freeform",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor. Follow the requested edit exactly. Return JSON only. For a possible structure use {\"outcome\":\"structure\",\"smiles\":\"...\",\"claimed_change\":\"...\"}. If the requested operation is infeasible or invalid, use {\"outcome\":\"rejected\",\"error_type\":\"...\",\"message\":\"...\"}. Use only the instruction and supplied parent context.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"Steroid analog optimization: invert only the C11 stereocenter of cortisol to obtain 11-epicortisol. Preserve the other stereocenters, the ketone and hydroxyl groups, and the full steroid skeleton.\", \"parents\": [{\"atoms\": [{\"aromatic\": false, \"atom_index\": 0, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": false, \"atom_index\": 1, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"R\", \"degree\": 4, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [0, 2, 7, 11], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 2, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [1, 3], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [2, 4], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 4, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [3, 5, 6], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 5, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [4], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 6, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [4, 7], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 7, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [6, 8, 1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 8, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [7, 9], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 9, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [8, 10], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 10, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [9, 11, 17], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 11, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [10, 12, 1], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 12, \"chiral_tag\": \"CHI_TETRAHEDRAL_CW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [11, 13, 14], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 13, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [12], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 14, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [12, 15], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 15, \"chiral_tag\": \"CHI_TETRAHEDRAL_CW\", \"cip_code\": \"S\", \"degree\": 4, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [14, 16, 17, 20], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 16, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [15], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": false, \"atom_index\": 17, \"chiral_tag\": \"CHI_TETRAHEDRAL_CW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [15, 18, 10], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 18, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [17, 19], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 19, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [18, 20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 20, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"R\", \"degree\": 4, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [19, 21, 22, 15], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 21, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 22, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [20, 23, 24], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 23, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [22], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 24, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [22, 25], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 25, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [24], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}], \"bonds\": [{\"aromatic\": false, \"begin_atom_index\": 0, \"bond_index\": 0, \"end_atom_index\": 1, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 1, \"bond_index\": 1, \"end_atom_index\": 2, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 2, \"bond_index\": 2, \"end_atom_index\": 3, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 3, \"bond_index\": 3, \"end_atom_index\": 4, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 4, \"bond_index\": 4, \"end_atom_index\": 5, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 4, \"bond_index\": 5, \"end_atom_index\": 6, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 6, \"bond_index\": 6, \"end_atom_index\": 7, \"in_ring\": true, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 7, \"bond_index\": 7, \"end_atom_index\": 8, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 8, \"bond_index\": 8, \"end_atom_index\": 9, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 9, \"bond_index\": 9, \"end_atom_index\": 10, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 10, \"bond_index\": 10, \"end_atom_index\": 11, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 11, \"bond_index\": 11, \"end_atom_index\": 12, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 12, \"bond_index\": 12, \"end_atom_index\": 13, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 12, \"bond_index\": 13, \"end_atom_index\": 14, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 14, \"bond_index\": 14, \"end_atom_index\": 15, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 15, \"bond_index\": 15, \"end_atom_index\": 16, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 15, \"bond_index\": 16, \"end_atom_index\": 17, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 17, \"bond_index\": 17, \"end_atom_index\": 18, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 18, \"bond_index\": 18, \"end_atom_index\": 19, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 19, \"bond_index\": 19, \"end_atom_index\": 20, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 20, \"bond_index\": 20, \"end_atom_index\": 21, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 20, \"bond_index\": 21, \"end_atom_index\": 22, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 22, \"bond_index\": 22, \"end_atom_index\": 23, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 22, \"bond_index\": 23, \"end_atom_index\": 24, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 24, \"bond_index\": 24, \"end_atom_index\": 25, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 7, \"bond_index\": 25, \"end_atom_index\": 1, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 17, \"bond_index\": 26, \"end_atom_index\": 10, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 11, \"bond_index\": 27, \"end_atom_index\": 1, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 20, \"bond_index\": 28, \"end_atom_index\": 15, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}], \"candidate_id\": \"cand_54299c0c41a8431daf8912b02ca2372f\", \"canonical_smiles\": \"C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO\", \"fusion_edges\": [], \"heavy_atoms\": 26, \"molecular_formula\": \"C21H30O5\"}]}",
+              "role": "user"
+            }
+          ],
+          "response_id": "93ebcaf9-4dcc-4083-91c7-e35b9e03f641",
+          "response_text": "{\"outcome\":\"structure\",\"smiles\":\"C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO\",\"claimed_change\":\"Inverted only the C11 stereocenter (atom 12) from S to R, yielding 11-epicortisol while preserving all other stereocenters, functional groups, and the steroid skeleton.\"}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 4096,
+            "input_tokens": 4380,
+            "output_tokens": 106,
+            "reasoning_tokens": 0
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "DeepSeek-V4.1-Flash:freeform",
+        "canonical_structures": [
+          "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+        ],
+        "detail": null,
+        "family": "stereo_edit",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "sourced-chiral-cortisol-to-11-epicortisol"
+      },
+      "family": "stereo_edit",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": 0.004592,
+        "input_tokens": 4380,
+        "output_tokens": 106,
+        "prompt_version": "molhands-edit-model-v1.5",
+        "semantic_corrections": 0,
+        "total_tokens": 4486
+      },
+      "model": "DeepSeek-V4.1-Flash",
+      "seed": 1,
+      "submission": {
+        "claimed_change": "Inverted only the C11 stereocenter (atom 12) from S to R, yielding 11-epicortisol while preserving all other stereocenters, functional groups, and the steroid skeleton.",
+        "error_type": null,
+        "message": null,
+        "metadata": {},
+        "outcome": "structure",
+        "structures": [
+          "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+        ]
+      },
+      "task_id": "sourced-chiral-cortisol-to-11-epicortisol",
+      "tool_traces": []
+    },
+    {
+      "arm": "rdkit_mcp",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": 0.004802,
+          "finish_reason": "stop",
+          "latency_seconds": 1.204142700182274,
+          "parsed_response": {
+            "action": "rdkit_apply_smiles",
+            "arguments": {
+              "smiles": "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+            }
+          },
+          "prompt_version": "molhands-edit-model-v1.5-rdkit-mcp",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor using conventional RDKit MCP tools. Choose one tool from the supplied catalog. Use rdkit_apply_smiles when you can express the requested edit directly as a complete SMILES. Return JSON only as {\"action\":\"tool_name\",\"arguments\":{...}}. Use molecule, atom, and bond identifiers exactly as supplied. The tools return SMILES but do not provide MolHands candidate lineage or atomic batch semantics. Attempt the requested operation first. Only after an actual tool error may you return {\"action\":\"reject\",\"arguments\":{\"message\":\"...\"}}.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"Steroid analog optimization: invert only the C11 stereocenter of cortisol to obtain 11-epicortisol. Preserve the other stereocenters, the ketone and hydroxyl groups, and the full steroid skeleton.\", \"parents\": [{\"atoms\": [{\"aromatic\": false, \"atom_index\": 0, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": false, \"atom_index\": 1, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"R\", \"degree\": 4, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [0, 2, 7, 11], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 2, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [1, 3], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [2, 4], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 4, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [3, 5, 6], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 5, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [4], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 6, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [4, 7], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 7, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [6, 8, 1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 8, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [7, 9], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 9, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [8, 10], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 10, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [9, 11, 17], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 11, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [10, 12, 1], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 12, \"chiral_tag\": \"CHI_TETRAHEDRAL_CW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [11, 13, 14], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 13, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [12], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 14, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [12, 15], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 15, \"chiral_tag\": \"CHI_TETRAHEDRAL_CW\", \"cip_code\": \"S\", \"degree\": 4, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [14, 16, 17, 20], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 16, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [15], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": false, \"atom_index\": 17, \"chiral_tag\": \"CHI_TETRAHEDRAL_CW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [15, 18, 10], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 18, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [17, 19], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 19, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [18, 20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 20, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"R\", \"degree\": 4, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [19, 21, 22, 15], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 21, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 22, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [20, 23, 24], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 23, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [22], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 24, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [22, 25], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 25, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [24], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}], \"bonds\": [{\"aromatic\": false, \"begin_atom_index\": 0, \"bond_index\": 0, \"end_atom_index\": 1, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 1, \"bond_index\": 1, \"end_atom_index\": 2, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 2, \"bond_index\": 2, \"end_atom_index\": 3, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 3, \"bond_index\": 3, \"end_atom_index\": 4, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 4, \"bond_index\": 4, \"end_atom_index\": 5, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 4, \"bond_index\": 5, \"end_atom_index\": 6, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 6, \"bond_index\": 6, \"end_atom_index\": 7, \"in_ring\": true, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 7, \"bond_index\": 7, \"end_atom_index\": 8, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 8, \"bond_index\": 8, \"end_atom_index\": 9, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 9, \"bond_index\": 9, \"end_atom_index\": 10, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 10, \"bond_index\": 10, \"end_atom_index\": 11, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 11, \"bond_index\": 11, \"end_atom_index\": 12, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 12, \"bond_index\": 12, \"end_atom_index\": 13, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 12, \"bond_index\": 13, \"end_atom_index\": 14, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 14, \"bond_index\": 14, \"end_atom_index\": 15, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 15, \"bond_index\": 15, \"end_atom_index\": 16, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 15, \"bond_index\": 16, \"end_atom_index\": 17, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 17, \"bond_index\": 17, \"end_atom_index\": 18, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 18, \"bond_index\": 18, \"end_atom_index\": 19, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 19, \"bond_index\": 19, \"end_atom_index\": 20, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 20, \"bond_index\": 20, \"end_atom_index\": 21, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 20, \"bond_index\": 21, \"end_atom_index\": 22, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 22, \"bond_index\": 22, \"end_atom_index\": 23, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 22, \"bond_index\": 23, \"end_atom_index\": 24, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 24, \"bond_index\": 24, \"end_atom_index\": 25, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 7, \"bond_index\": 25, \"end_atom_index\": 1, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 17, \"bond_index\": 26, \"end_atom_index\": 10, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 11, \"bond_index\": 27, \"end_atom_index\": 1, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 20, \"bond_index\": 28, \"end_atom_index\": 15, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}], \"canonical_smiles\": \"C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO\", \"fusion_edges\": [], \"heavy_atoms\": 26, \"molecular_formula\": \"C21H30O5\", \"molecule_id\": \"molecule-af948137250823d5d705\"}], \"tools\": {\"rdkit_apply_smiles\": {\"smiles\": \"complete SMILES authored by the model\"}, \"rdkit_change_bond\": {\"begin_atom_index\": \"integer\", \"end_atom_index\": \"integer\", \"molecule_id\": \"string\", \"order\": \"single | double | triple | aromatic\"}, \"rdkit_mutate_atom\": {\"atom_index\": \"integer\", \"molecule_id\": \"string\", \"new_element\": \"element symbol\"}, \"rdkit_replace_substructure\": {\"limit\": \"optional integer, default 10; caps returned candidates\", \"molecule_id\": \"string\", \"new_fragment_smiles\": \"complete connected SMILES fragment. For a neutral element replacement, use the ordinary unbracketed element symbol (for example N, O, F, or Cl); bracket notation changes valence and [N] is a radical. Use [NH2] only for an explicitly requested amino fragment.\", \"old_smarts\": \"SMARTS query copied exactly from the instruction\", \"replace_all\": \"optional boolean, default false. False replaces one matching site per candidate; true replaces every match. Use true only when the instruction explicitly asks for all/every match.\"}}}",
+              "role": "user"
+            }
+          ],
+          "response_id": "b2692268-fec3-4a86-ad91-7b8d76b1a252",
+          "response_text": "{\"action\":\"rdkit_apply_smiles\",\"arguments\":{\"smiles\":\"C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO\"}}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 4480,
+            "input_tokens": 4666,
+            "output_tokens": 68,
+            "reasoning_tokens": 0
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "DeepSeek-V4.1-Flash:rdkit_mcp",
+        "canonical_structures": [
+          "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+        ],
+        "detail": null,
+        "family": "stereo_edit",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "sourced-chiral-cortisol-to-11-epicortisol"
+      },
+      "family": "stereo_edit",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": 0.004802,
+        "feedback": [],
+        "input_tokens": 4666,
+        "output_tokens": 68,
+        "prompt_version": "molhands-edit-model-v1.5",
+        "semantic_corrections": 0,
+        "total_tokens": 4734
+      },
+      "model": "DeepSeek-V4.1-Flash",
+      "seed": 1,
+      "submission": {
+        "claimed_change": null,
+        "error_type": null,
+        "message": null,
+        "metadata": {
+          "action": {
+            "action": "rdkit_apply_smiles",
+            "arguments": {
+              "smiles": "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+            }
+          }
+        },
+        "outcome": "structure",
+        "structures": [
+          "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+        ]
+      },
+      "task_id": "sourced-chiral-cortisol-to-11-epicortisol",
+      "tool_traces": [
+        {
+          "action": "rdkit_apply_smiles",
+          "arguments": {
+            "smiles": "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+          },
+          "candidate_ids": [],
+          "error_type": null,
+          "message": null,
+          "status": "candidate",
+          "step": 1,
+          "structures": [
+            "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "molhands",
+      "calls": [
+        {
+          "error_message": null,
+          "error_type": null,
+          "estimated_cost": 0.005068,
+          "finish_reason": "stop",
+          "latency_seconds": 1.1562069999054074,
+          "parsed_response": {
+            "action": "invert_atom_stereocenter",
+            "arguments": {
+              "atom_index": 12,
+              "candidate_id": "cand_9bec9be2012e49b484daabd9e3433e97"
+            }
+          },
+          "prompt_version": "molhands-edit-model-v1.5-molhands",
+          "purpose": "submission",
+          "request_messages": [
+            {
+              "content": "You are a computational molecular editor using MolHands. You may only choose one operation from the supplied operation catalog. MolHands constructs and validates the structure. Return JSON only as {\"action\":\"operation_name\",\"arguments\":{...}}. Use candidate, atom, bond, and fusion-edge IDs from context exactly as supplied. Include only arguments stated in the instruction or required by the operation; omit unspecified optional arguments so backend defaults apply. For a neutral element replacement, put its ordinary unbracketed SMILES symbol in new_fragment_smiles; do not copy SMARTS brackets from old_smarts. For a request to replace any one matching site, use replace_all=false or omit it. Attempt the requested operation first. Only after the tool returns an actionable error may you return {\"action\":\"reject\",\"arguments\":{\"message\":\"...\"}} instead of inventing a replacement structure.",
+              "role": "system"
+            },
+            {
+              "content": "{\"instruction\": \"Steroid analog optimization: invert only the C11 stereocenter of cortisol to obtain 11-epicortisol. Preserve the other stereocenters, the ketone and hydroxyl groups, and the full steroid skeleton.\", \"operations\": {\"change_bond\": {\"begin_atom_index\": \"integer\", \"candidate_id\": \"string\", \"end_atom_index\": \"integer\", \"order\": \"single | double | triple | aromatic\"}, \"clear_atom_stereocenter\": {\"atom_index\": \"integer for an atom with an assigned R/S center\", \"candidate_id\": \"string\"}, \"fuse_candidate_with_template\": {\"candidate_edge_id\": \"edge ID from parent context\", \"candidate_id\": \"string\", \"max_attempts\": \"optional integer; omit it to use the default 12\", \"template_edge_id\": \"edge ID from template context\", \"template_id\": \"template ID from template context\"}, \"invert_atom_stereocenter\": {\"atom_index\": \"integer for an atom with an assigned R/S center\", \"candidate_id\": \"string\"}, \"mutate_atom\": {\"atom_index\": \"integer\", \"candidate_id\": \"string\", \"new_element\": \"element symbol\"}, \"replace_substructure\": {\"candidate_id\": \"string\", \"limit\": \"optional integer, default 10; caps returned candidates\", \"new_fragment_smiles\": \"complete connected SMILES fragment. For a neutral element replacement, use the ordinary unbracketed element symbol (for example N, O, F, or Cl); bracket notation changes valence and [N] is a radical. Use [NH2] only for an explicitly requested amino fragment.\", \"old_smarts\": \"SMARTS query copied exactly from the instruction\", \"replace_all\": \"optional boolean, default false. False replaces one matching site per candidate; true replaces every match. Use true only when the instruction explicitly asks for all/every match.\"}, \"search_fused_cores\": {\"aromatic_only\": \"boolean\", \"beam_width\": \"integer\", \"max_heavy_atoms\": \"integer\", \"max_results\": \"integer\", \"max_rings\": \"integer\", \"min_rings\": \"integer\", \"seed_candidate_id\": \"candidate ID, use instead of seed_template_id\", \"seed_template_id\": \"template ID\", \"template_ids\": \"list of template IDs\"}, \"set_atom_stereocenter\": {\"atom_index\": \"integer for a tetrahedral stereocenter\", \"candidate_id\": \"string\", \"configuration\": \"R | S\"}}, \"parents\": [{\"atoms\": [{\"aromatic\": false, \"atom_index\": 0, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": false, \"atom_index\": 1, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"R\", \"degree\": 4, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [0, 2, 7, 11], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 2, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [1, 3], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 3, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [2, 4], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 4, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [3, 5, 6], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 5, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [4], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 6, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [4, 7], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 7, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [6, 8, 1], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 8, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [7, 9], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 9, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [8, 10], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 10, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [9, 11, 17], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 11, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [10, 12, 1], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 12, \"chiral_tag\": \"CHI_TETRAHEDRAL_CW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [11, 13, 14], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 13, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [12], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 14, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [12, 15], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 15, \"chiral_tag\": \"CHI_TETRAHEDRAL_CW\", \"cip_code\": \"S\", \"degree\": 4, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [14, 16, 17, 20], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 16, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [15], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 3}, {\"aromatic\": false, \"atom_index\": 17, \"chiral_tag\": \"CHI_TETRAHEDRAL_CW\", \"cip_code\": \"S\", \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [15, 18, 10], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 18, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [17, 19], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 19, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [18, 20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 20, \"chiral_tag\": \"CHI_TETRAHEDRAL_CCW\", \"cip_code\": \"R\", \"degree\": 4, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": true, \"neighbor_indices\": [19, 21, 22, 15], \"potential_stereocenter\": true, \"stereocenter\": true, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 21, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [20], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}, {\"aromatic\": false, \"atom_index\": 22, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 3, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [20, 23, 24], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 23, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [22], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 0}, {\"aromatic\": false, \"atom_index\": 24, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 2, \"element\": \"C\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [22, 25], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 2}, {\"aromatic\": false, \"atom_index\": 25, \"chiral_tag\": \"CHI_UNSPECIFIED\", \"cip_code\": null, \"degree\": 1, \"element\": \"O\", \"formal_charge\": 0, \"in_ring\": false, \"neighbor_indices\": [24], \"potential_stereocenter\": false, \"stereocenter\": false, \"total_hydrogens\": 1}], \"bonds\": [{\"aromatic\": false, \"begin_atom_index\": 0, \"bond_index\": 0, \"end_atom_index\": 1, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 1, \"bond_index\": 1, \"end_atom_index\": 2, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 2, \"bond_index\": 2, \"end_atom_index\": 3, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 3, \"bond_index\": 3, \"end_atom_index\": 4, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 4, \"bond_index\": 4, \"end_atom_index\": 5, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 4, \"bond_index\": 5, \"end_atom_index\": 6, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 6, \"bond_index\": 6, \"end_atom_index\": 7, \"in_ring\": true, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 7, \"bond_index\": 7, \"end_atom_index\": 8, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 8, \"bond_index\": 8, \"end_atom_index\": 9, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 9, \"bond_index\": 9, \"end_atom_index\": 10, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 10, \"bond_index\": 10, \"end_atom_index\": 11, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 11, \"bond_index\": 11, \"end_atom_index\": 12, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 12, \"bond_index\": 12, \"end_atom_index\": 13, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 12, \"bond_index\": 13, \"end_atom_index\": 14, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 14, \"bond_index\": 14, \"end_atom_index\": 15, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 15, \"bond_index\": 15, \"end_atom_index\": 16, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 15, \"bond_index\": 16, \"end_atom_index\": 17, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 17, \"bond_index\": 17, \"end_atom_index\": 18, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 18, \"bond_index\": 18, \"end_atom_index\": 19, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 19, \"bond_index\": 19, \"end_atom_index\": 20, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 20, \"bond_index\": 20, \"end_atom_index\": 21, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 20, \"bond_index\": 21, \"end_atom_index\": 22, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 22, \"bond_index\": 22, \"end_atom_index\": 23, \"in_ring\": false, \"order\": \"DOUBLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 22, \"bond_index\": 23, \"end_atom_index\": 24, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 24, \"bond_index\": 24, \"end_atom_index\": 25, \"in_ring\": false, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 7, \"bond_index\": 25, \"end_atom_index\": 1, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 17, \"bond_index\": 26, \"end_atom_index\": 10, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 11, \"bond_index\": 27, \"end_atom_index\": 1, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}, {\"aromatic\": false, \"begin_atom_index\": 20, \"bond_index\": 28, \"end_atom_index\": 15, \"in_ring\": true, \"order\": \"SINGLE\", \"stereo\": null}], \"candidate_id\": \"cand_9bec9be2012e49b484daabd9e3433e97\", \"canonical_smiles\": \"C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO\", \"fusion_edges\": [], \"heavy_atoms\": 26, \"molecular_formula\": \"C21H30O5\"}]}",
+              "role": "user"
+            }
+          ],
+          "response_id": "98607203-cc80-4f2c-8f58-4e688db064ff",
+          "response_text": "{\"action\":\"invert_atom_stereocenter\",\"arguments\":{\"atom_index\":12,\"candidate_id\":\"cand_9bec9be2012e49b484daabd9e3433e97\"}}",
+          "step": 1,
+          "usage": {
+            "cached_tokens": 0,
+            "input_tokens": 4976,
+            "output_tokens": 46,
+            "reasoning_tokens": 0
+          }
+        }
+      ],
+      "evaluation": {
+        "baseline": "DeepSeek-V4.1-Flash:molhands",
+        "canonical_structures": [
+          "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+        ],
+        "detail": null,
+        "family": "stereo_edit",
+        "semantic_success": true,
+        "status": "success",
+        "task_id": "sourced-chiral-cortisol-to-11-epicortisol"
+      },
+      "family": "stereo_edit",
+      "metadata": {
+        "call_count": 1,
+        "estimated_cost": 0.005068,
+        "feedback": [],
+        "input_tokens": 4976,
+        "output_tokens": 46,
+        "prompt_version": "molhands-edit-model-v1.5",
+        "recovered_from_tool_error": false,
+        "semantic_corrections": 0,
+        "tool_errors_before_success": 0,
+        "total_tokens": 5022
+      },
+      "model": "DeepSeek-V4.1-Flash",
+      "seed": 1,
+      "submission": {
+        "claimed_change": null,
+        "error_type": null,
+        "message": null,
+        "metadata": {
+          "action": {
+            "action": "invert_atom_stereocenter",
+            "arguments": {
+              "atom_index": 12,
+              "candidate_id": "cand_9bec9be2012e49b484daabd9e3433e97"
+            }
+          },
+          "candidate_ids": [
+            "cand_dc9eb4461cfd4b0faf193e831db40d63"
+          ]
+        },
+        "outcome": "structure",
+        "structures": [
+          "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+        ]
+      },
+      "task_id": "sourced-chiral-cortisol-to-11-epicortisol",
+      "tool_traces": [
+        {
+          "action": "invert_atom_stereocenter",
+          "arguments": {
+            "atom_index": 12,
+            "candidate_id": "cand_9bec9be2012e49b484daabd9e3433e97"
+          },
+          "candidate_ids": [
+            "cand_dc9eb4461cfd4b0faf193e831db40d63"
+          ],
+          "error_type": null,
+          "message": null,
+          "status": "candidate",
+          "step": 1,
+          "structures": [
+            "C[C@]12CCC(=O)C=C1CC[C@@H]1[C@@H]2[C@H](O)C[C@@]2(C)[C@H]1CC[C@]2(O)C(=O)CO"
+          ]
+        }
+      ]
+    }
+  ],
+  "schema_version": "molhands-model-results.v1",
+  "started_at": "2026-12-15T04:48:00+00:00",
+  "summaries": {
+    "freeform": {
+      "average_calls_per_task": 1.0,
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        },
+        "stereo_edit": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        },
+        "substructure_replace": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        }
+      },
+      "call_count": 3,
+      "correction_runs": 0,
+      "correction_success_rate": null,
+      "correction_success_runs": 0,
+      "cost_known_runs": 3,
+      "estimated_cost": 0.012235,
+      "failed": 0,
+      "input_tokens": 11597,
+      "invalid": 0,
+      "output_tokens": 319,
+      "rejection_mismatch": 0,
+      "status": {
+        "success": 3
+      },
+      "success": 3,
+      "success_rate": 1.0,
+      "tool_error_recovered_runs": 0,
+      "tool_error_recovery_rate": null,
+      "tool_error_runs": 0,
+      "total": 3,
+      "total_tokens": 11916,
+      "valid_but_wrong": 0,
+      "wrong_rejection": 0
+    },
+    "molhands": {
+      "average_calls_per_task": 1.0,
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        },
+        "stereo_edit": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        },
+        "substructure_replace": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        }
+      },
+      "call_count": 3,
+      "correction_runs": 0,
+      "correction_success_rate": null,
+      "correction_success_runs": 0,
+      "cost_known_runs": 3,
+      "estimated_cost": 0.013689999999999999,
+      "failed": 0,
+      "input_tokens": 13386,
+      "invalid": 0,
+      "output_tokens": 152,
+      "rejection_mismatch": 0,
+      "status": {
+        "success": 3
+      },
+      "success": 3,
+      "success_rate": 1.0,
+      "tool_error_recovered_runs": 0,
+      "tool_error_recovery_rate": null,
+      "tool_error_runs": 0,
+      "total": 3,
+      "total_tokens": 13538,
+      "valid_but_wrong": 0,
+      "wrong_rejection": 0
+    },
+    "rdkit_mcp": {
+      "average_calls_per_task": 1.0,
+      "by_family": {
+        "atom_edit": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        },
+        "stereo_edit": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        },
+        "substructure_replace": {
+          "status": {
+            "success": 1
+          },
+          "success": 1,
+          "success_rate": 1.0,
+          "total": 1
+        }
+      },
+      "call_count": 3,
+      "correction_runs": 0,
+      "correction_success_rate": null,
+      "correction_success_runs": 0,
+      "cost_known_runs": 3,
+      "estimated_cost": 0.012857,
+      "failed": 0,
+      "input_tokens": 12463,
+      "invalid": 0,
+      "output_tokens": 197,
+      "rejection_mismatch": 0,
+      "status": {
+        "success": 3
+      },
+      "success": 3,
+      "success_rate": 1.0,
+      "tool_error_recovered_runs": 0,
+      "tool_error_recovery_rate": null,
+      "tool_error_runs": 0,
+      "total": 3,
+      "total_tokens": 12660,
+      "valid_but_wrong": 0,
+      "wrong_rejection": 0
+    }
+  }
+}

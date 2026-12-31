@@ -1,0 +1,2036 @@
+{
+  "mixed_trajectory": {
+    "arms": [
+      "rdkit_code",
+      "molhands"
+    ],
+    "by_length": {
+      "2": {
+        "molhands": {
+          "ci95": [
+            0.3888888888888889,
+            0.6111111111111112
+          ],
+          "completed_step_counts": {
+            "1": 9,
+            "2": 9
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.75,
+          "rate": 0.5,
+          "status": {
+            "failed": 6,
+            "success": 9,
+            "valid_but_wrong": 3
+          },
+          "success": 9
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.3333333333333333,
+            0.6666666666666666
+          ],
+          "completed_step_counts": {
+            "0": 8,
+            "2": 10
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.5555555555555556,
+          "rate": 0.5555555555555556,
+          "status": {
+            "failed": 3,
+            "invalid": 3,
+            "success": 10,
+            "valid_but_wrong": 2
+          },
+          "success": 10
+        }
+      },
+      "4": {
+        "molhands": {
+          "ci95": [
+            0.5,
+            0.6666666666666666
+          ],
+          "completed_step_counts": {
+            "1": 7,
+            "4": 11
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.7083333333333334,
+          "rate": 0.6111111111111112,
+          "status": {
+            "failed": 6,
+            "success": 11,
+            "valid_but_wrong": 1
+          },
+          "success": 11
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.16666666666666666,
+            0.5
+          ],
+          "completed_step_counts": {
+            "0": 7,
+            "3": 5,
+            "4": 6
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.5416666666666666,
+          "rate": 0.3333333333333333,
+          "status": {
+            "failed": 5,
+            "invalid": 2,
+            "success": 6,
+            "valid_but_wrong": 5
+          },
+          "success": 6
+        }
+      },
+      "6": {
+        "molhands": {
+          "ci95": [
+            0.3888888888888889,
+            0.6111111111111112
+          ],
+          "completed_step_counts": {
+            "1": 9,
+            "6": 9
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.5833333333333334,
+          "rate": 0.5,
+          "status": {
+            "failed": 6,
+            "success": 9,
+            "valid_but_wrong": 3
+          },
+          "success": 9
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.0,
+            0.4444444444444444
+          ],
+          "completed_step_counts": {
+            "0": 14,
+            "6": 4
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.2222222222222222,
+          "rate": 0.2222222222222222,
+          "status": {
+            "failed": 1,
+            "invalid": 5,
+            "success": 4,
+            "valid_but_wrong": 8
+          },
+          "success": 4
+        }
+      },
+      "8": {
+        "molhands": {
+          "ci95": [
+            0.3888888888888889,
+            0.6111111111111112
+          ],
+          "completed_step_counts": {
+            "1": 9,
+            "8": 9
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.5625,
+          "rate": 0.5,
+          "status": {
+            "failed": 6,
+            "success": 9,
+            "valid_but_wrong": 3
+          },
+          "success": 9
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.05555555555555555,
+            0.4444444444444444
+          ],
+          "completed_step_counts": {
+            "0": 11,
+            "7": 3,
+            "8": 4
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.3680555555555556,
+          "rate": 0.2222222222222222,
+          "status": {
+            "failed": 1,
+            "invalid": 6,
+            "success": 4,
+            "valid_but_wrong": 7
+          },
+          "success": 4
+        }
+      }
+    },
+    "by_model": {
+      "DeepSeek-V4.1-Flash": {
+        "molhands": {
+          "ci95": [
+            0.4166666666666667,
+            0.7916666666666666
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 0.6927083333333334,
+          "rate": 0.5833333333333334,
+          "status": {
+            "success": 14,
+            "valid_but_wrong": 10
+          },
+          "success": 14
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.375,
+            0.7083333333333334
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 0.6770833333333334,
+          "rate": 0.5416666666666666,
+          "status": {
+            "success": 13,
+            "valid_but_wrong": 11
+          },
+          "success": 13
+        }
+      },
+      "GLM-4-FlashX": {
+        "molhands": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 0.2604166666666667,
+          "rate": 0.0,
+          "status": {
+            "failed": 24
+          },
+          "success": 0
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 0.0,
+          "rate": 0.0,
+          "status": {
+            "failed": 8,
+            "invalid": 16
+          },
+          "success": 0
+        }
+      },
+      "Qwen3.8-Flash": {
+        "molhands": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 1.0,
+          "rate": 1.0,
+          "status": {
+            "success": 24
+          },
+          "success": 24
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.20833333333333334,
+            0.75
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 0.5885416666666666,
+          "rate": 0.4583333333333333,
+          "status": {
+            "failed": 2,
+            "success": 11,
+            "valid_but_wrong": 11
+          },
+          "success": 11
+        }
+      }
+    },
+    "by_model_by_length": {
+      "DeepSeek-V4.1-Flash": {
+        "2": {
+          "molhands": {
+            "ci95": [
+              0.16666666666666666,
+              0.8333333333333334
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.75,
+            "rate": 0.5,
+            "status": {
+              "success": 3,
+              "valid_but_wrong": 3
+            },
+            "success": 3
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.8333333333333334,
+            "rate": 0.8333333333333334,
+            "status": {
+              "success": 5,
+              "valid_but_wrong": 1
+            },
+            "success": 5
+          }
+        },
+        "4": {
+          "molhands": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.875,
+            "rate": 0.8333333333333334,
+            "status": {
+              "success": 5,
+              "valid_but_wrong": 1
+            },
+            "success": 5
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.3333333333333333,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.9166666666666666,
+            "rate": 0.6666666666666666,
+            "status": {
+              "success": 4,
+              "valid_but_wrong": 2
+            },
+            "success": 4
+          }
+        },
+        "6": {
+          "molhands": {
+            "ci95": [
+              0.16666666666666666,
+              0.8333333333333334
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.5833333333333334,
+            "rate": 0.5,
+            "status": {
+              "success": 3,
+              "valid_but_wrong": 3
+            },
+            "success": 3
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.6666666666666666
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.3333333333333333,
+            "rate": 0.3333333333333333,
+            "status": {
+              "success": 2,
+              "valid_but_wrong": 4
+            },
+            "success": 2
+          }
+        },
+        "8": {
+          "molhands": {
+            "ci95": [
+              0.16666666666666666,
+              0.8333333333333334
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.5625,
+            "rate": 0.5,
+            "status": {
+              "success": 3,
+              "valid_but_wrong": 3
+            },
+            "success": 3
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.6666666666666666
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.625,
+            "rate": 0.3333333333333333,
+            "status": {
+              "success": 2,
+              "valid_but_wrong": 4
+            },
+            "success": 2
+          }
+        }
+      },
+      "GLM-4-FlashX": {
+        "2": {
+          "molhands": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.5,
+            "rate": 0.0,
+            "status": {
+              "failed": 6
+            },
+            "success": 0
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.0,
+            "rate": 0.0,
+            "status": {
+              "failed": 3,
+              "invalid": 3
+            },
+            "success": 0
+          }
+        },
+        "4": {
+          "molhands": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.25,
+            "rate": 0.0,
+            "status": {
+              "failed": 6
+            },
+            "success": 0
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.0,
+            "rate": 0.0,
+            "status": {
+              "failed": 4,
+              "invalid": 2
+            },
+            "success": 0
+          }
+        },
+        "6": {
+          "molhands": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.16666666666666666,
+            "rate": 0.0,
+            "status": {
+              "failed": 6
+            },
+            "success": 0
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.0,
+            "rate": 0.0,
+            "status": {
+              "failed": 1,
+              "invalid": 5
+            },
+            "success": 0
+          }
+        },
+        "8": {
+          "molhands": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.125,
+            "rate": 0.0,
+            "status": {
+              "failed": 6
+            },
+            "success": 0
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.0,
+            "rate": 0.0,
+            "status": {
+              "invalid": 6
+            },
+            "success": 0
+          }
+        }
+      },
+      "Qwen3.8-Flash": {
+        "2": {
+          "molhands": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 1.0,
+            "rate": 1.0,
+            "status": {
+              "success": 6
+            },
+            "success": 6
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.8333333333333334,
+            "rate": 0.8333333333333334,
+            "status": {
+              "success": 5,
+              "valid_but_wrong": 1
+            },
+            "success": 5
+          }
+        },
+        "4": {
+          "molhands": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 1.0,
+            "rate": 1.0,
+            "status": {
+              "success": 6
+            },
+            "success": 6
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.6666666666666666
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.7083333333333334,
+            "rate": 0.3333333333333333,
+            "status": {
+              "failed": 1,
+              "success": 2,
+              "valid_but_wrong": 3
+            },
+            "success": 2
+          }
+        },
+        "6": {
+          "molhands": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 1.0,
+            "rate": 1.0,
+            "status": {
+              "success": 6
+            },
+            "success": 6
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.6666666666666666
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.3333333333333333,
+            "rate": 0.3333333333333333,
+            "status": {
+              "success": 2,
+              "valid_but_wrong": 4
+            },
+            "success": 2
+          }
+        },
+        "8": {
+          "molhands": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 1.0,
+            "rate": 1.0,
+            "status": {
+              "success": 6
+            },
+            "success": 6
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.6666666666666666
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.4791666666666667,
+            "rate": 0.3333333333333333,
+            "status": {
+              "failed": 1,
+              "success": 2,
+              "valid_but_wrong": 3
+            },
+            "success": 2
+          }
+        }
+      }
+    },
+    "models": [
+      "DeepSeek-V4.1-Flash",
+      "GLM-4-FlashX",
+      "Qwen3.8-Flash"
+    ],
+    "molhands_state_links": {
+      "DeepSeek-V4.1-Flash": {
+        "link_errors": 10,
+        "tasks": 24,
+        "tasks_with_state_link_error": 10
+      },
+      "GLM-4-FlashX": {
+        "link_errors": 11,
+        "tasks": 24,
+        "tasks_with_state_link_error": 11
+      },
+      "Qwen3.8-Flash": {
+        "link_errors": 0,
+        "tasks": 24,
+        "tasks_with_state_link_error": 0
+      }
+    },
+    "paired_molhands_difference": {
+      "difference_ci95": [
+        0.041666666666666664,
+        0.3472222222222222
+      ],
+      "joined_evaluations": 72,
+      "mean_difference": 0.19444444444444445
+    },
+    "schema_version": "molhands-trajectory-followup-analysis.v1",
+    "task_count": 24
+  },
+  "original_multistep_state_links": {
+    "DeepSeek-V4.1-Flash": {
+      "link_errors": 2,
+      "tasks": 45,
+      "tasks_with_state_link_error": 2
+    },
+    "GLM-4-FlashX": {
+      "link_errors": 5,
+      "tasks": 45,
+      "tasks_with_state_link_error": 5
+    },
+    "Qwen3.8-Flash": {
+      "link_errors": 0,
+      "tasks": 45,
+      "tasks_with_state_link_error": 0
+    }
+  },
+  "replay": {
+    "by_model": {
+      "DeepSeek-V4.1-Flash": {
+        "matched": 210,
+        "mismatched": 0,
+        "records": 210
+      },
+      "GLM-4-FlashX": {
+        "matched": 210,
+        "mismatched": 0,
+        "records": 210
+      },
+      "Qwen3.8-Flash": {
+        "matched": 210,
+        "mismatched": 0,
+        "records": 210
+      }
+    },
+    "matched": 630,
+    "mismatched": 0,
+    "mismatches": [],
+    "records": 630,
+    "schema_version": "molhands-offline-replay-audit.v1",
+    "traces": 976
+  },
+  "size": {
+    "arms": [
+      "freeform",
+      "rdkit_code",
+      "rdkit_mcp",
+      "molhands"
+    ],
+    "by_bin": {
+      "11--30": {
+        "freeform": {
+          "ci95": [
+            0.2,
+            0.4166666666666667
+          ],
+          "evaluations": 36,
+          "rate": 0.3055555555555556,
+          "status": {
+            "invalid": 5,
+            "success": 11,
+            "valid_but_wrong": 20
+          },
+          "success": 11
+        },
+        "molhands": {
+          "ci95": [
+            0.8888888888888888,
+            1.0
+          ],
+          "evaluations": 36,
+          "rate": 0.9722222222222222,
+          "status": {
+            "success": 35,
+            "valid_but_wrong": 1
+          },
+          "success": 35
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.48148148148148145,
+            0.7380952380952381
+          ],
+          "evaluations": 36,
+          "rate": 0.6388888888888888,
+          "status": {
+            "invalid": 11,
+            "success": 23,
+            "valid_but_wrong": 2
+          },
+          "success": 23
+        },
+        "rdkit_mcp": {
+          "ci95": [
+            0.8787878787878788,
+            1.0
+          ],
+          "evaluations": 36,
+          "rate": 0.9444444444444444,
+          "status": {
+            "success": 34,
+            "valid_but_wrong": 2
+          },
+          "success": 34
+        }
+      },
+      "3--10": {
+        "freeform": {
+          "ci95": [
+            0.3333333333333333,
+            0.6666666666666666
+          ],
+          "evaluations": 36,
+          "rate": 0.5,
+          "status": {
+            "invalid": 9,
+            "success": 18,
+            "valid_but_wrong": 9
+          },
+          "success": 18
+        },
+        "molhands": {
+          "ci95": [
+            0.8888888888888888,
+            0.9722222222222222
+          ],
+          "evaluations": 36,
+          "rate": 0.9166666666666666,
+          "status": {
+            "success": 33,
+            "valid_but_wrong": 3
+          },
+          "success": 33
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.6666666666666666,
+            0.7777777777777778
+          ],
+          "evaluations": 36,
+          "rate": 0.7222222222222222,
+          "status": {
+            "failed": 3,
+            "invalid": 7,
+            "success": 26
+          },
+          "success": 26
+        },
+        "rdkit_mcp": {
+          "ci95": [
+            0.8888888888888888,
+            1.0
+          ],
+          "evaluations": 36,
+          "rate": 0.9444444444444444,
+          "status": {
+            "success": 34,
+            "valid_but_wrong": 2
+          },
+          "success": 34
+        }
+      },
+      "31--80": {
+        "freeform": {
+          "ci95": [
+            0.12280701754385964,
+            0.6
+          ],
+          "evaluations": 36,
+          "rate": 0.2222222222222222,
+          "status": {
+            "invalid": 8,
+            "success": 8,
+            "valid_but_wrong": 20
+          },
+          "success": 8
+        },
+        "molhands": {
+          "ci95": [
+            0.8095238095238095,
+            0.9523809523809523
+          ],
+          "evaluations": 36,
+          "rate": 0.8888888888888888,
+          "status": {
+            "success": 32,
+            "valid_but_wrong": 4
+          },
+          "success": 32
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.48484848484848486,
+            0.7166666666666667
+          ],
+          "evaluations": 36,
+          "rate": 0.6388888888888888,
+          "status": {
+            "invalid": 10,
+            "success": 23,
+            "valid_but_wrong": 3
+          },
+          "success": 23
+        },
+        "rdkit_mcp": {
+          "ci95": [
+            0.6666666666666666,
+            0.9047619047619048
+          ],
+          "evaluations": 36,
+          "rate": 0.75,
+          "status": {
+            "success": 27,
+            "valid_but_wrong": 9
+          },
+          "success": 27
+        }
+      },
+      "81--140": {
+        "freeform": {
+          "ci95": [
+            0.2222222222222222,
+            0.4444444444444444
+          ],
+          "evaluations": 36,
+          "rate": 0.2777777777777778,
+          "status": {
+            "invalid": 7,
+            "success": 10,
+            "valid_but_wrong": 19
+          },
+          "success": 10
+        },
+        "molhands": {
+          "ci95": [
+            0.8888888888888888,
+            1.0
+          ],
+          "evaluations": 36,
+          "rate": 0.9444444444444444,
+          "status": {
+            "success": 34,
+            "valid_but_wrong": 2
+          },
+          "success": 34
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.3333333333333333,
+            0.7222222222222222
+          ],
+          "evaluations": 36,
+          "rate": 0.5555555555555556,
+          "status": {
+            "failed": 1,
+            "invalid": 10,
+            "success": 20,
+            "valid_but_wrong": 5
+          },
+          "success": 20
+        },
+        "rdkit_mcp": {
+          "ci95": [
+            0.7777777777777778,
+            0.8888888888888888
+          ],
+          "evaluations": 36,
+          "rate": 0.8611111111111112,
+          "status": {
+            "invalid": 1,
+            "success": 31,
+            "valid_but_wrong": 4
+          },
+          "success": 31
+        }
+      }
+    },
+    "by_family": {
+      "atom_edit": {
+        "freeform": {
+          "ci95": [
+            0.29411764705882354,
+            0.6222222222222222
+          ],
+          "evaluations": 48,
+          "rate": 0.4583333333333333,
+          "status": {
+            "invalid": 4,
+            "success": 22,
+            "valid_but_wrong": 22
+          },
+          "success": 22
+        },
+        "molhands": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "evaluations": 48,
+          "rate": 1.0,
+          "status": {
+            "success": 48
+          },
+          "success": 48
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.6,
+            0.6666666666666666
+          ],
+          "evaluations": 48,
+          "rate": 0.6458333333333334,
+          "status": {
+            "failed": 3,
+            "invalid": 13,
+            "success": 31,
+            "valid_but_wrong": 1
+          },
+          "success": 31
+        },
+        "rdkit_mcp": {
+          "ci95": [
+            0.8444444444444444,
+            0.9803921568627451
+          ],
+          "evaluations": 48,
+          "rate": 0.9166666666666666,
+          "status": {
+            "success": 44,
+            "valid_but_wrong": 4
+          },
+          "success": 44
+        }
+      },
+      "bond_edit": {
+        "freeform": {
+          "ci95": [
+            0.08888888888888889,
+            0.24444444444444444
+          ],
+          "evaluations": 48,
+          "rate": 0.16666666666666666,
+          "status": {
+            "invalid": 12,
+            "success": 8,
+            "valid_but_wrong": 28
+          },
+          "success": 8
+        },
+        "molhands": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "evaluations": 48,
+          "rate": 1.0,
+          "status": {
+            "success": 48
+          },
+          "success": 48
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.5238095238095238,
+            0.8444444444444444
+          ],
+          "evaluations": 48,
+          "rate": 0.7083333333333334,
+          "status": {
+            "invalid": 10,
+            "success": 34,
+            "valid_but_wrong": 4
+          },
+          "success": 34
+        },
+        "rdkit_mcp": {
+          "ci95": [
+            0.7450980392156863,
+            0.9285714285714286
+          ],
+          "evaluations": 48,
+          "rate": 0.8333333333333334,
+          "status": {
+            "invalid": 1,
+            "success": 40,
+            "valid_but_wrong": 7
+          },
+          "success": 40
+        }
+      },
+      "substructure_replace": {
+        "freeform": {
+          "ci95": [
+            0.1875,
+            0.5111111111111111
+          ],
+          "evaluations": 48,
+          "rate": 0.3541666666666667,
+          "status": {
+            "invalid": 13,
+            "success": 17,
+            "valid_but_wrong": 18
+          },
+          "success": 17
+        },
+        "molhands": {
+          "ci95": [
+            0.7111111111111111,
+            0.875
+          ],
+          "evaluations": 48,
+          "rate": 0.7916666666666666,
+          "status": {
+            "success": 38,
+            "valid_but_wrong": 10
+          },
+          "success": 38
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.42857142857142855,
+            0.6666666666666666
+          ],
+          "evaluations": 48,
+          "rate": 0.5625,
+          "status": {
+            "failed": 1,
+            "invalid": 15,
+            "success": 27,
+            "valid_but_wrong": 5
+          },
+          "success": 27
+        },
+        "rdkit_mcp": {
+          "ci95": [
+            0.7592592592592593,
+            1.0
+          ],
+          "evaluations": 48,
+          "rate": 0.875,
+          "status": {
+            "success": 42,
+            "valid_but_wrong": 6
+          },
+          "success": 42
+        }
+      }
+    },
+    "by_model": {
+      "DeepSeek-V4.1-Flash": {
+        "freeform": {
+          "ci95": [
+            0.16363636363636364,
+            0.3953488372093023
+          ],
+          "evaluations": 48,
+          "rate": 0.2708333333333333,
+          "status": {
+            "invalid": 24,
+            "success": 13,
+            "valid_but_wrong": 11
+          },
+          "success": 13
+        },
+        "molhands": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "evaluations": 48,
+          "rate": 1.0,
+          "status": {
+            "success": 48
+          },
+          "success": 48
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.6904761904761905,
+            0.926829268292683
+          ],
+          "evaluations": 48,
+          "rate": 0.8125,
+          "status": {
+            "failed": 1,
+            "invalid": 3,
+            "success": 39,
+            "valid_but_wrong": 5
+          },
+          "success": 39
+        },
+        "rdkit_mcp": {
+          "ci95": [
+            0.6086956521739131,
+            0.9056603773584906
+          ],
+          "evaluations": 48,
+          "rate": 0.7708333333333334,
+          "status": {
+            "success": 37,
+            "valid_but_wrong": 11
+          },
+          "success": 37
+        }
+      },
+      "GLM-4-FlashX": {
+        "freeform": {
+          "ci95": [
+            0.0,
+            0.1956521739130435
+          ],
+          "evaluations": 48,
+          "rate": 0.08333333333333333,
+          "status": {
+            "invalid": 3,
+            "success": 4,
+            "valid_but_wrong": 41
+          },
+          "success": 4
+        },
+        "molhands": {
+          "ci95": [
+            0.7021276595744681,
+            0.8793103448275862
+          ],
+          "evaluations": 48,
+          "rate": 0.7916666666666666,
+          "status": {
+            "success": 38,
+            "valid_but_wrong": 10
+          },
+          "success": 38
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.07317073170731707,
+            0.2923076923076923
+          ],
+          "evaluations": 48,
+          "rate": 0.1875,
+          "status": {
+            "failed": 3,
+            "invalid": 35,
+            "success": 9,
+            "valid_but_wrong": 1
+          },
+          "success": 9
+        },
+        "rdkit_mcp": {
+          "ci95": [
+            0.7735849056603774,
+            0.95
+          ],
+          "evaluations": 48,
+          "rate": 0.8541666666666666,
+          "status": {
+            "invalid": 1,
+            "success": 41,
+            "valid_but_wrong": 6
+          },
+          "success": 41
+        }
+      },
+      "Qwen3.8-Flash": {
+        "freeform": {
+          "ci95": [
+            0.5072463768115942,
+            0.7692307692307693
+          ],
+          "evaluations": 48,
+          "rate": 0.625,
+          "status": {
+            "invalid": 2,
+            "success": 30,
+            "valid_but_wrong": 16
+          },
+          "success": 30
+        },
+        "molhands": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "evaluations": 48,
+          "rate": 1.0,
+          "status": {
+            "success": 48
+          },
+          "success": 48
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.8292682926829268,
+            0.9811320754716981
+          ],
+          "evaluations": 48,
+          "rate": 0.9166666666666666,
+          "status": {
+            "success": 44,
+            "valid_but_wrong": 4
+          },
+          "success": 44
+        },
+        "rdkit_mcp": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "evaluations": 48,
+          "rate": 1.0,
+          "status": {
+            "success": 48
+          },
+          "success": 48
+        }
+      }
+    },
+    "models": [
+      "DeepSeek-V4.1-Flash",
+      "GLM-4-FlashX",
+      "Qwen3.8-Flash"
+    ],
+    "overall": {
+      "freeform": {
+        "ci95": [
+          0.23703703703703705,
+          0.42857142857142855
+        ],
+        "evaluations": 144,
+        "rate": 0.3263888888888889,
+        "status": {
+          "invalid": 29,
+          "success": 47,
+          "valid_but_wrong": 68
+        },
+        "success": 47
+      },
+      "molhands": {
+        "ci95": [
+          0.8992248062015504,
+          0.9611111111111111
+        ],
+        "evaluations": 144,
+        "rate": 0.9305555555555556,
+        "status": {
+          "success": 134,
+          "valid_but_wrong": 10
+        },
+        "success": 134
+      },
+      "rdkit_code": {
+        "ci95": [
+          0.5602836879432624,
+          0.7017543859649122
+        ],
+        "evaluations": 144,
+        "rate": 0.6388888888888888,
+        "status": {
+          "failed": 4,
+          "invalid": 38,
+          "success": 92,
+          "valid_but_wrong": 10
+        },
+        "success": 92
+      },
+      "rdkit_mcp": {
+        "ci95": [
+          0.8095238095238095,
+          0.9305555555555556
+        ],
+        "evaluations": 144,
+        "rate": 0.875,
+        "status": {
+          "invalid": 1,
+          "success": 126,
+          "valid_but_wrong": 17
+        },
+        "success": 126
+      }
+    },
+    "paired_molhands_difference": {
+      "freeform": {
+        "difference_ci95": [
+          0.5,
+          0.6805555555555556
+        ],
+        "joined_evaluations": 144,
+        "mean_difference": 0.6041666666666666
+      },
+      "rdkit_code": {
+        "difference_ci95": [
+          0.22875816993464052,
+          0.3712121212121212
+        ],
+        "joined_evaluations": 144,
+        "mean_difference": 0.2916666666666667
+      },
+      "rdkit_mcp": {
+        "difference_ci95": [
+          0.0,
+          0.1111111111111111
+        ],
+        "joined_evaluations": 144,
+        "mean_difference": 0.05555555555555555
+      }
+    },
+    "schema_version": "molhands-size-followup-analysis.v1",
+    "task_count": 48
+  },
+  "trajectory": {
+    "arms": [
+      "rdkit_code",
+      "molhands"
+    ],
+    "by_length": {
+      "2": {
+        "molhands": {
+          "ci95": [
+            0.6666666666666666,
+            0.8333333333333334
+          ],
+          "completed_step_counts": {
+            "0": 2,
+            "1": 3,
+            "2": 13
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.8055555555555556,
+          "rate": 0.7222222222222222,
+          "status": {
+            "failed": 4,
+            "success": 13,
+            "valid_but_wrong": 1
+          },
+          "success": 13
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.4444444444444444,
+            0.6666666666666666
+          ],
+          "completed_step_counts": {
+            "0": 8,
+            "2": 10
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.5555555555555556,
+          "rate": 0.5555555555555556,
+          "status": {
+            "failed": 1,
+            "invalid": 7,
+            "success": 10
+          },
+          "success": 10
+        }
+      },
+      "4": {
+        "molhands": {
+          "ci95": [
+            0.7222222222222222,
+            0.9444444444444444
+          ],
+          "completed_step_counts": {
+            "0": 2,
+            "1": 1,
+            "4": 15
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.8472222222222222,
+          "rate": 0.8333333333333334,
+          "status": {
+            "failed": 1,
+            "success": 15,
+            "valid_but_wrong": 2
+          },
+          "success": 15
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.2777777777777778,
+            0.6666666666666666
+          ],
+          "completed_step_counts": {
+            "0": 8,
+            "1": 1,
+            "4": 9
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.5138888888888888,
+          "rate": 0.5,
+          "status": {
+            "failed": 2,
+            "invalid": 6,
+            "success": 9,
+            "valid_but_wrong": 1
+          },
+          "success": 9
+        }
+      },
+      "6": {
+        "molhands": {
+          "ci95": [
+            0.5,
+            0.6666666666666666
+          ],
+          "completed_step_counts": {
+            "0": 2,
+            "1": 6,
+            "6": 10
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.6111111111111112,
+          "rate": 0.6111111111111112,
+          "status": {
+            "failed": 5,
+            "success": 11,
+            "valid_but_wrong": 2
+          },
+          "success": 11
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.5,
+            0.6666666666666666
+          ],
+          "completed_step_counts": {
+            "0": 7,
+            "6": 11
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.6111111111111112,
+          "rate": 0.6111111111111112,
+          "status": {
+            "failed": 3,
+            "invalid": 1,
+            "success": 11,
+            "valid_but_wrong": 3
+          },
+          "success": 11
+        }
+      },
+      "8": {
+        "molhands": {
+          "ci95": [
+            0.5555555555555556,
+            0.8888888888888888
+          ],
+          "completed_step_counts": {
+            "0": 2,
+            "1": 4,
+            "8": 12
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.6944444444444444,
+          "rate": 0.7222222222222222,
+          "status": {
+            "failed": 5,
+            "success": 13
+          },
+          "success": 13
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.4444444444444444,
+            0.6666666666666666
+          ],
+          "completed_step_counts": {
+            "0": 8,
+            "8": 10
+          },
+          "evaluations": 18,
+          "mean_completed_prefix": 0.5555555555555556,
+          "rate": 0.5555555555555556,
+          "status": {
+            "failed": 3,
+            "invalid": 4,
+            "success": 10,
+            "valid_but_wrong": 1
+          },
+          "success": 10
+        }
+      }
+    },
+    "by_model": {
+      "DeepSeek-V4.1-Flash": {
+        "molhands": {
+          "ci95": [
+            0.5833333333333334,
+            1.0
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 0.8055555555555555,
+          "rate": 0.8333333333333334,
+          "status": {
+            "failed": 4,
+            "success": 20
+          },
+          "success": 20
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.6666666666666666,
+            0.9583333333333334
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 0.8333333333333334,
+          "rate": 0.8333333333333334,
+          "status": {
+            "failed": 2,
+            "invalid": 1,
+            "success": 20,
+            "valid_but_wrong": 1
+          },
+          "success": 20
+        }
+      },
+      "GLM-4-FlashX": {
+        "molhands": {
+          "ci95": [
+            0.16666666666666666,
+            0.5
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 0.4131944444444444,
+          "rate": 0.3333333333333333,
+          "status": {
+            "failed": 11,
+            "success": 8,
+            "valid_but_wrong": 5
+          },
+          "success": 8
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 0.0,
+          "rate": 0.0,
+          "status": {
+            "failed": 4,
+            "invalid": 17,
+            "valid_but_wrong": 3
+          },
+          "success": 0
+        }
+      },
+      "Qwen3.8-Flash": {
+        "molhands": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 1.0,
+          "rate": 1.0,
+          "status": {
+            "success": 24
+          },
+          "success": 24
+        },
+        "rdkit_code": {
+          "ci95": [
+            0.5833333333333334,
+            1.0
+          ],
+          "evaluations": 24,
+          "mean_completed_prefix": 0.84375,
+          "rate": 0.8333333333333334,
+          "status": {
+            "failed": 3,
+            "success": 20,
+            "valid_but_wrong": 1
+          },
+          "success": 20
+        }
+      }
+    },
+    "by_model_by_length": {
+      "DeepSeek-V4.1-Flash": {
+        "2": {
+          "molhands": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.9166666666666666,
+            "rate": 0.8333333333333334,
+            "status": {
+              "failed": 1,
+              "success": 5
+            },
+            "success": 5
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.8333333333333334,
+            "rate": 0.8333333333333334,
+            "status": {
+              "invalid": 1,
+              "success": 5
+            },
+            "success": 5
+          }
+        },
+        "4": {
+          "molhands": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.875,
+            "rate": 0.8333333333333334,
+            "status": {
+              "failed": 1,
+              "success": 5
+            },
+            "success": 5
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.8333333333333334,
+            "rate": 0.8333333333333334,
+            "status": {
+              "failed": 1,
+              "success": 5
+            },
+            "success": 5
+          }
+        },
+        "6": {
+          "molhands": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.7222222222222222,
+            "rate": 0.8333333333333334,
+            "status": {
+              "failed": 1,
+              "success": 5
+            },
+            "success": 5
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.8333333333333334,
+            "rate": 0.8333333333333334,
+            "status": {
+              "failed": 1,
+              "success": 5
+            },
+            "success": 5
+          }
+        },
+        "8": {
+          "molhands": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.7083333333333334,
+            "rate": 0.8333333333333334,
+            "status": {
+              "failed": 1,
+              "success": 5
+            },
+            "success": 5
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.8333333333333334,
+            "rate": 0.8333333333333334,
+            "status": {
+              "success": 5,
+              "valid_but_wrong": 1
+            },
+            "success": 5
+          }
+        }
+      },
+      "GLM-4-FlashX": {
+        "2": {
+          "molhands": {
+            "ci95": [
+              0.0,
+              0.6666666666666666
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.5,
+            "rate": 0.3333333333333333,
+            "status": {
+              "failed": 3,
+              "success": 2,
+              "valid_but_wrong": 1
+            },
+            "success": 2
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.0,
+            "rate": 0.0,
+            "status": {
+              "invalid": 6
+            },
+            "success": 0
+          }
+        },
+        "4": {
+          "molhands": {
+            "ci95": [
+              0.3333333333333333,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.6666666666666666,
+            "rate": 0.6666666666666666,
+            "status": {
+              "success": 4,
+              "valid_but_wrong": 2
+            },
+            "success": 4
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.0,
+            "rate": 0.0,
+            "status": {
+              "invalid": 6
+            },
+            "success": 0
+          }
+        },
+        "6": {
+          "molhands": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.1111111111111111,
+            "rate": 0.0,
+            "status": {
+              "failed": 4,
+              "valid_but_wrong": 2
+            },
+            "success": 0
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.0,
+            "rate": 0.0,
+            "status": {
+              "failed": 2,
+              "invalid": 1,
+              "valid_but_wrong": 3
+            },
+            "success": 0
+          }
+        },
+        "8": {
+          "molhands": {
+            "ci95": [
+              0.0,
+              0.6666666666666666
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.375,
+            "rate": 0.3333333333333333,
+            "status": {
+              "failed": 4,
+              "success": 2
+            },
+            "success": 2
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.0,
+            "rate": 0.0,
+            "status": {
+              "failed": 2,
+              "invalid": 4
+            },
+            "success": 0
+          }
+        }
+      },
+      "Qwen3.8-Flash": {
+        "2": {
+          "molhands": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 1.0,
+            "rate": 1.0,
+            "status": {
+              "success": 6
+            },
+            "success": 6
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.8333333333333334,
+            "rate": 0.8333333333333334,
+            "status": {
+              "failed": 1,
+              "success": 5
+            },
+            "success": 5
+          }
+        },
+        "4": {
+          "molhands": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 1.0,
+            "rate": 1.0,
+            "status": {
+              "success": 6
+            },
+            "success": 6
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.3333333333333333,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.7083333333333334,
+            "rate": 0.6666666666666666,
+            "status": {
+              "failed": 1,
+              "success": 4,
+              "valid_but_wrong": 1
+            },
+            "success": 4
+          }
+        },
+        "6": {
+          "molhands": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 1.0,
+            "rate": 1.0,
+            "status": {
+              "success": 6
+            },
+            "success": 6
+          },
+          "rdkit_code": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 1.0,
+            "rate": 1.0,
+            "status": {
+              "success": 6
+            },
+            "success": 6
+          }
+        },
+        "8": {
+          "molhands": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 1.0,
+            "rate": 1.0,
+            "status": {
+              "success": 6
+            },
+            "success": 6
+          },
+          "rdkit_code": {
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "evaluations": 6,
+            "mean_completed_prefix": 0.8333333333333334,
+            "rate": 0.8333333333333334,
+            "status": {
+              "failed": 1,
+              "success": 5
+            },
+            "success": 5
+          }
+        }
+      }
+    },
+    "models": [
+      "DeepSeek-V4.1-Flash",
+      "GLM-4-FlashX",
+      "Qwen3.8-Flash"
+    ],
+    "molhands_state_links": {
+      "DeepSeek-V4.1-Flash": {
+        "link_errors": 6,
+        "tasks": 24,
+        "tasks_with_state_link_error": 6
+      },
+      "GLM-4-FlashX": {
+        "link_errors": 11,
+        "tasks": 24,
+        "tasks_with_state_link_error": 11
+      },
+      "Qwen3.8-Flash": {
+        "link_errors": 0,
+        "tasks": 24,
+        "tasks_with_state_link_error": 0
+      }
+    },
+    "paired_molhands_difference": {
+      "difference_ci95": [
+        0.027777777777777776,
+        0.3194444444444444
+      ],
+      "joined_evaluations": 72,
+      "mean_difference": 0.16666666666666666
+    },
+    "schema_version": "molhands-trajectory-followup-analysis.v1",
+    "task_count": 24
+  }
+}

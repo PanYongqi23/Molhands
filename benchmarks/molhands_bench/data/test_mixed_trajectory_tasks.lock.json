@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-17T09:07:19+00:00",
+  "file_sha256": "3e2052cee9e659c1af58b5ac61ec78bbc1ecd155f2c1344e107c0cbcfe97127d",
+  "schema_version": "molhands-mixed-trajectory-lock.v1",
+  "task_count": 24,
+  "task_file": "test_mixed_trajectory_tasks.jsonl",
+  "task_set_sha256": "8824e8bf04d8e761cbb5deb64e980e43e511957821219771be213ced10323271"
+}
